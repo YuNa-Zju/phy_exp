@@ -1,0 +1,352 @@
+\documentclass[]{../../templates/Report}
+\settemplatedir{../../templates/}
+
+\usepackage{amssymb, amsfonts, bm}
+\usepackage{longtable}
+
+\pgfplotsset{compat=1.18}
+
+\exname{{\fontsize{9.5pt}{11pt}\selectfont 交流电功率因数实验}} %实验名称
+\extable{12} %实验桌号（请填写）
+\instructor{杨佳楠} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{11} %月
+\nday{3} %日（请确认实际实验日期）
+\nweekday{二} %星期几
+\daypart{上午} %上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\setcounter{page}{0}
+\maketitle
+
+\section{预习报告（10分）}
+\subsection{实验综述（5分）}
+
+\textbf{实验原理}　日光灯为感性负载，镇流器（带铁芯电感线圈）使电流 $\dot I$ 滞后电压 $\dot U$ 相位角 $\varphi$，故有功功率 $P$ 小于视在功率 $S=UI$。功率因数
+\[
+    \lambda=\cos\varphi=\frac{P}{UI}=\frac{P}{S},
+\]
+表示电源容量利用率；$\cos\varphi$ 越低，输送相同有功功率所需电流越大、损耗越高。并联补偿电容 $C$（如图 \ref{fig:rlc_circuit}）可提高功率因数：其电流 $\dot I_C$ 超前电压 $90^\circ$，抵消感性电流 $\dot I_L$ 的无功分量，使总电流 $\dot I=\dot I_L+\dot I_C$ 减小、相位角由 $\varphi$ 减为 $\varphi'$。$\varphi'=0$ 时呈纯阻性、$\cos\varphi$ 最大；$C$ 过大则过补偿，电路转容性，功率因数下降。
+
+\textbf{实验方法}　按图连接电路。先不接电容，闭合电源与日光灯开关，观察启辉至灯管稳定发光；用电压表、电流表、功率表测额定电压下的 $U$、$I$、$P$，由 $\cos\varphi=P/(UI)$ 算功率因数。再并入电容箱，令电容由小到大（$1\sim7\,\mu\mathrm F$）逐档调节，记录各档数据，找出电流最小、功率因数最大的电容值；最后计算各组功率因数并作 $\cos\varphi$--$C$ 散点图，观察先升后降规律。
+
+\textbf{实验现象}　未接电容时电流较大、功率因数较低（约 $0.5$）。随电容增大，总电流先减后增，功率因数先升后降；电容取某值时电流最小、功率因数接近 $1$，近于纯阻性；继续增大则呈容性，电流回升、功率因数下降。启动时启辉器双金属片断开产生高压，使灯管内气体电离放电，灯光由暗渐亮。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{figures/diagrams/v04-交流负载电路.jpg}
+    \caption{含不同负载及补偿电容的交流电路模型}
+    \label{fig:rlc_circuit}
+\end{figure}
+
+\subsection{实验重点（3分）}
+理解功率因数 $\cos\varphi=P/S$ 的物理意义；掌握感性负载中电流滞后电压的相位特征与相量分析法；掌握并联电容补偿无功、提高功率因数的原理，理解补偿电容对总电流与功率因数的影响规律及过补偿的危害。
+
+\subsection{实验难点（2分）}
+准确判断电压与电流相位的超前、滞后关系，结合相量图区分感性、容性补偿状态；精确捕捉电流最小、功率因数最大的最佳补偿电容值，减小测量误差对曲线规律的影响。
+
+\begin{fullreportonly}
+\section{实验操作与原始数据（50分）}
+实验原始数据以及操作过程如图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/photos/v04-原始数据.jpg}
+    \caption{原始数据}
+    \label{fig:1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/photos/v04-电容.jpg}
+    \caption{用RLC表测量电容}
+    \label{fig:2}
+\end{figure}
+
+以下是测量日光灯电路功率与最佳补偿电容实验数据
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/photos/v04-45HZ.jpg}
+    \caption{45HZ}
+    \label{fig:3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/photos/v04-50HZjpg.jpg}
+    \caption{50HZ}
+    \label{fig:4}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/photos/v04-55HZ.jpg}
+    \caption{55HZ}
+    \label{fig:5}
+\end{figure}
+
+\section{结果与分析（30分）}
+\subsection{数据处理与结果（20分）}
+\subsubsection{用RLC表测量电容}
+
+将照片中的读数统一换算为微法，结果见表~\ref{tab:cap_measure}。相对偏差按
+$\delta_C=(C_{\rm m}-C_{\rm n})/C_{\rm n}\times100\%$ 计算。
+
+\begin{table}[H]
+    \centering
+    \caption{电容标称值与RLC表测量值}
+    \label{tab:cap_measure}
+    \begin{tabular}{ccccccc}
+        \toprule
+        编号 & 1 & 2 & 3 & 4 & 5 & 6 \\
+        \midrule
+        $C_{\rm n}/\si{\micro\farad}$ & 1.000 & 1.000 & 1.000 & 2.000 & 2.000 & 2.000 \\
+        $C_{\rm m}/\si{\micro\farad}$ & 0.9435 & 0.9198 & 0.23486 & 1.7034 & 1.6440 & 1.7171 \\
+        $\delta_C/\%$ & $-5.65$ & $-8.02$ & $-76.51$ & $-14.83$ & $-17.80$ & $-14.15$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+其中3号电容的偏差明显大于其余电容，可能是元件状态、接触情况或量程选择造成的，不能把它当作正常的
+$\SI{1}{\micro\farad}$ 电容使用。排除该异常值后，另外两个 $\SI{1}{\micro\farad}$ 电容的平均实测值为
+$\SI{0.9317}{\micro\farad}$，平均偏差为 $-6.84\%$；三个 $\SI{2}{\micro\farad}$ 电容的平均实测值为
+$\SI{1.6882}{\micro\farad}$，平均偏差为 $-15.59\%$。这说明实际电容小于标称值，会使最佳补偿点产生一定偏移。
+
+\subsubsection{交流电路功率因数实验数据处理}
+
+电源标称电压为 $\SI{220}{V}$，功率因数按
+\begin{equation}
+    \lambda=\cos\varphi=\frac{P}{UI}
+    \label{eq:pf}
+\end{equation}
+计算，其中电流由毫安换算为安培。三组结果如下。
+
+\begin{table}[H]
+    \centering
+    \caption{$f=\SI{45}{Hz}$ 时的测量与计算结果}
+    \label{tab:data45}
+    \begin{tabular}{ccccc}
+        \toprule
+        $C/\si{\micro\farad}$ & $I/\si{mA}$ & $U/\si{V}$ & $P/\si{W}$ & $\cos\varphi$ \\
+        \midrule
+        0 & 372.1 & 222.0 & 29.6 & 0.3583 \\
+        1 & 318.2 & 222.1 & 30.0 & 0.4245 \\
+        2 & 276.9 & 222.3 & 29.8 & 0.4841 \\
+        3 & 230.4 & 222.6 & 30.1 & 0.5869 \\
+        4 & 192.3 & 222.9 & 30.1 & 0.7022 \\
+        5 & 168.1 & 223.0 & 30.4 & 0.8110 \\
+        6 & 154.7 & 222.7 & 30.4 & 0.8824 \\
+        7 & 159.7 & 222.5 & 30.3 & 0.8527 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{$f=\SI{50}{Hz}$ 时的测量与计算结果}
+    \label{tab:data50}
+    \begin{tabular}{ccccc}
+        \toprule
+        $C/\si{\micro\farad}$ & $I/\si{mA}$ & $U/\si{V}$ & $P/\si{W}$ & $\cos\varphi$ \\
+        \midrule
+        0 & 298.2 & 221.5 & 23.7 & 0.3588 \\
+        1 & 239.7 & 221.9 & 23.8 & 0.4475 \\
+        2 & 185.9 & 222.1 & 23.9 & 0.5789 \\
+        3 & 146.3 & 222.2 & 24.1 & 0.7414 \\
+        4 & 118.7 & 221.9 & 24.1 & 0.9150 \\
+        5 & 119.8 & 221.5 & 24.0 & 0.9044 \\
+        6 & 149.2 & 221.0 & 23.9 & 0.7248 \\
+        7 & 186.1 & 220.9 & 24.0 & 0.5838 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{$f=\SI{55}{Hz}$ 时的测量与计算结果}
+    \label{tab:data55}
+    \begin{tabular}{ccccc}
+        \toprule
+        $C/\si{\micro\farad}$ & $I/\si{mA}$ & $U/\si{V}$ & $P/\si{W}$ & $\cos\varphi$ \\
+        \midrule
+        0 & 254.8 & 221.4 & 20.3 & 0.3598 \\
+        1 & 189.9 & 221.7 & 20.5 & 0.4869 \\
+        2 & 134.1 & 221.4 & 20.4 & 0.6871 \\
+        3 & 102.1 & 221.0 & 20.6 & 0.9130 \\
+        4 & 104.7 & 220.7 & 20.5 & 0.8872 \\
+        5 & 138.7 & 220.5 & 20.5 & 0.6703 \\
+        6 & 194.9 & 220.5 & 20.5 & 0.4770 \\
+        7 & 245.5 & 220.5 & 20.6 & 0.3805 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{$I$、$U$、$P$ 随电容的变化}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.88\textwidth,height=6.2cm,
+            xlabel={$C/\si{\micro\farad}$},ylabel={$I/\si{mA}$},
+            xmin=0,xmax=7,xtick={0,1,...,7},grid=both,
+            legend style={at={(0.5,1.02)},anchor=south,legend columns=3},
+            mark size=2.2pt]
+            \addplot+[mark=*] coordinates {(0,372.1)(1,318.2)(2,276.9)(3,230.4)(4,192.3)(5,168.1)(6,154.7)(7,159.7)};
+            \addplot+[mark=square*] coordinates {(0,298.2)(1,239.7)(2,185.9)(3,146.3)(4,118.7)(5,119.8)(6,149.2)(7,186.1)};
+            \addplot+[mark=triangle*] coordinates {(0,254.8)(1,189.9)(2,134.1)(3,102.1)(4,104.7)(5,138.7)(6,194.9)(7,245.5)};
+            \legend{$45\,\mathrm{Hz}$,$50\,\mathrm{Hz}$,$55\,\mathrm{Hz}$}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{不同频率下电流随电容的变化}
+    \label{fig:i-c}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.88\textwidth,height=6.2cm,
+            xlabel={$C/\si{\micro\farad}$},ylabel={$U/\si{V}$},
+            xmin=0,xmax=7,xtick={0,1,...,7},ymin=220,ymax=223.5,
+            grid=both,
+            legend style={at={(0.5,1.02)},anchor=south,legend columns=3},
+            mark size=2.2pt]
+            \addplot+[mark=*] coordinates {(0,222.0)(1,222.1)(2,222.3)(3,222.6)(4,222.9)(5,223.0)(6,222.7)(7,222.5)};
+            \addplot+[mark=square*] coordinates {(0,221.5)(1,221.9)(2,222.1)(3,222.2)(4,221.9)(5,221.5)(6,221.0)(7,220.9)};
+            \addplot+[mark=triangle*] coordinates {(0,221.4)(1,221.7)(2,221.4)(3,221.0)(4,220.7)(5,220.5)(6,220.5)(7,220.5)};
+            \legend{$45\,\mathrm{Hz}$,$50\,\mathrm{Hz}$,$55\,\mathrm{Hz}$}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{不同频率下电压随电容的变化}
+    \label{fig:u-c}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.88\textwidth,height=6.2cm,
+            xlabel={$C/\si{\micro\farad}$},ylabel={$P/\si{W}$},
+            xmin=0,xmax=7,xtick={0,1,...,7},ymin=19.5,ymax=31,
+            grid=both,
+            legend style={at={(0.5,1.02)},anchor=south,legend columns=3},
+            mark size=2.2pt]
+            \addplot+[mark=*] coordinates {(0,29.6)(1,30.0)(2,29.8)(3,30.1)(4,30.1)(5,30.4)(6,30.4)(7,30.3)};
+            \addplot+[mark=square*] coordinates {(0,23.7)(1,23.8)(2,23.9)(3,24.1)(4,24.1)(5,24.0)(6,23.9)(7,24.0)};
+            \addplot+[mark=triangle*] coordinates {(0,20.3)(1,20.5)(2,20.4)(3,20.6)(4,20.5)(5,20.5)(6,20.5)(7,20.6)};
+            \legend{$45\,\mathrm{Hz}$,$50\,\mathrm{Hz}$,$55\,\mathrm{Hz}$}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{不同频率下有功功率随电容的变化}
+    \label{fig:p-c}
+\end{figure}
+
+由图~\ref{fig:i-c}--\ref{fig:p-c} 可见，接入电容后电压和有功功率只在较小范围内波动，变化最明显的是总电流。
+电流达到最小时，$P/(UI)$ 也达到最大。实测离散点中，$45$、$50$、$55\,\mathrm{Hz}$ 对应的最佳电容分别为
+$6$、$4$、$3\,\si{\micro\farad}$，最大功率因数分别为 $0.8824$、$0.9150$、$0.9130$。
+
+若用未补偿时的无功功率估算最佳电容，则
+\begin{equation}
+    Q_0=\sqrt{(U_0I_0)^2-P_0^2},\qquad
+    C_{\rm opt}=\frac{Q_0}{2\pi fU_0^2}.
+    \label{eq:copt}
+\end{equation}
+计算结果见表~\ref{tab:copt}。
+
+\begin{table}[H]
+    \centering
+    \caption{最佳补偿电容的计算值与实测值}
+    \label{tab:copt}
+    \begin{tabular}{ccccc}
+        \toprule
+        $f/\si{Hz}$ & $Q_0/\si{var}$ & $C_{\rm opt}/\si{\micro\farad}$ & 实测最佳档/\si{\micro\farad} & 最大 $\cos\varphi$ \\
+        \midrule
+        45 & 77.12 & 5.534 & 6 & 0.8824 \\
+        50 & 61.65 & 4.000 & 4 & 0.9150 \\
+        55 & 52.63 & 3.107 & 3 & 0.9130 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+计算值与电容箱以 $\SI{1}{\micro\farad}$ 为步长得到的实测结果一致。频率越高，达到完全补偿所需的电容越小，这也与
+$C_{\rm opt}\propto 1/f$ 的趋势相符。
+
+\subsection{误差分析（10分）}
+\subsubsection{误差原因分析}
+
+\begin{enumerate}
+    \item 电源标称值为 $\SI{220}{V}$，实际读数随时间略有变化，而且 $U$、$I$、$P$ 不一定在同一瞬间读取，会给功率因数计算带来偏差。
+    \item 日光灯和铁芯镇流器并非理想线性元件，灯管温度、铁芯损耗及波形畸变都会使简单正弦稳态模型与实际电路有差别。
+    \item 电容实测值与标称值存在明显偏差，电容箱档位只能按 $\SI{1}{\micro\farad}$ 调节，因此真正的峰值可能位于两个档位之间。
+    \item 仪表末位有跳动，接线电阻和功率表自身损耗也会使读数发生小幅变化。45 Hz 数据中有功功率的极差为 $\SI{0.8}{W}$，说明这些影响不能完全忽略。
+\end{enumerate}
+
+\subsubsection{功率因数不确定度分析}
+
+照片中仪表的分辨率分别为 $\SI{0.1}{V}$、$\SI{0.1}{mA}$ 和 $\SI{0.1}{W}$。由于没有给出仪表准确度等级，以下只估计读数分辨率带来的B类不确定度。
+按半个末位、矩形分布处理，有
+\[
+u(U)=\frac{0.05}{\sqrt{3}}\,\si{V},\qquad
+u(I)=\frac{0.05}{\sqrt{3}}\,\si{mA},\qquad
+u(P)=\frac{0.05}{\sqrt{3}}\,\si{W}.
+\]
+由式~\eqref{eq:pf}，各量相互独立时
+\begin{equation}
+    u(\lambda)=\lambda\sqrt{\left[\frac{u(P)}{P}\right]^2+
+    \left[\frac{u(U)}{U}\right]^2+
+    \left[\frac{u(I)}{I}\right]^2}.
+    \label{eq:uncertainty}
+\end{equation}
+以 $50\,\mathrm{Hz}$、$C=\SI{4}{\micro\farad}$ 为例，$P=\SI{24.1}{W}$、
+$U=\SI{221.9}{V}$、$I=\SI{118.7}{mA}$，代入得
+\[
+    \lambda=0.91498,\qquad u(\lambda)=0.00112.
+\]
+取包含因子 $k=2$，扩展不确定度为 $U(\lambda)=0.00225$，结果可写为
+$\lambda=0.9150\pm0.0022\;(k=2)$。另外两个频率的最佳点同法计算，汇总如下。
+
+\begin{table}[H]
+    \centering
+    \caption{最佳补偿点处功率因数的不确定度}
+    \label{tab:pf_uncertainty}
+    \begin{tabular}{ccccc}
+        \toprule
+        $f/\si{Hz}$ & $C/\si{\micro\farad}$ & $\lambda$ & $u(\lambda)$ & $U(\lambda)\;(k=2)$ \\
+        \midrule
+        45 & 6 & 0.8824 & 0.00086 & 0.00172 \\
+        50 & 4 & 0.9150 & 0.00112 & 0.00225 \\
+        55 & 3 & 0.9130 & 0.00131 & 0.00262 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+以上数值仅包含读数分辨率的影响，未计入仪表校准、负载非线性和电容偏差，因此实际不确定度会更大。
+
+\section{实验探讨与思考题（10分）}
+\subsection{实验探讨}
+
+实验中电压基本稳定，有功功率随电容变化不大，而总电流在最佳补偿点附近最小，说明并联电容主要抵消无功分量。三组曲线的谷值随频率升高向小电容移动，与理论关系一致。读数时仪表末位略有跳动，今后可在峰值附近加密测量，并等灯管稳定后再同步记录。
+
+\subsection{思考题}
+\subsubsection{提高功率因数的意义何在?为什么并联电容能提高功率因数?并联的电容是否越大越好?}
+
+提高功率因数可以在有功功率不变时减小线路电流，从而降低线路损耗和压降，也能提高电源及输配电设备的容量利用率。感性负载的电流滞后于电压，并联电容产生超前电流，可抵消部分感性无功电流，使总电流与电压的相位差减小。电容并非越大越好；超过最佳值后电路会由欠补偿变成过补偿，总电流重新增大，功率因数反而下降。
+
+\subsubsection{在实验中，随着电容增加，电路的总电流的变化规律为由大变小再变大，试分析原因。}
+
+并联电容前，总电流含有较大的感性无功分量。电容增大时，容性电流逐渐抵消感性无功电流，因此总电流减小；补偿接近完全时，无功分量最小，总电流达到谷值。继续增大电容后，容性电流超过感性无功电流，电路呈容性，总无功分量的绝对值又增大，所以总电流回升。
+
+\subsubsection{在进行功率因数补偿时，本实验采用并联电容器的方法，为什么不采用串联电容器的方法?}
+
+并联电容只提供补偿所需的无功电流，基本不改变负载两端电压和日光灯原来的工作状态，而且电容发生故障时也较容易单独切除。若采用串联电容，电容要承受全部负载电流，并会改变回路总阻抗和负载端电压；在某些频率下还可能出现串联谐振，造成过电压或过电流，因此不适合本实验的功率因数补偿。
+
+\end{fullreportonly}
+\insertnotes
+\end{document}

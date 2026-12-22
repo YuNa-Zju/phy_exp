@@ -1,0 +1,380 @@
+\documentclass[]{../../templates/Report}
+\settemplatedir{../../templates/}
+
+\usepackage{amssymb, amsfonts, bm}
+\usepackage{longtable}
+
+\pgfplotsset{compat=1.18}
+
+\exname{{\fontsize{9.5pt}{11pt}\selectfont 固定均匀弦的振动}} %实验名称
+\extable{4} %实验桌号（请填写）
+\instructor{张利} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{10} %月
+\nday{20} %日（请确认实际实验日期）
+\nweekday{二} %星期几
+\daypart{上午} %上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\setcounter{page}{0}
+\maketitle
+
+\section{预习报告（10分）}
+\subsection{实验综述（5分）}
+本实验以两端张紧并固定的弦线为研究对象，研究弦上横波的传播与驻波。实验由三部分组成：预备实验通过直接测量法测定棉线的线密度 $\mu$；采用驻波法，固定弦长、调节频率与张力使弦线形成稳定驻波，测出波长 $\lambda$ 与波速 $v$；拓展实验通过改变张力并扫频，寻找各阶共振频率，验证 $\lambda\propto\sqrt{T}$ 的规律。
+
+\subsubsection{实验原理}
+
+\paragraph{弦上横波的波速}
+设弦线的线密度（单位长度质量）为 $\mu$，所受张力为 $T$，则弦上横波的传播速度由下式决定
+\begin{equation}
+    \boxed{\,v=\sqrt{\frac{T}{\mu}}\,}
+    \label{eq:v}
+\end{equation}
+
+\paragraph{一维波动方程的推导}
+取弦上从 $x$ 到 $x+\mathrm{d}x$ 的一小段微元，其质量为 $\mu\,\mathrm{d}x$。当弦偏离平衡位置作微小横振动时，设其横向位移为 $y(x,t)$，且斜率很小，即 $\left|\dfrac{\partial y}{\partial x}\right|\ll 1$。微元两端所受张力的横向分力分别为 $-T\sin\theta(x)$ 与 $+T\sin\theta(x+\mathrm{d}x)$，在小角近似下 $\sin\theta\approx\tan\theta=\dfrac{\partial y}{\partial x}$，故微元所受横向合力为
+\begin{equation}
+    F_y = T\left.\frac{\partial y}{\partial x}\right|_{x+\mathrm{d}x}
+        - T\left.\frac{\partial y}{\partial x}\right|_{x}
+        = T\,\frac{\partial^2 y}{\partial x^2}\,\mathrm{d}x .
+\end{equation}
+由牛顿第二定律 $\mu\,\mathrm{d}x\,\dfrac{\partial^2 y}{\partial t^2}=F_y$，得
+\begin{equation}
+    \frac{\partial^2 y}{\partial t^2}
+    =\frac{T}{\mu}\frac{\partial^2 y}{\partial x^2}
+    =v^2\frac{\partial^2 y}{\partial x^2},
+    \label{eq:wave}
+\end{equation}
+其中 $v=\sqrt{T/\mu}$。式\eqref{eq:wave}即为一维波动方程。
+
+\paragraph{驻波解与驻波条件}
+波动方程\eqref{eq:wave}的一般解为沿 $+x$、$-x$ 方向传播的两列行波的叠加
+\begin{equation}
+    y(x,t)=f(x-vt)+g(x+vt) .
+\end{equation}
+对于两端固定、长为 $L$ 的弦线，边界条件为 $y(0,t)=y(L,t)=0$。采用分离变量法，令 $y(x,t)=X(x)\cos(\omega t+\varphi)$，代入式\eqref{eq:wave}得
+\begin{equation}
+    \frac{\mathrm{d}^2 X}{\mathrm{d}x^2}+k^2X=0,\qquad k=\frac{\omega}{v} .
+\end{equation}
+其通解为 $X(x)=A\sin kx+B\cos kx$。由 $X(0)=0$ 得 $B=0$；由 $X(L)=0$ 得 $\sin kL=0$，即
+\begin{equation}
+    kL=n\pi,\qquad n=1,2,3,\cdots ,
+    \label{eq:k}
+\end{equation}
+于是各阶驻波解（振型）为
+\begin{equation}
+    y_n(x,t)=A_n\sin\frac{n\pi x}{L}\cos(\omega_n t+\varphi_n),
+    \label{eq:standing}
+\end{equation}
+其中 $\omega_n=vk_n=\dfrac{n\pi v}{L}$。由 $k_n=\dfrac{2\pi}{\lambda_n}$，得第 $n$ 阶波长与频率
+\begin{equation}
+    \boxed{\,\lambda_n=\frac{2L}{n},\qquad
+    f_n=\frac{\omega_n}{2\pi}=\frac{n}{2L}\sqrt{\frac{T}{\mu}}=n f_1\,}
+    \label{eq:fn}
+\end{equation}
+式中 $f_1=\dfrac{1}{2L}\sqrt{\dfrac{T}{\mu}}$ 为基频，$n$ 即弦上的半波数（波腹数）。由式\eqref{eq:standing}可知：使 $\sin\dfrac{n\pi x}{L}=0$ 的位置 $x=\dfrac{mL}{n}$（$m=0,1,\cdots,n$）为波节，相邻波节间距为 $L/n=\lambda/2$；使 $\left|\sin\dfrac{n\pi x}{L}\right|=1$ 的位置为波腹。可见相邻波节（或波腹）之间的距离恰为半个波长，据此即可测量波长，如图\ref{fig:standing}、图\ref{fig:states}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/diagrams/v02-实验原理_驻波.png}
+    \caption{驻波形成示意图}
+    \label{fig:standing}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{figures/diagrams/v02-一维振动不同时刻状态.png}
+    \caption{弦线振动在不同时刻的状态示意图}
+    \label{fig:states}
+\end{figure}
+
+\paragraph{驻波法测波长}
+由式\eqref{eq:fn}，当弦线上形成 $n$ 个稳定驻波（即 $n$ 个半波）时，弦长 $L$ 与波长 $\lambda$ 满足
+\begin{equation}
+    L=n\,\frac{\lambda}{2}\quad\Longrightarrow\quad \lambda=\frac{2L}{n} .
+    \label{eq:lambda}
+\end{equation}
+实验中由信号发生器读出激励频率 $f$，测出两端波节间的弦长 $L$ 并数出半波数 $n$，即可由式\eqref{eq:lambda}算出波长 $\lambda$，再由 $v=f\lambda$ 求出波速，并与理论值 $v=\sqrt{T/\mu}$（式\eqref{eq:v}）比较。
+
+\paragraph{线密度的测量}
+线密度 $\mu$ 可直接测量：截取一段待测棉线，用天平称其质量 $m$、用米尺量其长度 $L'$，则 $\mu=\dfrac{m}{L'}$。也可由驻波法反求：由 $v=\sqrt{T/\mu}$ 与 $v=f\lambda$，结合式\eqref{eq:lambda}得
+\begin{equation}
+    \mu=\frac{T}{v^2}=\frac{n^2T}{4L^2f^2} .
+    \label{eq:mu}
+\end{equation}
+
+\paragraph{变张力与扫频规律}
+由 $v=\sqrt{T/\mu}$ 与 $v=f\lambda$，在频率 $f$ 一定时，波长与张力满足
+\begin{equation}
+    \lambda=\frac{1}{f}\sqrt{\frac{T}{\mu}},
+\end{equation}
+两边取对数得
+\begin{equation}
+    \ln\lambda=\frac{1}{2}\ln T+\text{常数} .
+\end{equation}
+据此，保持频率不变、改变张力，作 $\ln\lambda-\ln T$ 图，若为斜率约 $1/2$ 的直线即可验证 $\lambda\propto\sqrt{T}$；固定 $T$、$L$ 时，各阶共振频率 $f_n=n f_1$ 呈等间隔分布。
+
+\subsubsection{实验过程}
+
+\paragraph{预备实验：测定棉线的线密度}
+\begin{enumerate}
+    \item 截取一段待测棉线，用天平测出其质量 $m$；
+    \item 将棉线自然伸直（不拉伸），用米尺测出其长度 $L'$；
+    \item 由 $\mu=m/L'$ 计算棉线的线密度，重复测量取平均，作为后续实验的已知量。
+\end{enumerate}
+
+\paragraph{常规实验：驻波法测波长}
+\begin{enumerate}
+    \item 将弦线一端固定在振动源（激励器）上，另一端跨过定滑轮后悬挂砝码盘，施加一定张力 $T=mg$（含盘重）。
+    \item 固定频率，调节支撑点（劈尖）位置；或固定位置，调节频率，使弦线上出现清晰、稳定的驻波，记录此时频率 $f$ 与半波数 $n$。
+    \item 用标尺测出两端波节之间的弦长 $L$，由 $\lambda=2L/n$ 计算波长，再由 $v=f\lambda$ 求出波速。
+    \item 保持张力不变，改变频率大小，使弦线上依次出现 $n=1,2,3,\cdots$ 个波腹，记录对应的频率与弦长，测量波长并验证 $f_n=n f_1$。
+    \item 保持张力、频率一定，复测波长，并将测得的波速 $v$ 与理论值 $v=\sqrt{T/\mu}$（式\eqref{eq:v}）比较。
+\end{enumerate}
+
+\paragraph{拓展实验：变张力扫频}
+\begin{enumerate}
+    \item 保持频率不变，依次改变砝码以改变张力大小，调节支撑点位置使弦线重新形成稳定驻波，测量相应波长，记录 $T$ 与 $\lambda$。
+    \item 作 $\ln\lambda-\ln T$ 图，验证其斜率约为 $1/2$，即 $\lambda\propto\sqrt{T}$；也可固定张力扫频，记录 $f_n$ 与 $n$，验证 $f_n=n f_1$。
+    \item 数据处理：由 $v=f\lambda$ 与 $v=\sqrt{T/\mu}$ 作线性回归，求得线密度 $\mu$，并进行不确定度分析。
+\end{enumerate}
+
+\subsection{实验重点（3分）}
+重点掌握驻波法测波长：理解一维波动方程的建立及两端固定弦线驻波形成的条件 $L=n\lambda/2$，熟练运用 $v=\sqrt{T/\mu}$、$f_n=\dfrac{n}{2L}\sqrt{T/\mu}$ 等关系；学会固定弦长后调节频率与张力，形成清晰稳定驻波并准确测出波长。
+
+\subsection{实验难点（2分）}
+\begin{enumerate}
+    \item 需同时调节频率、张力与弦长，才能形成清晰稳定的驻波；
+    \item 波节并非绝对静止，须找准振幅最小点以减小波长测量误差；
+    \item 滑轮摩擦与频率漂移会给张力、频率带来系统误差。
+\end{enumerate}
+
+\begin{fullreportonly}
+\section{实验操作与原始数据（50分）}
+实验原始数据以及操作过程如图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/photos/v02-原始数据.jpg}
+    \caption{原始数据}
+    \label{fig:1}
+\end{figure}
+
+对于预备实验，5条1m线的质量测量分别如下:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{figures/photos/v02-弦线密度.jpg}
+    \caption{5条1m线的质量测量}
+    \label{fig:2}
+\end{figure}
+
+以下图片分别为实验过程：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{figures/photos/v02-实验一.jpg}
+    \caption{固定质量和频率测波长}
+    \label{fig:3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/photos/v02-实验二.jpg}
+    \caption{固定质量改变频率测波长}
+    \label{fig:4}
+\end{figure}
+
+实验三中砝码质量如下：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.52\textwidth]{figures/photos/v02-实验三砝码质量.jpg}
+    \caption{实验三砝码质量}
+    \label{fig:6}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/photos/v02-实验三.jpg}
+    \caption{固定频率改变质量测波长}
+    \label{fig:5}
+\end{figure}
+
+\section{结果与分析（30分）}
+\subsection{数据处理与结果（20分）}
+重力加速度 $g=9.793\ \mathrm{m\,s^{-2}}$。
+ \subsubsection{预备实验：测定棉线的线密度}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{|C{2.5cm}|C{2.5cm}|C{2.5cm}|C{2.5cm}|}
+\hline
+序号 & 弦线长度/m & 弦线质量/g & 线密度/(g/m) \\
+\hline
+1 & 1.000 & 0.123 & 0.123 \\
+2 & 1.000 & 0.125 & 0.125 \\
+3 & 1.000 & 0.127 & 0.127 \\
+4 & 1.000 & 0.128 & 0.128 \\
+5 & 1.000 & 0.125 & 0.125 \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent
+平均线密度为 $\mu = 0.126$ g/m
+
+\subsubsection{实验一：固定张力和频率}
+在此实验中，频率固定为75Hz，砝码质量固定为41.137g，测得波长如下：
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{|C{2.5cm}|C{2.5cm}|C{2.5cm}|C{2.5cm}|}
+\hline
+序号 & 波节距离（mm） & 波段数n & 波长（mm） \\
+\hline
+1 & 363.5 & 1 & 727.0 \\
+2 & 364.0 & 1 & 728.0 \\
+3 & 362.0 & 1 & 724.0 \\
+4 & 358.5 & 1 & 717.0 \\
+5 & 362.0 & 1 & 724.0 \\
+6 & 359.5 & 1 & 719.0 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{实验二：固定张力，改变频率}
+在此实验中，砝码质量固定为41.137g。相邻波节间距为 $\lambda/2$，故由测得的波节距离求得波长；再由 $v=f\lambda$ 计算各组波速，结果如下：
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.28}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|C{2.5cm}|C{2.5cm}|C{2.5cm}|C{2.5cm}|C{2.5cm}|C{2.5cm}|}
+\hline
+序号 & 振动频率(Hz) & 波节距离（mm） & 波段数n & 波长（mm）& 波速（m/s） \\
+\hline
+1 & 60.0 & 552.0 & 1 & 1104.0 & 66.24 \\
+2 & 65.0 & 420.0 & 1 & 840.0 & 54.60 \\
+3 & 70.0 & 400.0 & 1 & 800.0 & 56.00 \\
+4 & 75.0 & 358.0 & 1 & 716.0 & 53.70 \\
+5 & 80.0 & 338.0 & 1 & 676.0 & 54.08 \\
+6 & 85.0 & 304.0 & 1 & 608.0 & 51.68 \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+由 $\mu=mg/(f^2\lambda^2)$ 可写成
+\[
+\frac{1}{f^2}=\mu\frac{\lambda^2}{mg}。
+\]
+令 $y=1/f^2$、$x=\lambda^2/(mg)$（均采用 SI 单位），按理论关系作过原点的最小二乘直线拟合，斜率即为线密度。由图可得
+\[
+\mu_2=1.141\times10^{-4}\ \mathrm{kg\,m^{-1}}=0.114\ \mathrm{g\,m^{-1}}。
+\]
+各组波速的平均值为 $\bar v_2=56.05\ \mathrm{m\,s^{-1}}$。相较预备实验所得的 $0.126\ \mathrm{g\,m^{-1}}$，该拟合结果的相对偏差为 $-9.5\%$；数据仍体现出频率增大时波长相应减小的趋势。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[width=0.78\textwidth,height=6.4cm,
+        xlabel={$\lambda^2/(mg)$ ($\mathrm{s^2\,m\,kg^{-1}}$)},
+        ylabel={$1/f^2$ ($\mathrm{s^2}$)},
+        grid=both, scaled y ticks=false, yticklabel style={/pgf/number format/.cd,fixed,precision=5},
+        legend style={at={(0.97,0.97)},anchor=north east,font=\small}]
+    \addplot[only marks,mark=*,blue] coordinates {(3.025,0.00027778) (1.751,0.00023669) (1.589,0.00020408) (1.273,0.00017778) (1.134,0.00015625) (0.918,0.00013841)};
+    \addlegendentry{实验数据}
+    \addplot[red,domain=0.8:3.1,samples=2]{0.000114078*x};
+    \addlegendentry{过原点拟合}
+    \end{axis}
+    \end{tikzpicture}
+    \caption{实验二中 $1/f^2$ 与 $\lambda^2/(mg)$ 的关系}
+\end{figure}
+
+\subsubsection{实验三：固定频率，改变张力}
+在此实验中，频率固定为75Hz，波长和由 $v=f\lambda$ 算得的波速如下：
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.28}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|C{2.5cm}|C{2.5cm}|C{2.5cm}|C{2.5cm}|C{2.5cm}|C{2.5cm}|}
+\hline
+序号 & 质量（g） & 波节距离（mm） & 波段数n & 波长（mm）& 波速（m/s） \\
+\hline
+1 & 11.635 & 196.0 & 1 & 392.0 & 29.40 \\
+2 & 21.093 & 263.0 & 1 & 526.0 & 39.45 \\
+3 & 31.083 & 313.1 & 1 & 626.2 & 46.97 \\
+4 & 41.210 & 363.0 & 1 & 726.0 & 54.45 \\
+5 & 50.712 & 391.5 & 1 & 783.0 & 58.73 \\
+6 & 55.888 & 430.0 & 1 & 860.0 & 64.50 \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+频率不变时，关系式可整理为
+\[
+mg=\mu f^2\lambda^2。
+\]
+令 $y=mg$、$x=f^2\lambda^2$，作过原点的线性拟合，斜率给出
+\[
+\mu_3=1.364\times10^{-4}\ \mathrm{kg\,m^{-1}}=0.136\ \mathrm{g\,m^{-1}}。
+\]
+其相对预备实验值的偏差为 $8.2\%$。由表可见，砝码质量增大时张力增大，波长及波速均随之增大，符合 $v=\sqrt{T/\mu}$ 的定性规律。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[width=0.78\textwidth,height=6.4cm,
+        xlabel={$f^2\lambda^2$ ($\mathrm{m^2\,s^{-2}}$)},
+        ylabel={$mg$ (N)}, grid=both,
+        legend style={at={(0.03,0.97)},anchor=north west,font=\small}]
+    \addplot[only marks,mark=*,blue] coordinates {(864.36,0.11396) (1556.00,0.20657) (2205.94,0.30443) (2964.80,0.40363) (3448.25,0.49666) (4158.25,0.54736)};
+    \addlegendentry{实验数据}
+    \addplot[red,domain=700:4400,samples=2]{0.000136393*x};
+    \addlegendentry{过原点拟合}
+    \end{axis}
+    \end{tikzpicture}
+    \caption{实验三中 $mg$ 与 $f^2\lambda^2$ 的关系}
+\end{figure}
+
+\subsection{误差分析（10分）}
+\subsubsection{系统误差}
+1.张力近似：计算中取 $T=mg$，但滑轮摩擦以及弦与滑轮间的接触会使弦上的实际张力与 $mg$ 不完全相等。
+
+2.弦线非绝对均匀：棉线粗细和质量分布不均，局部线密度与预备实验测得的平均线密度会有差异。
+
+3.边界条件理想化：振动器端与滑轮端并非严格固定端，反射相位和有效弦长会略有变化。
+
+\subsubsection{测量误差}
+1.波长 $\lambda$ 的测量误差：波节有一定宽度，肉眼确定波节中心会有偏差；驻波未完全稳定或砝码仍有摆动时读数，会直接影响波长测量。
+
+2.仪器与频率读数：米尺的分度、估读以及频率显示的分辨率均会引入误差。实验一中 $\bar\lambda=723.2\ \mathrm{mm}$，由 $\rho=mg/(f^2\lambda^2)$，取 $u_m=1\ \mathrm{mg}$、$u_f=0.001\ \mathrm{Hz}$、波节距离读数不确定度 $u_L=0.5\ \mathrm{mm}$，有
+\[
+\frac{u_\rho}{\rho}=\sqrt{\left(\frac{u_m}{m}\right)^2+\left(\frac{2u_f}{f}\right)^2+\left(\frac{2u_L}{L}\right)^2}=0.277\%,
+\]
+其中 $L=\bar\lambda/2$。因此 $\rho=(0.1369\pm0.0004)\ \mathrm{g\,m^{-1}}$；它与预备实验结果 $0.126\ \mathrm{g\,m^{-1}}$ 相差约 $8.7\%$，说明张力近似和波节定位等系统因素比仪器读数更主要。
+
+\subsubsection{环境干扰}
+空气流动使弦振动不稳定；温度变化导致弦线热胀冷缩；实验台震动干扰驻波形成。
+
+\section{实验探讨与思考题（10分）}
+\subsection{实验探讨}
+本实验中，调节频率和砝码质量后能形成较清晰的驻波，说明弦上波速主要由张力和线密度决定。实验二的平均波速约为 $56.05\ \mathrm{m\,s^{-1}}$，与理论量级一致；实验三中波速随张力增大而增大。两次拟合得到的线密度与直接称量结果存在约 $10\%$ 的差别，主要与滑轮摩擦、弦线不均匀及波节位置判断有关。若测量跨越更多波节的距离，并等待砝码完全静止后再读数，结果应会更稳定。
+
+\subsection{思考题}
+\subsubsection{什么叫驻波,它形成的条件是什么?}
+驻波是两列频率相同、振幅相近、沿同一直线反向传播的波叠加形成的波形。它的波节和波腹位置固定，能量不沿弦持续传输。形成稳定驻波需要入射波与反射波相干叠加，并满足边界条件；对两端近似固定的弦而言，弦长应满足 $L=n\lambda/2$。
+
+\subsubsection{如何用驻波法测量未知振源的频率?}
+先用已知张力和线密度的弦线建立驻波，通过相邻波节距离求出波长 $\lambda$。由 $v=\sqrt{T/\mu}$ 算出波速后，未知振源频率为 $f=v/\lambda$。为减小误差，可测量多个相邻波节间的总距离，再换算波长并重复测量取平均。
+
+\subsubsection{本实验的误差主要来源在哪里?}
+主要误差来自波节位置的判断和张力不等于理想的 $mg$。波节有宽度，驻波不稳时读数会使波长偏差被放大；此外，滑轮摩擦、砝码摆动以及弦线线密度不均匀都会使实际张力或局部线密度偏离计算模型。
+\end{fullreportonly}
+\insertnotes
+\end{document}

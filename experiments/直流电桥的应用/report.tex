@@ -1,0 +1,441 @@
+\documentclass[]{../../templates/Report}
+\settemplatedir{../../templates/}
+
+\usepackage{amssymb, amsfonts, bm}
+% 思考题答案的列举：用 ①②③ 与题干编号（1）（2）区分层次
+\newlist{answerlist}{enumerate}{1}
+\setlist[answerlist,1]{label=\textcircled{\arabic*}, leftmargin=2.5em, itemsep=0.1em}
+
+\exname{直流电桥的应用} %实验名称
+\extable{9} %实验桌号（请填写）
+\instructor{宋斌} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{9} %月
+\nday{22} %日（请确认实际实验日期）
+\nweekday{二} %星期几
+\daypart{上午} %上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\setcounter{page}{0}
+\maketitle
+
+\section{预习报告（10分）}
+\subsection{实验综述（5分）}
+\subsubsection{实验原理}
+本实验利用直流电桥测量未知电阻，并利用非平衡电桥研究铜电阻随温度的变化规律。
+
+惠斯通电桥由四个桥臂组成，当检流计中无电流通过时，电桥达到平衡状态。设四个桥臂电阻分别为 $R_1$、$R_2$、$R_s$ 和 $R_x$，则平衡条件为
+\begin{equation}
+    \frac{R_1}{R_2}=\frac{R_x}{R_s},
+\end{equation}
+因此待测电阻为
+\begin{equation}
+    R_x=\frac{R_1}{R_2}R_s.
+\end{equation}
+
+为减小比例臂等因素引入的系统误差，实验采用交换法进行测量。交换相关桥臂后再次调节电桥平衡，若两次测得的标准电阻分别为 $R_s$ 和 $R_s'$，则待测电阻的最佳估计值为
+\begin{equation}
+    R_x=\sqrt{R_sR_s'}.
+\end{equation}
+
+在测量 Cu50 铜电阻温度系数时，采用直流非平衡电桥。首先在初始温度下调节电桥达到预平衡，此时桥路输出电压近似为零。随着铜电阻温度升高，其阻值发生变化，电桥失去平衡并产生非平衡输出电压 $U$。输出电压与桥臂电阻的变化存在确定关系，因此可根据非平衡电桥的完整输出公式，由测得的 $U$ 计算各温度下铜电阻的阻值 $R(t)$。
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[height=4cm]{figures/diagrams/惠斯通电桥.jpeg}
+        \caption{惠斯通电桥电路图}
+        \label{fig:whetstone}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[height=4cm]{figures/diagrams/非平衡电桥.png}
+        \caption{非平衡电桥电路图}
+        \label{fig:nonbalance}
+    \end{subfigure}
+\caption{直流电桥电路图}
+\end{figure}
+
+由于本实验中铜电阻的变化量 $\Delta R$ 较大，不满足
+\begin{equation}
+    \Delta R \ll R,
+\end{equation}
+因此不能采用小电阻变化条件下的线性近似公式，而应使用非平衡电桥的完整关系进行计算。
+
+在实验温度范围内，铜电阻与温度近似满足线性关系
+\begin{equation}
+    R(t)=R_0(1+\alpha_0 t)
+        =R_0+R_0\alpha_0 t,
+\end{equation}
+其中 $R_0$ 为 $0\,^\circ\mathrm{C}$ 时的电阻，$\alpha_0$ 为铜电阻的温度系数。实验测得不同温度下的 $R(t)$ 后，作 $R(t)-t$ 图并进行线性拟合。若拟合关系为
+\begin{equation}
+    R(t)=kt+b,
+\end{equation}
+则有
+\begin{equation}
+    R_0=b,
+    \qquad
+    \alpha_0=\frac{k}{R_0}=\frac{k}{b}.
+\end{equation}
+由此可求得 Cu50 铜电阻的温度系数，并与理论值比较计算相对误差。
+
+\subsubsection{实验方法}
+本实验包括直流平衡电桥测未知电阻和非平衡电桥测量 Cu50 铜电阻温度系数两部分。首先搭建直流平衡电桥，选择合适的检流计灵敏度和比例臂，通过调节标准电阻使检流计示零。采用交换法分别记录交换前后的标准电阻值，并根据
+\[
+R_x=\sqrt{R_sR_s'}
+\]
+计算待测电阻的最佳估计值，同时分析其不确定度并计算电桥灵敏度。
+
+随后搭建直流非平衡电桥，将 Cu50 铜电阻接入桥臂，调节电桥使其在初始状态下达到预平衡。对铜电阻逐渐加热，每隔约 $5^\circ\mathrm{C}$ 记录一次温度 $t$ 和对应的非平衡输出电压 $U$。依据非平衡电桥的输入输出关系计算电阻变化量 $\Delta R$，进而得到各温度下的电阻值 $R_t$。最后绘制 $R_t-t$ 曲线，通过线性拟合或图解法求得 $0^\circ\mathrm{C}$ 时的电阻 $R_0$ 及电阻温度系数 $\alpha$，并与理论值比较，计算相对误差。
+
+\subsection{实验重点（3分）}
+掌握直流电桥的平衡调节、交换法测阻及非平衡电桥的测量原理，正确处理 $U$、$\Delta R$ 与 $R_t$ 的关系，并由 $R_t-t$ 曲线求取铜电阻温度系数。
+
+\subsection{实验难点（2分）}
+难点在于准确判断电桥平衡点、合理选择比例臂和检流计灵敏度，并保证加热过程中温度与电压同步稳定，以减小测量误差并提高拟合结果的准确性。
+
+\begin{fullreportonly}
+\section{实验操作与原始数据（50分）}
+原始数据记录如图~\ref{fig:raw} 所示，实验操作过程如图~\ref{fig:process-resistance}、图~\ref{fig:process-temperature} 所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/photos/原始数据.jpg}
+    \caption{原始数据}
+    \label{fig:raw}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{figures/photos/测电阻.jpg}
+    \caption{自组惠斯登电桥测电阻的实验过程}
+    \label{fig:process-resistance}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{figures/photos/测温度系数.jpg}
+    \caption{卧式非平衡电桥测温度系数的实验过程}
+    \label{fig:process-temperature}
+\end{figure}
+
+\section{结果与分析（30分）}
+\subsection{数据处理与结果（20分）}
+\subsubsection{实验一：自组惠斯登电桥测电阻}
+
+实验一将电源电压调至 $4.5\,\mathrm{V}$，接线及调节过程见图~\ref{fig:process-resistance}。交换前后比例臂均取
+$R_1=R_2=200\,\Omega$，故比率为 1。原始读数整理见表~\ref{tab:exchange}。
+
+\begin{table}[H]
+    \centering
+    \caption{交换法测量数据}
+    \label{tab:exchange}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{ccccc}
+        \toprule
+        状态 & $R_1/\Omega$ & $R_2/\Omega$ & 平衡电阻 & 读数/\(\Omega\) \\
+        \midrule
+        交换前 & 200 & 200 & $R_s$  & 221.9 \\
+        交换后 & 200 & 200 & $R_s'$ & 221.9 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+由交换法计算待测电阻：
+\begin{equation}
+    \overline{R_x}=\sqrt{R_sR_s'}
+    =\sqrt{221.9\times221.9}=221.9\,\Omega .
+\end{equation}
+
+电桥重新调至平衡后，使标准电阻改变
+$\Delta R_s^{*}=0.1\,\Omega$，检流计相应偏转 $\Delta d=28$ 格。电桥灵敏度为
+\begin{equation}
+    S=\frac{\Delta d}{\Delta R_s^{*}/R_s}
+    =\frac{28}{0.1/221.9}=6.2132\times10^{4}.
+\end{equation}
+
+电阻箱共有 6 个旋钮，计算时取 $m=6$：
+\begin{align}
+    E&=\frac{\Delta R_x}{\overline{R_x}}
+    =\sqrt{\left(0.001+\frac{0.002m}{R_s}\right)^2
+    +\left(\frac{0.2}{S}\right)^2} \\
+    &=\sqrt{\left(0.001+\frac{0.002\times6}{221.9}\right)^2
+    +\left(\frac{0.2}{6.2132\times10^4}\right)^2}
+    =1.054\times10^{-3},\\
+    \Delta R_x&=E\overline{R_x}=0.234\,\Omega .
+\end{align}
+实验一结果为
+\begin{equation}
+    \boxed{r=R_x=(221.9\pm0.2)\,\Omega},\qquad E=0.105\%.
+\end{equation}
+
+\subsubsection{实验二：直流非平衡电桥测变温电阻温度系数}
+
+本实验采用卧式电桥，接线后将电压调至 $3.0\,\mathrm{V}$，过程见图~\ref{fig:process-temperature}。初始温度
+$t_0=25.8\,^{\circ}\mathrm{C}$ 时调至预平衡，$U_0=0.0\,\mathrm{mV}$、
+$R_{t_0}=56.1\,\Omega$。
+
+由卧式电桥计算公式：
+\begin{equation}
+    U=\frac{\delta E}{4+2\delta},\qquad
+    \delta=\frac{\Delta R}{R},
+\end{equation}
+反解得
+\begin{equation}
+    \delta=\frac{4U}{E-2U},\qquad
+    \Delta R=56.1\frac{4U}{3.00-2U},\qquad
+    R_t=56.1+\Delta R,
+    \label{eq:nonbalance-calc}
+\end{equation}
+其中计算时 $U$、$E$ 均以 V 代入。数据处理结果见表~\ref{tab:nonbalance-full}。
+
+\begin{table}[H]
+    \centering
+    \caption{非平衡电桥实验数据及计算结果}
+    \label{tab:nonbalance-full}
+    \renewcommand{\arraystretch}{1.20}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{c*{9}{c}}
+        \toprule
+        次数 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+        \midrule
+        $t/{}^{\circ}\mathrm{C}$ & 25.8 & 30.0 & 35.0 & 40.0 & 45.0 & 50.0 & 55.0 & 60.0 & 65.0 \\
+        $U/\mathrm{mV}$ & 0.0 & 12.9 & 26.8 & 41.1 & 54.6 & 68.1 & 81.0 & 93.4 & 106.5 \\
+        $\Delta R/\Omega$ & 0.000 & 0.973 & 2.041 & 3.161 & 4.238 & 5.336 & 6.405 & 7.450 & 8.575 \\
+        $R_t/\Omega$ & 56.100 & 57.073 & 58.141 & 59.261 & 60.338 & 61.436 & 62.505 & 63.550 & 64.675 \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+将温度与电阻整理为表~\ref{tab:rt-t}。
+\begin{table}[H]
+    \centering
+    \caption{温度--电阻数据表}
+    \label{tab:rt-t}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{cc@{\hspace{1.5cm}}cc@{\hspace{1.5cm}}cc}
+        \toprule
+        $t/{}^{\circ}\mathrm{C}$ & $R_t/\Omega$ &
+        $t/{}^{\circ}\mathrm{C}$ & $R_t/\Omega$ &
+        $t/{}^{\circ}\mathrm{C}$ & $R_t/\Omega$ \\
+        \midrule
+        25.8 & 56.100 & 40.0 & 59.261 & 55.0 & 62.505 \\
+        30.0 & 57.073 & 45.0 & 60.338 & 60.0 & 63.550 \\
+        35.0 & 58.141 & 50.0 & 61.436 & 65.0 & 64.675 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+对 $R_t-t$ 作最小二乘直线拟合，结果如图~\ref{fig:rt-fit}：
+\begin{equation}
+    R_t=(0.21774\pm0.00071)t+(50.524\pm0.033)\quad(\Omega),
+    \qquad R^2=0.999926.
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.60\textwidth]{figures/plots/Rt_t_fit.pdf}
+    \caption{$R_t-t$ 关系及线性拟合}
+    \label{fig:rt-fit}
+\end{figure}
+
+由 $R_t=R_0(1+\alpha_0t)$ 可得
+\begin{equation}
+    \boxed{R_0=(50.524\pm0.033)\,\Omega},\qquad
+    \boxed{\alpha_0=(4.310\pm0.017)\times10^{-3}\,{}^{\circ}\mathrm{C}^{-1}}.
+\end{equation}
+取铜电阻温度系数参考值 $\alpha_{\mathrm{ref}}=4.28\times10^{-3}\,{}^{\circ}\mathrm{C}^{-1}$，相对误差为
+\begin{equation}
+    \varepsilon_r=\frac{|\alpha_0-\alpha_{\mathrm{ref}}|}{\alpha_{\mathrm{ref}}}
+    \times100\%=0.69\%.
+\end{equation}
+
+\subsection{误差分析（10分）}
+\subsubsection{实验一：自组惠斯登电桥测电阻}
+
+实验一的测量结果为
+\[
+R_x=(221.9\pm0.2)\,\Omega,\qquad E=0.105\%.
+\]
+
+\paragraph{(1) 电阻箱的固有误差}
+电阻箱的准确度由
+\[
+\frac{\Delta R_s}{R_s}=0.001+\frac{0.002m}{R_s}
+\]
+确定。本实验中 $m=6$、$R_s=221.9\,\Omega$，该项为 $1.054\times10^{-3}$，是合成不确定度的主要部分。此外，电阻箱最小步进为 $0.1\,\Omega$，比这一数值更小的平衡点变化不能直接读出；旋钮接触状态也会使实际阻值与标称值略有差别。
+
+\paragraph{(2) 电桥灵敏度限制}
+本次测得 $S=6.2132\times10^4$，由检流计分辨能力引入的相对不确定度为
+\[
+\frac{0.2}{S}=3.22\times10^{-6}.
+\]
+这一项比电阻箱固有误差小两个数量级，对总不确定度的影响较小。不过，检流计零点漂移、指针摆动以及人工判断零位仍会使平衡点产生波动。
+
+\paragraph{(3) 其他误差}
+交换前后读数相同，说明交换法减小了比例臂实际阻值不等造成的影响，但接线柱、插头和导线的接触电阻不能完全消除。实验一使用 $4.5\,\mathrm{V}$ 电压，连续通电会使桥臂和待测电阻发热，从而改变阻值。实验时应先粗调，再短时接通检流计细调，并尽量缩短连续通电时间。
+
+\subsubsection{实验二：直流非平衡电桥测温度系数}
+
+实验二的计算结果为
+\[
+R_0=(50.524\pm0.033)\,\Omega,\qquad
+\alpha_0=(4.310\pm0.017)\times10^{-3}\,{}^{\circ}\mathrm{C}^{-1},
+\qquad \varepsilon_r=0.69\%.
+\]
+
+\paragraph{(1) 非平衡电桥测量的统计与误差}
+本实验共记录 9 组数据，温度范围为 $25.8\sim65.0\,{}^{\circ}\mathrm{C}$，计算得到的电阻由 $56.100\,\Omega$ 增至 $64.675\,\Omega$。温度升高时输出电压和电阻均单调增加，没有出现明显突变。
+
+测量误差主要来自温度和电压读数。升温时铜电阻与温度计需要一定时间才能达到热平衡，如果温度仍在变化就读数，记录的温度和电压不对应同一稳定状态。铜电阻与温度计的位置不同、恒温槽内温度分布不均，也会使温度计示值偏离铜电阻的实际温度。电压表的零点和分辨率会影响毫伏读数，导线电阻、接触电阻以及其他桥臂受热后的阻值变化也会叠加到电桥输出中。计算按桥压 $3.00\,\mathrm{V}$ 处理，若桥压波动，式~\eqref{eq:nonbalance-calc} 中的 $\Delta R$ 会产生系统偏差。
+
+\paragraph{(2) 非平衡电桥的线性拟合误差分析}
+线性拟合得到
+\[
+R_t=(0.21774\pm0.00071)t+(50.524\pm0.033)\quad(\Omega),
+\qquad R^2=0.999926.
+\]
+$R^2$ 接近 1，说明测量范围内 $R_t$ 与 $t$ 的线性关系较好。拟合给出的不确定度只反映各数据点相对拟合直线的离散程度，没有包括温度计、电压表和桥路的系统误差。本实验只测量了一组升温数据，缺少重复测量和降温数据，因此也不能由拟合结果单独判断热滞后的大小。改进时应在每个温度点稳定后同步读取温度、电压和桥压，并增加重复升温及降温测量。
+
+\section{实验探讨与思考题（10分）}
+\subsection{实验探讨}
+交换法能有效削弱比例臂系统误差；非平衡电桥输出随温度单调增大，$R_t-t$ 线性显著。实验中应在各温度点充分恒温后同步读数，并保持桥压稳定，以进一步减小热滞后和漂移。
+
+\subsection{思考题}
+\subsubsection{为了提高电桥测量灵敏度，应采取哪些措施？为什么？}
+提高电桥测量灵敏度的主要措施如下：
+
+\begin{answerlist}
+    \item \textbf{适当提高电桥电源电压}
+
+    在电桥参数不变的情况下，电源电压增大后，电桥偏离平衡时检流计两端的电压变化也会增大，从而使检流计产生更明显的偏转。因此，适当提高电源电压可以提高电桥的测量灵敏度。
+
+    但电源电压不能过高，否则会使被测电阻和桥臂电阻发热，导致电阻值随温度变化，从而引入额外误差。
+
+    \item \textbf{选用灵敏度较高、内阻合适的检流计}
+
+    检流计灵敏度越高，在相同的不平衡电压作用下产生的偏转越明显，因此能够检测到更小的电桥失衡量，提高平衡判断的准确性。
+
+    同时，检流计内阻应与电桥输出电阻合理匹配，以获得较大的检流计电流和较好的响应。
+
+    \item \textbf{合理选择桥臂电阻，使桥臂参数尽量匹配}
+
+    当电桥各桥臂电阻数量级接近、比例关系合理时，电桥在平衡点附近对被测电阻微小变化的响应较明显，可提高测量灵敏度。
+
+    对于双臂电桥，还应尽量保证两组比率臂满足
+
+    \[
+    \frac{R_1}{R_2}
+    =
+    \frac{R_3}{R_4},
+    \]
+
+    以减小引线电阻和接触电阻对测量结果的影响，提高测量的有效灵敏度。
+
+    \item \textbf{减小接触电阻及外界干扰}
+
+    测量时应保证接线牢固、接触良好，并尽量缩短连接导线，避免接触不良造成电桥输出波动。同时应减小温度变化、电磁干扰等因素的影响，使检流计能够准确反映电桥的微小失衡。
+\end{answerlist}
+
+综上，提高电桥测量灵敏度的关键是增大电桥失衡时的输出信号、提高检流计对微小信号的响应能力，并减小各种附加电阻和外界干扰。但提高电源电压等措施应适度，以避免因发热等因素增加测量误差。
+
+\subsubsection{用电桥测电阻时，若线路接通后检流计指针总是往一个方向偏转或总不偏转，试分析是什么原因？}
+当电桥线路接通后，若检流计指针始终向同一方向偏转，通常说明电桥始终无法达到平衡状态，可能的原因有：
+
+\begin{answerlist}
+    \item 被测电阻与标准电阻或比率臂的选择不合适，使电桥平衡点超出可调范围；
+    \item 某一桥臂接线错误、接触不良或存在断路，使桥路比例关系无法正常建立；
+    \item 被测电阻接线端接错，特别是在双臂电桥中，电流端和电位端接线不正确；
+    \item 检流计零点未调好，或检流计极性接反，也可能造成偏转方向异常。
+\end{answerlist}
+
+若检流计指针始终不偏转，则可能有以下原因：
+
+\begin{answerlist}
+    \item 电源未接通、电源电压过低或电源回路存在断路；
+    \item 检流计支路未接通，检流计损坏，或检流计灵敏度调得过低；
+    \item 某些接线点接触不良，使电桥中没有正常电流流过；
+    \item 电桥恰好处于平衡状态，但若调节桥臂后仍无任何偏转，则应优先检查检流计和电源回路。
+\end{answerlist}
+
+因此，如果遇到上述现象，应依次检查电源、检流计、各桥臂接线及接触情况，并确认标准电阻和比率臂的选择是否合适。
+
+\subsubsection{惠斯登电桥比率臂选取的原则是什么？为什么要这样选取？}
+惠斯登电桥中，比率臂的选取原则是：\textbf{应根据被测电阻的估计值，选择合适的比率，使电桥平衡时标准电阻落在其有效调节范围内，并尽量使两比率臂阻值接近。}
+
+设惠斯登电桥平衡条件为
+
+\[
+\frac{R_1}{R_2}=\frac{R_x}{R_s},
+\]
+
+则被测电阻为
+
+\[
+R_x=R_s\frac{R_1}{R_2}.
+\]
+
+因此，应根据被测电阻 $R_x$ 的大致范围选择比率臂 $R_1$ 和 $R_2$，使标准电阻 $R_s$ 在接近平衡时处于适中的数值范围，避免调节到量程的极限位置。
+
+通常应尽量选择
+
+\[
+\frac{R_1}{R_2}\approx 1,
+\]
+
+即使两比率臂阻值相近。这样做的原因是，当各桥臂电阻数量级接近时，电桥在平衡点附近对电阻微小变化的响应较灵敏，检流计偏转更明显，从而有利于准确判断平衡位置，提高测量灵敏度和测量精度。
+
+此外，合理选择比率臂还可以充分利用标准电阻的有效位数，减小读数误差。因此，在实际测量中，应先估计被测电阻的数量级，再选择合适的比率臂，使标准电阻调节值处于量程中部附近，并尽量避免使用过大或过小的比率。
+
+\subsubsection{简述非平衡电桥与平衡电桥之间的区别。}
+平衡电桥和非平衡电桥的主要区别在于测量方式和输出信号不同。
+
+\begin{answerlist}
+    \item \textbf{平衡电桥}
+
+    平衡电桥通过调节桥臂参数，使检流计电流为零，即电桥达到平衡状态。此时根据电桥的平衡条件计算被测电阻。其特点是采用零示法测量，测量精度较高，但测量过程中需要反复调节，测量速度较慢。
+
+    \item \textbf{非平衡电桥}
+
+    非平衡电桥不要求电桥达到平衡状态，而是直接测量电桥输出端的不平衡电压或电流，并根据输出量与被测参数之间的关系求得被测量。其特点是测量速度快，适合连续测量和动态测量，常用于传感器测量系统中。
+\end{answerlist}
+
+综上，平衡电桥主要依靠电桥平衡条件进行精密测量，而非平衡电桥则利用不平衡输出信号反映被测量的变化。
+
+\subsubsection{非平衡电桥在工程中有哪些应用？举例说明。}
+非平衡电桥主要用于把电阻的微小变化转换为电压或电流信号，因此广泛应用于各种传感器测量系统中，特别适合连续测量和动态测量。
+
+例如：
+
+\begin{answerlist}
+    \item \textbf{应变测量}
+
+    电阻应变片受力后阻值发生微小变化，将其接入非平衡电桥后，可通过测量桥路输出电压来反映应变大小。该方法广泛应用于称重传感器、压力传感器以及结构应力测试中。
+
+    \item \textbf{温度测量}
+
+    将热敏电阻或金属电阻温度传感器接入电桥，当温度变化引起其阻值变化时，电桥产生相应的不平衡输出电压，从而实现温度测量与控制。
+
+    \item \textbf{压力和力的测量}
+
+    压力或外力作用在弹性元件上，使粘贴其上的应变片阻值发生变化，再利用非平衡电桥将这种变化转换为电信号，实现压力、拉力或重量的测量。
+
+    \item \textbf{位移和振动测量}
+
+    某些电阻式位移传感器可与非平衡电桥组合，将位移或振动引起的电阻变化转换成连续变化的电压信号，便于后续放大、采集和处理。
+\end{answerlist}
+
+综上，非平衡电桥的主要工程用途是将传感器电阻的微小变化转换为便于测量和处理的电信号，因此常用于应变、温度、压力、力、位移及振动等参数的检测。
+
+\end{fullreportonly}
+\insertnotes
+\end{document}

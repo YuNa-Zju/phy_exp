@@ -1,0 +1,397 @@
+\documentclass[]{../../templates/Report}
+\settemplatedir{../../templates/}
+
+\usepackage{amssymb, amsfonts, bm}
+\usepackage{longtable}
+
+\pgfplotsset{compat=1.18}
+
+\exname{{\fontsize{9.5pt}{11pt}\selectfont 分光计的调整和使用+棱镜偏向角特性}} %实验名称
+\extable{6} %实验桌号（请填写）
+\instructor{王兆英} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{12} %月
+\nday{1/8} %日（请确认实际实验日期）
+\nweekday{二} %星期几
+\daypart{上午} %上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\setcounter{page}{0}
+\maketitle
+
+\section{预习报告（10分）}
+\subsection{实验综述（5分）}
+
+\subsubsection{分光计的调整和使用}
+\textbf{实验现象：}透过自准直望远镜观察载物台上的双面平面镜时，可见分划板亮十字经镜面反射形成的清晰绿十字像；
+载物台旋转$180^\circ$时，两反射像的高度差直观反映望远镜光轴与载物台平面相对仪器主轴的倾斜。放置三棱镜后，平行光经棱镜两光学面反射，在望远镜左右对称方位可分别观察到清晰的狭缝反射像。
+
+\textbf{实验原理：}分光计主要由底座、平行光管、载物台、自准直望远镜和角刻度盘组成。利用自准直法（图\ref{fig:spectrometer}(a)）使物镜焦平面上的亮十字经平面镜反射后仍成清晰像于分划板，配合“都上/都下调望远镜、一上一下调平台”的减半逼近法，实现“等高共轴、两个焦距、三个垂直”的调节目标（望远镜对无穷远调焦、平行光管出平行光；望远镜光轴、平行光管光轴及载物台平面均垂直于仪器主轴）。测量三棱镜顶角$A$采用棱脊分束法（图\ref{fig:spectrometer}(b)），平行光分射棱镜两光学面，两反射光夹角$\alpha=2A$，借助相隔$180^\circ$的双游标（窗口I、II）读数可消除偏心差：
+\begin{equation}
+    A = \frac{|\theta_{\text{右I}}-\theta_{\text{左I}}|+|\theta_{\text{右II}}-\theta_{\text{左II}}|}{4}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.44\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/diagrams/自准直法光路图.png}
+        \caption{自准直法原理光路图}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/diagrams/棱脊分束法测顶角.png}
+        \caption{棱脊分束法测顶角光路图}
+    \end{subfigure}
+    \caption{分光计调整及三棱镜顶角测量光路图}
+    \label{fig:spectrometer}
+\end{figure}
+
+\textbf{实验方法：}先目测预调使各部件大致水平；再用双面平面镜依次完成目镜调焦与叉丝摆正、减半逼近法调节望远镜与载物台双垂直（含正交方向仅调$c$螺钉），以及平行光管狭缝调焦与光轴调平；最后将三棱镜置于载物台中央，用棱脊分束法分别在左右位置读取双游标示数，多次测量计算顶角$A$及不确定度。
+
+\subsubsection{棱镜偏向角特性}
+\textbf{实验现象：}以高压汞灯照明狭缝，复色平行光经三棱镜两次折射后向底边偏折，并色散为紫（$404.7\,\text{nm}$）、蓝（$435.8\,\text{nm}$）、绿（$546.1\,\text{nm}$）、黄（$577.0\,\text{nm}$）等明亮单色谱线；缓慢转动载物台改变入射角时，各谱线偏向角$\delta$先减小后增大，在最小偏向角$\delta_{\min}$处谱线移动方向发生逆转。
+
+\textbf{实验原理：}单色平行光以入射角$i_1$射入顶角为$A$的三棱镜，经两光学面折射后以$i_4$出射，偏向角满足$\delta = i_1 + i_4 - A$。当光路对称（$i_1=i_4$、$i_2=i_3=A/2$，镜内折射光线平行于底边$BC$，图\ref{fig:min_dev}）时，偏向角取极小值$\delta_{\min}$，由折射定律可得棱镜对该波长单色光的折射率：
+\begin{equation}
+    n = \frac{\sin\dfrac{A+\delta_{\min}}{2}}{\sin\dfrac{A}{2}}
+\end{equation}
+
+\begin{figure}[H]
+    \vspace{-4pt}
+    \centering
+    \includegraphics[width=0.47\textwidth]{figures/diagrams/最小偏向角光路图.png}
+    \vspace{-4pt}
+    \caption{三棱镜最小偏向角对称光路图}
+    \label{fig:min_dev}
+\end{figure}
+
+\textbf{实验方法：}在调好的分光计上放置三棱镜，先测出入射光直透方向，再以汞灯照明，缓慢转动载物台找到紫、蓝、绿、黄各谱线的转向逆转位置，用望远镜对准并记录双游标读数，求得对应最小偏向角$\delta_{\min}$，进而计算各波长折射率$n$并绘制色散曲线$n(\lambda)$。
+
+\subsection{实验重点（3分）}
+\noindent\textbf{（一）分光计的调整和使用}
+\begin{enumerate}[itemsep=2pt, topsep=3pt, parsep=0pt]
+    \item 熟悉分光计结构与各调节螺钉作用，掌握自准直法与减半逼近法调节要点；
+    \item 掌握双游标读数消除偏心差的方法，并能用棱脊分束法准确测量三棱镜顶角$A$。
+\end{enumerate}
+
+\noindent\textbf{（二）棱镜偏向角特性}
+\begin{enumerate}[itemsep=2pt, topsep=3pt, parsep=0pt]
+    \item 理解偏向角随入射角的变化规律及最小偏向角$\delta_{\min}$的对称光路条件；
+    \item 准确测量汞灯各单色谱线的最小偏向角，计算折射率$n$并绘制、分析色散曲线$n(\lambda)$。
+\end{enumerate}
+
+\subsection{实验难点（2分）}
+\noindent\textbf{（一）分光计的调整和使用}
+\begin{enumerate}[itemsep=2pt, topsep=3pt, parsep=0pt]
+    \item 目镜与物镜调焦需彻底消除视差，并将叉丝摆正使其与十字像移动轨迹平行；
+    \item 减半逼近法调节望远镜光轴与载物台平面垂直于主轴时步骤繁多，正交方向仅能调节$c$螺钉；
+    \item 刻度盘读数过$0^\circ/360^\circ$处时需注意角度修正。
+\end{enumerate}
+
+\noindent\textbf{（二）棱镜偏向角特性}
+\begin{enumerate}[itemsep=2pt, topsep=3pt, parsep=0pt]
+    \item 转动载物台寻找谱线移动方向逆转点以准确判定最小偏向角$\delta_{\min}$易引入主观误差；
+    \item 汞灯紫光较暗且紫外辐射较强，需避免眼睛直视，同时轻拿轻放光学元件、勿触碰光学面。
+\end{enumerate}
+
+\begin{fullreportonly}
+\section{实验操作与原始数据（50分）}
+
+\subsection{分光计的调整}
+\begin{enumerate}
+    \item \textbf{目测预调：}观察分光计整体状态，分别微调平行光管、望远镜以及载物台下方的调平螺钉，使平行光管光轴、望远镜光轴和载物台平面大致处于水平状态。
+    \item \textbf{目镜调焦与叉丝摆正：}打开望远镜目镜照明电源，旋转目镜调节鼓轮使分划板上的十字叉丝和下方透射窗中的亮十字清晰可见；将双面平面镜置于载物台中央（镜面大致垂直于载物台$a$、$b$两螺钉的连线），前后伸缩目镜筒，使双面镜反射回来的绿色亮十字像清晰且与叉丝无视差。随后轻微转动载物台观察绿十字像的横向移动轨迹，松开目镜固定螺丝微调目镜方向并锁紧，使绿十字像的移动轨迹与叉丝横刻线严格平行。
+    \item \textbf{自准直法调“两垂直”：}利用减半逼近法调节望远镜光轴与载物台平面同时垂直于仪器主轴。将载物台旋转$180^\circ$，对比双面镜两面反射形成的绿十字像在视场中的高度位置，按照“都上或都下调望远镜俯仰螺钉，一上一下调载物台螺钉”的原则逐次逼近，直至载物台转过$180^\circ$前后两个反射像均稳定落在上刻线交点处（如图\ref{fig:2}所示）。接着将载物台转过$90^\circ$，此时仅调节载物台的第三个调平螺钉$c$，使该方向上的绿十字反射像也准确落在上刻线处。
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{figures/photos/十字.jpg}
+    \caption{调整后绿十字反射像与上刻线重合}
+    \label{fig:2}
+\end{figure}
+
+\begin{enumerate}[resume]
+    \item \textbf{平行光管调节：}移去双面平面镜，开启光源照亮平行光管狭缝，将望远镜转至与平行光管正对的位置。调节狭缝宽度至约$1\,\text{mm}$并前后移动狭缝套筒改变狭缝与物镜间距，使望远镜视场中出现清晰无视差的狭缝像。随后将狭缝套筒旋转$90^\circ$使其处于水平状态，调节平行光管倾角螺钉，使水平狭缝像与分划板下刻线重合（如图\ref{fig:3}所示），从而保证平行光管发出平行光且光轴垂直于仪器主轴。最后将狭缝套筒转回竖直位置，使其与竖直刻度线对齐。
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{figures/photos/水平.jpg}
+    \caption{狭缝旋转$90^\circ$后平行光与下刻线重合}
+    \label{fig:3}
+\end{figure}
+
+\subsection{棱脊分束法测量三棱镜顶角与原始数据}
+将三棱镜置于载物台中央，使其顶角$\angle A$的棱脊正对平行光管，两个光学面分别将入射平行光向左右两侧反射。固定载物台与游标盘，转动望远镜并在左右两个对称方位分别寻找狭缝的反射像；寻找时需注意通过挡光、观察像的粗细与颜色来排除邻近实验桌光源的干扰。微调望远镜使视场中的竖直狭缝像与分划板竖直刻度线重合（如图\ref{fig:4}所示），随即同时读取角刻度盘游标I窗与游标II窗的角度示数。为减小系统位置偏差的影响，每次完成一组左右方位测量后，均对三棱镜在载物台上的左右、前后位置进行微调，共重复测量6组数据，原始数据记录如图\ref{fig:1}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{figures/photos/竖直.jpg}
+    \caption{目镜中观察到的竖直狭缝反射像}
+    \label{fig:4}
+\end{figure}
+
+\subsection{棱镜偏向角特性}
+在调好的分光计上开启高压汞灯照明平行光管狭缝（操作时避免眼睛直视汞灯紫外辐射），将三棱镜置于载物台中央，使入射平行光射向三棱镜一光学面，经两次折射后在出射光侧用望远镜观察，可在视场中看到清晰分离的黄、绿、蓝、紫四条明亮单色谱线（如图\ref{fig:5}所示）。
+\begin{enumerate}
+    \item \textbf{测量三棱镜对汞灯绿光的最小偏向角：}以最明亮的绿光为测量对象，缓慢转动载物台改变入射角，同时转动望远镜追踪绿光狭缝像的移动。当绿光像移动至某一临界位置后停止前进并开始向反方向移动时，该转折点即对应最小偏向角位置。固定载物台并微调望远镜，使分划板竖直刻度线准确对准转折处绿光像中心，读取双游标示数$\varphi_1$、$\varphi_2$；随后移去三棱镜，将望远镜转至与平行光管正对的入射光直透方向，使白光狭缝像与竖直刻度线重合，记录直透方向双游标示数$\varphi_{10}$、$\varphi_{20}$。改变棱镜与仪器初始位置，重复测量6组数据。
+    \item \textbf{测量汞灯各单色光的最小偏向角：}保持同一白光直透基准方向$\varphi_0$（$\varphi_{10}=287^\circ 55'$，$\varphi_{20}=107^\circ 55'$），放回三棱镜，依次缓慢转动载物台寻找黄、绿（$546.0\,\text{nm}$）、蓝、紫四条谱线的逆转临界位置，分别用望远镜对准并记录双游标示数$\varphi_1$、$\varphi_2$。
+\end{enumerate}
+原始数据记录如图\ref{fig:1}与图\ref{fig:6}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{figures/photos/光谱.jpg}
+    \caption{目镜中观察到的汞灯四种单色谱线}
+    \label{fig:5}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/photos/原始数据1.jpg}
+    \caption{原始数据记录（一）}
+    \label{fig:1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/photos/原始数据2.jpg}
+    \caption{原始数据记录（二）}
+    \label{fig:6}
+\end{figure}
+
+\section{结果与分析（30分）}
+\subsection{数据处理与结果（20分）}
+\subsubsection{实验一：测量三棱镜顶角}
+采用棱脊分束法测量三棱镜顶角$\angle A$时，由几何光学反射定律可知，平行光经棱镜两光学面反射后的两束反射光夹角为$\alpha = 2\angle A$。为消除主刻度盘与游标盘中心不重合引入的偏心差，同时读取相隔$180^\circ$的游标I窗与游标II窗示数，单次测量的顶角计算公式为：
+\begin{equation}
+    \angle A = \frac{1}{4}\left(|\theta_{\text{右I}}-\theta_{\text{左I}}| + |\theta_{\text{右II}}-\theta_{\text{左II}}|\right)
+\end{equation}
+
+分光计刻度盘读数范围为$0^\circ 0' \sim 359^\circ 59'$。计算角差时，若$|\theta_{\text{右I}}-\theta_{\text{左I}}|$或$|\theta_{\text{右II}}-\theta_{\text{左II}}|$大于$180^\circ$，说明望远镜转动过程跨越了刻度盘$0^\circ/360^\circ$零点，应对较小的角度值先加$360^\circ 0'$后再求差。
+数据处理结果如表\ref{tab:apex_angle}所示。
+
+\begin{table}[H]
+    \centering
+    \caption{棱脊分束法测量三棱镜顶角原始数据与处理结果}
+    \label{tab:apex_angle}
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{ccccccccc}
+        \toprule
+        \multirow{2}{*}{次数} & \multicolumn{2}{c}{方位左} & \multicolumn{2}{c}{方位右} & \multirow{2}{*}{$|\theta_{\text{右I}}-\theta_{\text{左I}}|$} & \multirow{2}{*}{$|\theta_{\text{右II}}-\theta_{\text{左II}}|$} & \multirow{2}{*}{$\angle A$} & \multirow{2}{*}{$\overline{\angle A}$} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+        & 游标I窗 & 游标II窗 & 游标I窗 & 游标II窗 & & & & \\
+        \midrule
+        1 & $295^\circ 39'$ & $115^\circ 36'$ & $175^\circ 00'$ & $355^\circ 00'$ & $120^\circ 39'$ & $120^\circ 36'$ & $60^\circ 19'$ & \multirow{6}{*}{$60^\circ 03'$} \\
+        2 & $295^\circ 40'$ & $115^\circ 39'$ & $175^\circ 00'$ & $355^\circ 00'$ & $120^\circ 40'$ & $120^\circ 39'$ & $60^\circ 20'$ & \\
+        3 & $268^\circ 16'$ & $88^\circ 15'$  & $147^\circ 55'$ & $327^\circ 55'$ & $120^\circ 21'$ & $120^\circ 20'$ & $60^\circ 10'$ & \\
+        4 & $267^\circ 20'$ & $87^\circ 20'$  & $147^\circ 47'$ & $327^\circ 47'$ & $119^\circ 33'$ & $119^\circ 33'$ & $59^\circ 47'$ & \\
+        5 & $338^\circ 10'$ & $158^\circ 07'$ & $218^\circ 40'$ & $38^\circ 40'$  & $119^\circ 30'$ & $119^\circ 27'$ & $59^\circ 44'$ & \\
+        6 & $344^\circ 15'$ & $164^\circ 14'$ & $224^\circ 17'$ & $44^\circ 12'$  & $119^\circ 58'$ & $120^\circ 02'$ & $60^\circ 00'$ & \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+求得算术平均值为：
+\[
+\overline{\angle A} = \frac{1}{6}\sum_{i=1}^{6} A_i = 60^\circ 03.25' \approx 60^\circ 03'.
+\]
+
+\subsubsection{不确定度与最终测量结果}
+\begin{enumerate}
+    \item \textbf{A类不确定度：}由贝塞尔公式计算6次重复测量的A类不确定度：
+    \[
+    u_a = \sqrt{\frac{1}{n(n-1)}\sum_{i=1}^{n}(A_i - \overline{A})^2}
+    = \sqrt{\frac{1}{6\times 5}\sum_{i=1}^{6}(A_i - 60^\circ 03.25')^2}
+    = \sqrt{\frac{1213.625}{30}} \approx 6.36'.
+    \]
+    \item \textbf{B类不确定度：}分光计角刻度盘仪器允差为$\Delta_{\text{仪}} = 1'$，按均匀分布计算B类不确定度：
+    \[
+    u_b = \frac{\Delta_{\text{仪}}}{\sqrt{3}} = \frac{1'}{\sqrt{3}} \approx 0.58'.
+    \]
+    \item \textbf{合成不确定度：}
+    \[
+    u_c = \sqrt{u_a^2 + u_b^2} = \sqrt{(6.36')^2 + (0.58')^2} \approx 6.39'.
+    \]
+    取$u_c = 7'$。将平均值$\overline{\angle A}$按合成不确定度所在位修约，得到三棱镜顶角的最终完整测量结果为：
+    \[
+    \angle A = 60^\circ 03' \pm 7'.
+    \]
+\end{enumerate}
+
+\subsubsection{实验二：测量三棱镜对汞灯绿光的最小偏向角}
+最小偏向角$\delta_{\min}$为最小偏向角处出射光方向$\varphi_{\min}$与入射光直透方向$\varphi_0$之间的夹角。为消除偏心差，同时读取两游标窗示数，按如下公式计算：
+\begin{equation}
+    \delta_{\min} = \frac{1}{2}\left(|\varphi_1 - \varphi_{10}| + |\varphi_2 - \varphi_{20}|\right)
+\end{equation}
+6组测量数据与处理结果如表\ref{tab:green_min_dev}所示（表内各组$\delta_{\min}$按仪器允差$1'$修约至分）。
+
+\begin{table}[H]
+    \centering
+    \caption{实验二测量三棱镜对汞灯绿光的最小偏向角}
+    \label{tab:green_min_dev}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+         & 
+        \multicolumn{2}{|c|}{\textbf{$\varphi_{\min}$}} &
+        \multicolumn{2}{|c|}{\textbf{$\varphi_{0}$}} &
+        \textbf{最小偏向角$\delta_{\min}$}  \\
+        \hline
+        \textbf{测量次数} & \textbf{游标1$(\varphi _1)$} & \textbf{游标2$(\varphi _2)$} & \textbf{游标1$(\varphi_{10})$} & \textbf{游标2$(\varphi_{20})$} & \textbf{$\frac{1}{2}(|\varphi_1 - \varphi_{10}| + |\varphi_2 - \varphi_{20}|)$}  \\
+        \hline
+        1 & \ang{221;45} & \ang{41;45} & \ang{277;00} & \ang{97;00} & \ang{55;15}  \\
+        \hline
+        2 & \ang{247;45} & \ang{67;45} & \ang{302;30} & \ang{122;30} & \ang{54;45}  \\
+        \hline
+        3 & \ang{342;55} & \ang{162;53} & \ang{287;35} & \ang{107;35} & \ang{55;19}  \\
+        \hline
+        4 & \ang{302;10} & \ang{122;09} & \ang{247;05} & \ang{67;05} & \ang{55;05}  \\
+        \hline
+        5 & \ang{245;05} & \ang{65;05} & \ang{300;14} & \ang{120;14} & \ang{55;09}  \\
+        \hline
+        6 & \ang{159;50} & \ang{339;53} & \ang{214;42} & \ang{34;42} & \ang{54;51}  \\
+        \hline
+    \end{tabular}
+\end{table}
+
+求得汞灯绿光最小偏向角$\delta_{\min}$的算术平均值为：
+\[
+\overline{\delta_{\min}} = \frac{\displaystyle\sum_{i=1}^6 \delta_{\min,i}}{6} = 55^\circ 03.83' \approx \ang{55;04}.
+\]
+由贝塞尔公式算得A类不确定度$u_a \approx 5.52'$，结合B类不确定度$u_b = 1'/\sqrt{3} \approx 0.58'$，得合成不确定度$u_c = \sqrt{u_a^2 + u_b^2} \approx 5.55'$，进位保留至整数分为$6'$，故绿光最小偏向角测量结果为$\delta_{\min,\text{绿}} = 55^\circ 04' \pm 6'$。代入顶角$\angle A = 60^\circ 03'$，可得三棱镜对汞灯绿光的平均折射率为$n_{\text{绿}} = 1.6866$。
+
+\subsubsection{实验三：计算汞灯单色光折射率}
+保持同一入射光直透基准方向$\varphi_0$（$\varphi_{10}=\ang{287;55}$，$\varphi_{20}=\ang{107;55}$），分别测得汞灯黄、绿、蓝、紫四条单色谱线的最小偏向角如表\ref{tab:exp3_raw}所示。
+
+\begin{table}[H]
+    \centering
+    \caption{实验三汞灯各单色光最小偏向角数据记录}
+    \label{tab:exp3_raw}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+         & 
+        \multicolumn{2}{|c|}{\textbf{$\varphi_{\min}$}} &
+        \multicolumn{2}{|c|}{\textbf{$\varphi_{0}$}} &
+        \textbf{最小偏向角$\delta_{\min}$}  \\
+        \hline
+        \textbf{汞灯单色光} & \textbf{游标1$(\varphi _1)$} & \textbf{游标2$(\varphi _2)$} & \textbf{游标1$(\varphi_{10})$} & \textbf{游标2$(\varphi_{20})$} & \textbf{$\frac{1}{2}(|\varphi_1 - \varphi_{10}| + |\varphi_2 - \varphi_{20}|)$}  \\
+        \hline 
+        \textbf{黄} & \ang{341;50} & \ang{161;50} & \ang{287;55} & \ang{107;55} & \ang{53;55}  \\
+        \hline
+        \textbf{绿} & \ang{342;20} & \ang{162;20} & \ang{287;55} & \ang{107;55} & \ang{54;25}  \\
+        \hline
+        \textbf{蓝} & \ang{344;11} & \ang{164;11} & \ang{287;55} & \ang{107;55} & \ang{56;16}  \\
+        \hline
+        \textbf{紫} & \ang{345;45} & \ang{165;45} & \ang{287;55} & \ang{107;55} & \ang{57;50}  \\
+        \hline
+    \end{tabular}
+\end{table}
+
+利用最小偏向角法折射率计算公式：
+\begin{equation}
+    n = \frac{\sin\dfrac{\angle A + \delta_{\min}}{2}}{\sin\dfrac{\angle A}{2}}
+\end{equation}
+将实验一测得的棱镜顶角平均值$\angle A = \ang{60;03}$与表\ref{tab:exp3_raw}中各单色光的最小偏向角$\delta_{\min}$依次代入上式，求得三棱镜对不同波长单色光的折射率$n$如表\ref{tab:exp3_n}所示。
+
+\begin{table}[H]
+    \centering
+    \caption{实验三计算汞灯单色光折射率}
+    \label{tab:exp3_n}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{汞灯单色光波长} & \textbf{$\angle A$} & \textbf{$\delta_{\min}$} & \textbf{$n$}  \\
+        \hline
+        \textbf{577.1nm（黄）} & \ang{60;03} & \ang{53;55} & 1.6758 \\
+        \hline
+        \textbf{546.0nm（绿）} & \ang{60;03} & \ang{54;25} & 1.6805 \\
+        \hline
+        \textbf{435.8nm（蓝）} & \ang{60;03} & \ang{56;16} & 1.6977 \\
+        \hline
+        \textbf{404.7nm（紫）} & \ang{60;03} & \ang{57;50} & 1.7120 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+以单色光波长$\lambda$为横坐标、折射率$n$为纵坐标，根据柯西色散关系$n(\lambda) = A_0 + B/\lambda^2$对表\ref{tab:exp3_n}中的4组实验数据进行最小二乘拟合，得到色散拟合曲线如图\ref{fig:dispersion}所示，拟合方程为：
+\[
+n(\lambda) = 1.6426 + \frac{1.102\times 10^4}{\lambda^2}\quad(\lambda\text{单位为 nm}), \qquad R^2 = 0.9835.
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/plots/色散曲线.png}
+    \caption{三棱镜对汞灯单色光的色散曲线$n(\lambda)$及柯西公式拟合}
+    \label{fig:dispersion}
+\end{figure}
+
+由表\ref{tab:exp3_n}和图\ref{fig:dispersion}可以看出：在可见光波段内，三棱镜材料的折射率$n$随波长$\lambda$增大而单调减小（$\mathrm{d}n/\mathrm{d}\lambda < 0$），且短波区（蓝、紫光）折射率变化斜率明显大于长波区（黄、绿光），完全符合光学玻璃的正常色散规律；所测折射率位于$1.676\sim 1.712$之间，与实验室常用重火石玻璃棱镜的光学特性相符。
+
+\subsection{误差分析（10分）}
+\subsubsection{系统误差}
+\begin{enumerate}
+    \item \textbf{分光计调节残留偏差：}尽管采用自准直法与减半逼近法进行了细致调节，但望远镜光轴、平行光管光轴以及载物台平面与仪器主轴之间仍可能存在微小不垂直；同时，若平行光管狭缝未严格处于物镜焦平面上，出射光并非严格平行光，均会在移动三棱镜位置时引起反射角与偏向角的系统偏移。
+    \item \textbf{三棱镜放置与顶角误差传递：}测量顶角时每次移动棱镜若底面存在微小倾角，会导致主截面偏离水平面；此外，计算折射率$n$时所用顶角$\angle A = 60^\circ 03' \pm 7'$本身存在测量不确定度，会直接传递至各波长折射率$n$的计算结果中。
+    \item \textbf{共用白光基准引入的偏移：}实验三中四条单色谱线共用同一白光直透读数$\varphi_0$，若测$\varphi_0$时存在微小对准偏差或移放棱镜时仪器产生轻微位移，就会使所有单色光的$\delta_{\min}$产生同向系统偏移。
+\end{enumerate}
+
+\subsubsection{测量误差}
+\begin{enumerate}
+    \item \textbf{对准与读数误差：}当狭缝有一定宽度时，判断竖直狭缝像中心与分划板竖直刻度线严格重合存在一定主观对准误差；同时，游标刻度线较密，人眼在读取对齐刻线时可能产生$\pm 1'$左右的读数偏差。
+    \item \textbf{移动棱镜引入的离散性：}实验一中第1、2组数据偏大（约$60^\circ 19'$）而第4、5组偏小（约$59^\circ 45'$），使$u_a \approx 6.36'$远大于$u_b \approx 0.58'$，主要是每次移动棱镜后光线照射光学面不同区域，受准直残留误差及光学面局部微不平度影响所致。
+    \item \textbf{最小偏向角逆转点判定误差：}在最小偏向角附近，$\delta$随入射角的变化极为平缓（$\mathrm{d}\delta/\mathrm{d}i_1 = 0$），转动载物台时谱线在转折点附近几乎静止，人眼判定“刚刚开始回退”的临界位置存在一定主观滞后，且汞灯紫光（$404.7\,\text{nm}$）相对较暗（若佩戴防蓝光眼镜还会进一步衰减），增大了对准难度。
+\end{enumerate}
+
+\subsubsection{环境干扰}
+\begin{enumerate}
+    \item \textbf{邻桌光源串扰与杂散光：}实验室内多张实验桌同时开启汞灯与照明灯，杂散光易进入望远镜视场降低谱线对比度，尤其对较暗的紫光谱线影响明显。
+    \item \textbf{机械振动与触碰：}读取游标示数、移放三棱镜或锁紧止动螺钉时，手部轻微碰触望远镜或载物台，均可能引起对准位置的微小漂移。
+\end{enumerate}
+
+\section{实验探讨与思考题（10分）}
+\subsection{实验探讨}
+本次实验完成了分光计的精细调整、棱脊分束法测三棱镜顶角以及汞灯最小偏向角与色散特性测量，整体收获颇丰。
+在分光计调节阶段，严格遵循“先粗调后细调、减半逼近、正交方向仅调$c$螺钉”的原则，能够高效实现绿十字与上刻线重合，避免了盲目调节导致各螺钉相互牵制。在数据处理阶段，实验一前4组游标II窗与实验二第6组游标2均跨越了刻度盘$0^\circ/360^\circ$零点，经加$360^\circ$修正后双游标差值高度一致，直观体现了双游标消除偏心差的作用。在棱镜偏向角特性实验中，直观观察到了汞灯黄、绿、蓝、紫谱线的色散分离以及转动载物台时谱线“先向减小偏向角方向移动、到达极值后逆转”的物理现象，拟合得到的柯西色散曲线决定系数$R^2=0.9835$，较好地验证了光学介质的正常色散规律。
+对比实验二与实验三，单次定位逆转点及共用直透基准较易受随机与对准偏差影响，后续实验中可通过适当收窄狭缝、对各波长分别多次定位求平均来进一步提高折射率测定精度。
+
+\subsection{思考题}
+\subsubsection{测量时如何确定最小偏向角的位置？}
+单色光经三棱镜折射时，偏向角$\delta$随入射角增大先减小后增大，其极小值转折点即对应最小偏向角$\delta_{\min}$。具体判定步骤如下：
+\begin{enumerate}
+    \item 将三棱镜置于已调好的分光计载物台中央，使平行光管出射的平行光射向三棱镜一光学面，转动望远镜在出射光一侧找到清晰的汞灯单色谱线；
+    \item 缓慢单向转动载物台改变入射角，同时转动望远镜追踪目标单色谱线，观察谱线在视场中的移动方向；当谱线向偏向角减小方向移动至某一极限位置后，若继续同向转动载物台，谱线不再前进反而向相反方向回退，表明偏向角$\delta$已由减小转为增大；
+    \item 来回小幅微调载物台，准确找到谱线移动方向发生逆转的临界停顿点，即为该单色光的最小偏向角位置。此时固定载物台，微调望远镜使分划板竖直刻度线对准该谱线中心，读取双游标示数$\varphi_1$、$\varphi_2$，再与入射光直透方向读数$\varphi_{10}$、$\varphi_{20}$求差即可得$\delta_{\min}$。
+\end{enumerate}
+
+\subsubsection{另外设计一种测量三棱镜折射率的方法。}
+可采用\textbf{掠入射法}测量三棱镜折射率。
+
+\textbf{实验原理：}用单色扩展光源（如在单色光源前加毛玻璃）照射三棱镜的$AB$光学面，光线从各个方向射入$AB$面。其中以$90^\circ$掠入射的光线在棱镜内的折射角达到最大（等于临界角$i_c = \arcsin(1/n)$），经另一光学面$AC$出射时对应最小出射角$\psi$；入射角小于$90^\circ$的光线出射角均大于$\psi$，而大于$90^\circ$的光线无法进入棱镜。因此从$AC$面用望远镜观察时，视场呈现半明半暗，明暗分界线对应的方向即为掠入射光线的出射方向，结合折射定律与几何关系即可由极限出射角$\psi$与顶角$\angle A$求出折射率$n$。
+
+\textbf{实验步骤：}
+\begin{enumerate}
+    \item \textbf{分光计调整：}按标准步骤调节望远镜对无穷远聚焦、载物台平面及望远镜光轴均垂直于仪器主轴；
+    \item \textbf{放置三棱镜与扩展光源：}将三棱镜置于载物台中央，用单色扩展光源紧贴并均匀照亮三棱镜$AB$光学面；
+    \item \textbf{测定明暗分界线方位：}从$AC$面一侧用望远镜观察，找到清晰的半明半暗视场，微调望远镜使分划板竖直刻度线与明暗分界线重合，记录双游标读数$\theta_1$、$\theta_2$；
+    \item \textbf{测定$AC$面法线方位：}利用自准直法转动望远镜使其光轴垂直于$AC$面（绿十字反射像与上刻线重合），记录此时双游标读数$\theta_1'$、$\theta_2'$，计算出射极限角：
+    \[
+        \psi = \frac{1}{2}\left(|\theta_1 - \theta_1'| + |\theta_2 - \theta_2'|\right)
+    \]
+    \item \textbf{计算折射率：}将顶角$\angle A$与出射极限角$\psi$代入掠入射法折射率公式即可求得：
+    \[
+        n = \sqrt{1 + \left(\frac{\cos\angle A + \sin\psi}{\sin\angle A}\right)^2}
+    \]
+\end{enumerate}
+
+\end{fullreportonly}
+\insertnotes
+\end{document}

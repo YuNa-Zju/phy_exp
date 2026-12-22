@@ -1,0 +1,464 @@
+\documentclass[]{../../templates/Report}
+\settemplatedir{../../templates/}
+
+\usepackage{amssymb, amsfonts, bm}
+\usepackage{longtable}
+
+\pgfplotsset{compat=1.18}
+
+\exname{{\fontsize{9.5pt}{11pt}\selectfont 液体表面张力系数测量}} %实验名称
+\extable{17} %实验桌号（请填写）
+\instructor{张利} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{11} %月
+\nday{17} %日（请确认实际实验日期）
+\nweekday{二} %星期几
+\daypart{上午} %上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\setcounter{page}{0}
+\maketitle
+
+\section{预习报告（10分）}
+\subsection{实验综述（5分）}
+\subsubsection{实验步骤}
+1）力敏传感器开机预热
+\par
+2）清洗圆环、容器
+\par
+3）容器中加入待测液体（蒸馏水）
+\par
+4）安装砝码盘，力传感器的定标
+\par
+5）取下砝码盘，安装铝圆环，测量液体表面张力
+\par
+6）计算表面张力系数以及不确定度
+
+\subsubsection{实验原理}
+\textbf{用拉脱法测定液体表面张力系数}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figures/diagrams/v02-拉脱法_实验原理示意图.png}
+    \caption{拉脱法实验原理示意图}
+\end{figure}
+
+\par
+将一洁净的圆筒形吊环浸入液体中，然后缓慢地提起吊环，圆筒形吊环将带起一层液膜。使液面收缩的表面张力f沿液面的切线方向，角$\phi$称为湿润角（或接触角）。当继续提起圆筒形吊环时，$\phi$角逐渐变小而接近为零，这时所拉出的液膜的里、外两个表面的张力f均垂直向下，设拉起液膜破裂时的拉力为F，则有：
+\par
+$F = (m+m_0)g + 2f$ \quad 式中，m为粘附在吊环上的液体的质量，$m_0$为吊环质量。
+\par
+因表面张力的大小与接触面周边界长度成正比，则有：
+\par
+$2f = \pi (D_\text{内} + D_\text{外})\times \alpha$ \quad 式中，比例系数$\alpha$称为表面张力系数，单位为N/m，$\alpha$在数值上等于单位长度上的表面张力。
+\par
+将公式化简得：
+$\alpha = \frac{F - (m+m_0)g}{\pi (D_\text{内}+D_\text{外})}$
+\par
+由于金属膜很薄，被拉起的液膜也很薄，m很小可以忽略，于是公式简化为：
+\par
+$\alpha = \frac{F - m_0 g}{\pi (D_\text{内}+D_\text{外})}$
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figures/diagrams/v02-拉脱法_实验原理.png}
+    \caption{拉脱法实验原理}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figures/diagrams/v02-拉脱法_实验原理2.png}
+    \caption{拉脱法实验原理}
+\end{figure}
+
+\subsection{实验重点（3分）}
+\par
+(1)\textbf{了解液体表面张力的性质}
+\par
+(2)\textbf{理解液体表面张力的测量原理：}观察拉脱法测定液体表面张力系数的物理过程和物理现象，并用物理学基本概念和定律进行分析和研究，加深对物理规律的认识和理解。
+\par
+(3)\textbf{掌握微小力的测量}
+\par
+(4)\textbf{掌握不确定度的分析}
+
+\subsection{实验难点（2分）}
+\par
+(1)\textbf{吊环拉断液柱瞬间读数的准确捕捉：}实验中需在吊环拉断液柱的瞬间读取数字电压表的峰值读数，该时刻极短，若操作或观察不及时，易导致读数偏差。
+\par
+(2)\textbf{接触角（湿角）对测量的影响：}理想情况下，吊环拉起液膜时湿角$\theta$应接近零，此时表面张力方向垂直向下。但实际中若吊环或液体不洁净，$\theta$角可能不为0，导致张力分解方向偏离理论假设，引入测量误差。
+\par
+(3)\textbf{仪器洁净度的严格要求：}清洗有机玻璃器皿和吊环”是关键前置步骤。若容器或吊环残留杂质，会改变液体润湿性，影响接触角和液膜稳定性，导致表面张力系数测量不准确。
+\par
+(4)\textbf{液面升降速度的控制：}需严格控制液面下降速度，并专注观察液膜破裂瞬间的仪表变化。速度过快会导致液膜受力不均或提前破裂，过慢则可能因蒸发等因素改变液体性质。
+\par
+(5)\textbf{数据处理：}需正确计算表面张力系数及不确定度，确保实验结果的可靠性。
+
+\begin{fullreportonly}
+\section{实验操作与原始数据（50分）}
+实验原始数据以及操作过程如图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/photos/v02-原始数据.jpg}
+    \caption{原始数据}
+    \label{fig:1}
+\end{figure}
+
+在室温下的六次测量如下图所示，
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/photos/v02-室温.jpg}
+    \caption{室温下的六次测量}
+    \label{fig:2}
+\end{figure}
+
+加热液体，分别在25℃、30℃、35℃下进行测量，结果如图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/photos/v02-升温.jpg}
+    \caption{25/30/35℃的读数}
+    \label{fig:3}
+\end{figure}
+
+\section{结果与分析（30分）}
+\subsection{数据处理与结果（20分）}
+
+\subsubsection{实验一：吊环的内、外直径}
+\begin{table}[H]
+    \centering
+    \small
+    \caption{吊环内、外直径的测量结果}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        \textbf{测量次数} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{平均值/mm} \\
+        \hline
+        \textbf{内径$d_1$/mm} & 33.00 & 33.04 & 33.00 & 33.12 & 33.14 & 33.02 & 33.05 \\
+        \hline
+        \textbf{外径$d_2$/mm} & 35.00 & 34.92 & 34.94 & 34.92 & 34.92 & 34.90 & 34.93 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+由六次测量可得
+\begin{align*}
+\bar d_1&=\frac{33.00+33.04+33.00+33.12+33.14+33.02}{6}
+=33.05\ \mathrm{mm},\\
+\bar d_2&=\frac{35.00+34.92+34.94+34.92+34.92+34.90}{6}
+=34.93\ \mathrm{mm}.
+\end{align*}
+两组数据的样本标准差分别为 $s(d_1)=0.0615\ \mathrm{mm}$、
+$s(d_2)=0.0350\ \mathrm{mm}$，故 A 类标准不确定度为
+\begin{align*}
+u_A(d_1)&=\frac{s(d_1)}{\sqrt{6}}=0.0251\ \mathrm{mm},&
+u_A(d_2)&=\frac{s(d_2)}{\sqrt{6}}=0.0143\ \mathrm{mm}.
+\end{align*}
+游标卡尺分度值为 $0.02\ \mathrm{mm}$，按均匀分布估计
+$u_B=0.02/\sqrt{3}=0.0115\ \mathrm{mm}$。于是
+\begin{align*}
+u(d_1)&=\sqrt{u_A^2(d_1)+u_B^2}=0.0276\ \mathrm{mm},\\
+u(d_2)&=\sqrt{u_A^2(d_2)+u_B^2}=0.0184\ \mathrm{mm}.
+\end{align*}
+吊环内、外周长之和为
+\begin{align*}
+L&=\pi(\bar d_1+\bar d_2)=213.59\ \mathrm{mm},\\
+u(L)&=\pi\sqrt{u^2(d_1)+u^2(d_2)}=0.104\ \mathrm{mm}.
+\end{align*}
+
+\subsubsection{实验二：求仪器的转换系数 $K$}
+传感器未加砝码时的初始读数为 $V'_0=-21.87\ \mathrm{mV}$。按照原始记录，标定数据如下。最后一个标定点只记录了增重读数，因此直接采用该读数参与拟合。
+\begin{table}[H]
+    \centering
+    \small
+    \caption{力敏传感器标定数据}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{砝码质量/mg} & \textbf{增重读数 $V'_i$/mV} & \textbf{减重读数 $V''_i$/mV} & \textbf{平均读数 $V_i$/mV} \\
+        \hline
+        0.00    & -21.87 & -18.75 & -20.31 \\
+        \hline
+        500.00  & 93.75  & 95.12  & 94.44 \\
+        \hline
+        1000.00 & 200.00 & 204.50 & 202.25 \\
+        \hline
+        1500.00 & 317.00 & 317.00 & 317.00 \\
+        \hline
+        2000.00 & 432.60 & 432.60 & 432.60 \\
+        \hline
+        2500.00 & 545.10 & 542.00 & 543.55 \\
+        \hline
+        3000.00 & 657.60 & 660.70 & 659.15 \\
+        \hline
+        3500.00 & 767.00 & --     & 767.00 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+取 $g=9.80\ \mathrm{m\,s^{-2}}$，各点对应的力为 $F_i=m_i g$。以电压读数 $V$ 为横坐标、砝码重力 $F$ 为纵坐标，作最小二乘直线拟合：
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=0.82\textwidth,
+        height=0.52\textwidth,
+        xlabel={$V/\mathrm{mV}$},
+        ylabel={$F/\mathrm{N}$},
+        xmin=-40, xmax=800,
+        ymin=-0.001, ymax=0.036,
+        grid=both,
+        legend pos=north west,
+        yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3}
+    ]
+        \addplot[only marks,mark=*,blue] coordinates {
+            (-20.31,0.0000) (94.44,0.0049) (202.25,0.0098)
+            (317.00,0.0147) (432.60,0.0196) (543.55,0.0245)
+            (659.15,0.0294) (767.00,0.0343)
+        };
+        \addplot[red,thick,domain=-30:780,samples=100]
+            {0.000882779+0.0000434418*x};
+        \legend{实验数据,线性拟合}
+    \end{axis}
+    \end{tikzpicture}
+    \caption{力敏传感器标定曲线}
+    \label{fig:calibration}
+\end{figure}
+
+拟合模型为 $F=a+KV$，其中
+\begin{align*}
+K&=\frac{\sum_{i=1}^{n}(V_i-\bar V)(F_i-\bar F)}
+{\sum_{i=1}^{n}(V_i-\bar V)^2}
+=4.34418\times10^{-5}\ \mathrm{N/mV},\\
+a&=\bar F-K\bar V=8.8278\times10^{-4}\ \mathrm{N},
+\qquad R^2=0.999945.
+\end{align*}
+拟合斜率的标准不确定度为
+\[
+u_{\mathrm{fit}}(K)=
+\sqrt{\frac{\sum_{i=1}^{n}[F_i-(a+KV_i)]^2}
+{(n-2)\sum_{i=1}^{n}(V_i-\bar V)^2}}
+=1.32\times10^{-7}\ \mathrm{N/mV}.
+\]
+分析天平分度值为 $1\ \mathrm{mg}$，对单个 $500\ \mathrm{mg}$ 砝码取
+$u(m)=1/\sqrt{3}\ \mathrm{mg}$，则
+\begin{align*}
+u(K)&=\sqrt{u_{\mathrm{fit}}^2(K)+
+\left[K\frac{u(m)}{500\ \mathrm{mg}}\right]^2}
+=1.41\times10^{-7}\ \mathrm{N/mV}.
+\end{align*}
+因此标定结果写为
+\[
+K=(4.344\pm0.014)\times10^{-5}\ \mathrm{N/mV}
+\quad (k=1).
+\]
+
+\subsubsection{实验三：室温下水的表面张力系数}
+水温为 $19.30\ ^\circ\mathrm{C}$。
+\begin{table}[H]
+    \centering
+    \small
+    \caption{室温下拉脱法测量数据}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{测量次数} & \textbf{破裂前读数 $V_C$/mV} & \textbf{破裂后读数 $V_D$/mV} & \textbf{差值 $V=V_C-V_D$/mV} \\
+        \hline
+        1 & 283.50 & -3.12 & 286.62 \\
+        \hline
+        2 & 296.00 & -3.12 & 299.12 \\
+        \hline
+        3 & 291.70 & -1.56 & 293.26 \\
+        \hline
+        4 & 283.90 & -1.56 & 285.46 \\
+        \hline
+        5 & 296.40 & -1.56 & 297.96 \\
+        \hline
+        6 & 296.40 & -3.12 & 299.52 \\
+        \hline
+        \textbf{平均值} & -- & -- & \textbf{293.66} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+差值的平均值及 A 类标准不确定度为
+\begin{align*}
+\bar V&=\frac{286.62+299.12+293.26+285.46+297.96+299.52}{6}
+=293.66\ \mathrm{mV},\\
+s(V)&=6.318\ \mathrm{mV},\qquad
+u_A(V)=\frac{s(V)}{\sqrt{6}}=2.579\ \mathrm{mV}.
+\end{align*}
+示波器电压读数的分辨率为 $0.10\ \mathrm{mV}$。一次差值由两个读数组成，因此
+\begin{align*}
+u_B(V)&=\sqrt{2}\frac{0.1}{\sqrt{3}}=0.0816\ \mathrm{mV},\\
+u(V)&=\sqrt{u_A^2(V)+u_B^2(V)}=2.581\ \mathrm{mV}.
+\end{align*}
+水的表面张力系数为
+\begin{align*}
+\gamma&=\frac{K\bar V}{\pi(\bar d_1+\bar d_2)}\\
+&=\frac{4.34418\times10^{-5}\times293.66}
+{\pi(\bar d_1+\bar d_2)\times10^{-3}}\\
+&=5.97\times10^{-2}\ \mathrm{N/m}.
+\end{align*}
+按独立量的不确定度传播律，
+\begin{align*}
+\frac{u(\gamma)}{\gamma}
+&=\sqrt{\left(\frac{u(K)}{K}\right)^2
++\left(\frac{u(V)}{\bar V}\right)^2
++\left(\frac{u(d_1)}{\bar d_1+\bar d_2}\right)^2
++\left(\frac{u(d_2)}{\bar d_1+\bar d_2}\right)^2}\\
+&=\sqrt{(0.003245)^2+(0.008788)^2+(0.000407)^2+(0.000270)^2}\\
+&=0.00938,
+\end{align*}
+故 $u(\gamma)=0.00056\ \mathrm{N/m}$。室温结果为
+\[
+\boxed{\gamma=(5.97\pm0.06)\times10^{-2}\ \mathrm{N/m}\quad(k=1)}.
+\]
+
+\subsubsection{实验四：不同温度下水的表面张力系数}
+由同一标定系数计算各温度下的表面张力系数。
+\begin{table}[H]
+    \centering
+    \small
+    \caption{不同温度下的测量与计算结果}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        \textbf{温度/$^\circ$C} & \textbf{$V_C$/mV} & \textbf{$V_D$/mV} & \textbf{$V_C-V_D$/mV} & \textbf{$\gamma$/mN$\cdot$m$^{-1}$} & \textbf{$u(\gamma)$/mN$\cdot$m$^{-1}$} \\
+        \hline
+        25.00 & 282.30 & 9.38  & 272.92 & 55.51 & 0.18 \\
+        \hline
+        30.00 & 283.90 & 0.00  & 283.90 & 57.74 & 0.19 \\
+        \hline
+        35.00 & 274.50 & -1.56 & 276.06 & 56.15 & 0.19 \\
+        \hline
+    \end{tabular}}
+\end{table}
+此处各温度只测量一次，$u(\gamma)$ 由 $K$、两个电压读数和两个直径的标准不确定度传播得到。例如在 $25.00\ ^\circ\mathrm{C}$ 时，
+\[
+\gamma_{25}=\frac{4.34418\times10^{-5}\times272.92}
+{\pi(\bar d_1+\bar d_2)\times10^{-3}}
+=55.51\ \mathrm{mN/m},
+\]
+\[
+u(\gamma_{25})=\gamma_{25}
+\sqrt{\left(\frac{u(K)}{K}\right)^2+
+\left(\frac{0.0816}{272.92}\right)^2+
+\left(\frac{u(d_1)}{67.99}\right)^2+
+\left(\frac{u(d_2)}{67.99}\right)^2}
+=0.18\ \mathrm{mN/m}.
+\]
+在 $30.00\ ^\circ\mathrm{C}$ 时，
+\[
+\gamma_{30}=\frac{4.34418\times10^{-5}\times283.90}
+{\pi(\bar d_1+\bar d_2)\times10^{-3}}
+=57.74\ \mathrm{mN/m},
+\]
+\[
+u(\gamma_{30})=\gamma_{30}
+\sqrt{\left(\frac{u(K)}{K}\right)^2+
+\left(\frac{0.0816}{283.90}\right)^2+
+\left(\frac{u(d_1)}{67.99}\right)^2+
+\left(\frac{u(d_2)}{67.99}\right)^2}
+=0.19\ \mathrm{mN/m}.
+\]
+在 $35.00\ ^\circ\mathrm{C}$ 时，
+\[
+\gamma_{35}=\frac{4.34418\times10^{-5}\times276.06}
+{\pi(\bar d_1+\bar d_2)\times10^{-3}}
+=56.15\ \mathrm{mN/m},
+\]
+\[
+u(\gamma_{35})=\gamma_{35}
+\sqrt{\left(\frac{u(K)}{K}\right)^2+
+\left(\frac{0.0816}{276.06}\right)^2+
+\left(\frac{u(d_1)}{67.99}\right)^2+
+\left(\frac{u(d_2)}{67.99}\right)^2}
+=0.19\ \mathrm{mN/m}.
+\]
+
+用 $25.00\ ^\circ\mathrm{C}$、$30.00\ ^\circ\mathrm{C}$ 和
+$35.00\ ^\circ\mathrm{C}$ 三个点作线性拟合，设
+$\gamma=\gamma_0+k_TT$，则温度系数为
+\begin{align*}
+k_T&=\frac{\sum_{i=1}^{3}(T_i-\bar T)(\gamma_i-\bar\gamma)}
+{\sum_{i=1}^{3}(T_i-\bar T)^2}\\
+&=0.0640\ \mathrm{mN\,m^{-1}\,{}^\circ C^{-1}}.
+\end{align*}
+拟合直线为
+\[
+\gamma=(54.55+0.0640T)\ \mathrm{mN/m},\qquad R^2=0.0777.
+\]
+由残差估计斜率的标准不确定度为
+\[
+u(k_T)=\sqrt{\frac{\sum_{i=1}^{3}[\gamma_i-(\gamma_0+k_TT_i)]^2}
+{(3-2)\sum_{i=1}^{3}(T_i-\bar T)^2}}
+=0.2205\ \mathrm{mN\,m^{-1}\,{}^\circ C^{-1}}.
+\]
+因此本组数据得到
+\[
+\boxed{k_T=(0.0640\pm0.2205)\ \mathrm{mN\,m^{-1}\,{}^\circ C^{-1}}\quad(k=1)}.
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=0.83\textwidth,
+        height=0.52\textwidth,
+        xlabel={$T/{}^\circ\mathrm{C}$},
+        ylabel={$\gamma/(\mathrm{mN\,m^{-1}})$},
+        xmin=18, xmax=36,
+        ymin=54, ymax=61,
+        xtick={19.3,25,30,35},
+        xticklabels={19.30,25.00,30.00,35.00},
+        grid=both,
+        legend pos=south east,
+        yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}
+    ]
+        \addplot[blue,thick,mark=*,error bars/.cd,y dir=both,y explicit]
+        coordinates {
+            (19.3,59.73) +- (0,0.56)
+            (25,55.51) +- (0,0.18)
+            (30,57.74) +- (0,0.19)
+            (35,56.15) +- (0,0.19)
+        };
+        \addplot[red,dashed,thick,domain=25:35,samples=50]
+            {54.5467+0.0640*x};
+        \legend{实验数据,变温数据线性拟合}
+    \end{axis}
+    \end{tikzpicture}
+    \caption{水的表面张力系数随温度的变化}
+    \label{fig:temperature}
+\end{figure}
+
+本实验的三个变温测量点先升高后降低，没有呈现稳定的单调关系。拟合得到的温度系数为正，但其标准不确定度大于拟合值，且 $R^2$ 很小。考虑到每个温度只测量一次，调温后也可能尚未充分达到热平衡，因此该温度系数只能描述本组数据的总体趋势，不能视为准确值。
+
+\subsection{误差分析（10分）}
+本实验室温结果的相对标准不确定度为 $0.94\%$，其中重复测量得到的电压差不确定度贡献最大。除仪器分辨率外，实验条件和操作过程也会对结果产生影响。具体分析如下：
+
+（1）\textbf{圆环与容器的清洁度。} 若圆环表面残留油污、清洗剂或其他杂质，会改变水的表面张力、润湿状态和接触角，使破裂前的最大拉力发生变化，进而影响 $\gamma$ 的计算结果。
+
+（2）\textbf{圆环水平度和接触角。} 公式默认液膜沿整个内、外周同时受力，且破裂前接触角接近零。若圆环倾斜，液膜会从一侧先断裂；若接触角不为零，测得的是表面张力的竖直分量。两种情况都会使峰值拉力偏小，并降低重复性。
+
+（3）\textbf{拉升速度、振动和峰值读取。} 升降台移动过快会引入黏滞阻力和动态滞后，过慢又会增加蒸发与漂移的影响。液膜破裂过程很短，传感器振动、零点漂移以及光标取点位置都会改变 $V_C-V_D$。六次室温差值的样本标准差达到 $6.318\ \mathrm{mV}$，说明这一随机影响不可忽略。
+
+（4）\textbf{标定误差。} 标定中存在增、减重回程差，且 $3500.00\ \mathrm{mg}$ 点没有减重读数；虽然拟合的 $R^2$ 很高，但截距不为零，说明传感器零点与装置预载仍有一定影响。采用全点线性拟合可减小单个读数的影响，但不能完全消除传感器迟滞。
+
+（5）\textbf{温度测量。} 调温后水体、圆环和温度计可能尚未达到共同热平衡，局部温度与记录温度不一致；同时三个温度均未重复测量，无法估计相应的 A 类不确定度。因此变温实验未出现理论上的单调下降趋势。改进时应在每个温度充分恒温，并至少重复测量三次以上。
+
+\section{实验探讨与思考题（10分）}
+\subsection{实验探讨}
+本次实验中，我先用砝码标定力敏传感器，再由液膜破裂前后的电压差计算表面张力系数。数据处理使我熟悉了线性拟合和不确定度传播。变温数据未呈单调变化，说明圆环清洁、水平状态、提拉速度和恒温程度都会影响测量，应增加重复测量。
+
+\subsection{思考题}
+\subsubsection{如果使用圆环之外的物体测量，可行吗？要注意什么问题，结果会有什么区别？}
+原则上可行。只要能够确定物体与液面接触的总边界长度 $l$，并使物体缓慢、竖直地脱离液面，就可由 $\gamma=\Delta F/(l\cos\theta)$ 求表面张力系数。使用其他形状时，应保证材料易被液体润湿、接触边界清楚、物体刚性足够且装置受力对称，同时需要考虑接触角。圆环具有内、外两个近似对称的圆周，受力均匀且边界长度容易测量；若改用薄片或不规则物体，尖角处可能先破裂，接触线也可能发生钉扎，最大拉力不够稳定，结果的重复性通常会变差，必要时还需加入形状修正。
+
+\subsubsection{圆环或玻璃容器不清洁，$\gamma$ 会有什么变化？}
+若圆环或容器上有油污、清洗剂等表面活性杂质，水的表面张力通常会降低，同时润湿性和接触角也会改变，使破裂前后的电压差减小，因而计算出的 $\gamma$ 往往偏小。不清洁还可能使接触线局部钉扎、液膜厚度不均，导致峰值忽大忽小，所以实验结果不仅可能产生系统偏差，重复性也会明显变差。
+
+\end{fullreportonly}
+\insertnotes
+\end{document}

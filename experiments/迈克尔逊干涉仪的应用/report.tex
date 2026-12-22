@@ -1,0 +1,259 @@
+\documentclass[]{../../templates/Report}
+\settemplatedir{../../templates/}
+
+\usepackage{amssymb, amsfonts, bm}
+\usepackage{longtable}
+
+\pgfplotsset{compat=1.18}
+
+\exname{{\fontsize{9.5pt}{11pt}\selectfont 迈克尔逊干涉仪的应用}} %实验名称
+\extable{3} %实验桌号（请填写）
+\instructor{姚星星} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{11} %月
+\nday{24} %日（请确认实际实验日期）
+\nweekday{二} %星期几
+\daypart{上午} %上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\setcounter{page}{0}
+\maketitle
+
+\section{预习报告（10分）}
+\subsection{实验综述（5分）}
+\subsubsection{实验步骤}
+1）调节迈克尔逊干涉仪，使光源、分光镜与两反射镜等高共轴。
+\par
+2）粗调：使十字叉丝与网格重合，视场中出现干涉条纹。
+\par
+3）细调：调出清晰完整的等倾干涉圆环（3$\sim$6条）。
+\par
+4）消除视差：改变观察视角，环心无“冒出”或“缩进”现象。
+\par
+5）校正读数、消除空程差，测量中鼓轮只能单向转动。
+\par
+6）测钠光波长：转动微调手轮，记录每吞吐50个条纹时动镜的位置，用逐差法计算。
+\par
+7）测钠黄双线波长差：记录条纹对比度最低（几乎消失）时动镜的位置。
+
+\subsubsection{实验原理}
+迈克尔逊干涉仪利用分振幅法获得相干光。光源发出的光经分光镜 $P_1$ 分为两束，分别经定镜 $M_1$ 与动镜 $M_2$ 反射后重新会合，发生干涉；补偿板 $P_2$ 用于补偿两臂因分光镜引入的附加光程差。当两镜严格垂直时，观察屏上呈现明暗相间的同心圆环（等倾干涉条纹），转动微调手轮改变镜距时，圆环自中心不断“涌出”或“陷入”。
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.5,line cap=round]
+        % 分光镜 P1（45°放置）
+        \draw[very thick] (-1,1) -- (1,-1);
+        % 补偿板 P2（与 P1 平行）
+        \draw[very thick] (1.3,1) -- (3.3,-1);
+        % 定镜 M1（顶部，水平）
+        \draw[very thick] (-1.6,4) -- (1.6,4);
+        % 动镜 M2（右侧，竖直）
+        \draw[very thick] (4,-1.6) -- (4,1.6);
+        % 入射光
+        \draw[->,thick] (-4,0) -- (0,0);
+        % 至/返 M1
+        \draw[<->,thick] (0,0) -- (0,4);
+        % 至/返 M2
+        \draw[<->,thick] (0,0) -- (4,0);
+        % 出射光（两束汇合至观察屏）
+        \draw[->,thick] (0,0) -- (0,-3.6);
+        \draw[thick] (-0.7,-3.8) -- (0.7,-3.8);
+        % 动镜移动方向
+        \draw[<->] (4,2.1) -- (5.4,2.1);
+        % 标注
+        \node[left,font=\small] at (-4,0) {光源 $S$};
+        \node[above,font=\small] at (0,4) {定镜 $M_1$};
+        \node[right,font=\small] at (4,0) {动镜 $M_2$};
+        \node[above,font=\small] at (4.7,2.1) {移动方向};
+        \node[above left,font=\small] at (-1,1) {分光镜 $P_1$};
+        \node[above,font=\small] at (1.3,1) {补偿板 $P_2$};
+        \node[below,font=\small] at (0,-4) {观察屏};
+    \end{tikzpicture}
+    \caption{迈克尔逊干涉仪光路示意图}
+\end{figure}
+
+设两臂等效空气膜厚度为 $d$，入射角为 $\theta$，则两相干光束的光程差为：
+\par
+$\delta = 2d\cos\theta$
+\par
+第 $k$ 级亮纹满足 $2d\cos\theta = k\lambda$，中心（$\theta = 0$）处为 $2d = k\lambda$。当动镜移动 $\Delta d$，中心“吞吐”$N$ 个条纹时，光程差改变 $2\Delta d = N\lambda$，故钠光波长：
+\par
+$\lambda = \dfrac{2\Delta d}{N}$
+\par
+钠黄光含波长相近的两条谱线 $\lambda_1$、$\lambda_2$，两组干涉条纹相互叠加，条纹对比度随 $d$ 周期性变化。条纹对比度两次最低之间动镜移动 $\Delta d$，则钠黄双线波长差：
+\par
+$\Delta\lambda = \dfrac{\lambda^2}{2\Delta d}$
+
+\subsection{实验重点（3分）}
+\par
+(1)\textbf{了解迈克尔逊干涉仪的结构并掌握其调节方法。}
+\par
+(2)\textbf{理解分振幅法双光束等倾干涉的原理，加深对干涉理论的认识。}
+\par
+(3)\textbf{掌握用条纹“吞吐”法测定光波波长及双线波长差的方法。}
+\par
+(4)\textbf{掌握逐差法处理数据与不确定度的计算。}
+
+\subsection{实验难点（2分）}
+\par
+(1)\textbf{两镜严格垂直、等高共轴的调节及视差的消除。}
+\par
+(2)\textbf{空程差的消除，测量中鼓轮须单向转动。}
+\par
+(3)\textbf{条纹吞吐（或对比度最低）瞬间位置的准确判断与读数。}
+\par
+(4)\textbf{逐差法处理数据及波长不确定度的计算。}
+
+\begin{fullreportonly}
+\section{实验操作与原始数据（50分）}
+实验原始数据以及操作过程如图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/photos/原始数据.jpg}
+    \caption{原始数据}
+    \label{fig:1}
+\end{figure}
+
+实验过程中cod和直接观察的干涉图像分别如下面两张图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/photos/干涉谱线.jpg}
+    \caption{cod观测干涉图像}
+    \label{fig:2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{figures/photos/干涉谱线2.jpg}
+    \caption{直接观测得到的干涉图像}
+    \label{fig:3}
+\end{figure}
+
+\section{结果与分析（30分）}
+\subsection{数据处理与结果（20分）}
+ \subsubsection{实验一：钠光波长测定}
+实验中每相邻两次读数之间吞吐的条纹数为 $N=50$。由原始记录得到动镜位置如\cref{tab:wavelength-data}所示；读数单位均为 \si{\milli\metre}。
+
+\begin{table}[H]
+    \centering
+    \caption{钠光波长测量的原始读数}
+    \label{tab:wavelength-data}
+    \begin{tabular}{ccccccc}
+        \toprule
+        次序 $i$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+        \midrule
+        $d_i/\si{\milli\metre}$ & 51.22605 & 51.24115 & 51.25730 & 51.27250 & 51.28675 & 51.30170 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+对 $d_i$ 与测量次序 $i$ 作最小二乘直线拟合，结果为
+\[
+d_i=(51.21122+0.01515i)\ \si{\milli\metre},\qquad R^2=0.99967。
+\]
+拟合图见\cref{fig:fit}。斜率 $b=0.01515\ \si{\milli\metre}$ 表示吞吐 50 个条纹时动镜的位移，因此
+\[
+\lambda=\frac{2b}{N}=0.00061\ \si{\milli\metre}=606.00\ \si{\nano\metre}。
+\]
+由线性拟合得到斜率的 A 类不确定度 $u_A(b)=0.00014\ \si{\milli\metre}$。取仪器读数的 B 类不确定度 $u_B(b)=0.00005/\sqrt{3}\ \si{\milli\metre}$，传播后有
+\[
+u(\lambda)=\frac{2}{N}\sqrt{u_A^2(b)+u_B^2(b)}=5.62\ \si{\nano\metre}。
+\]
+故本实验测得钠光平均波长为
+\[
+\boxed{\lambda=(606.00\pm5.62)\ \si{\nano\metre}}。
+\]
+数据的线性关系较好，但相较于钠光波长理论值整体偏大，说明除随机读数误差外还可能存在条纹计数或位移标定的系统偏差。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=0.78\textwidth,
+        height=0.48\textwidth,
+        xlabel={测量次序 $i$},
+        ylabel={$d_i/\si{\milli\metre}$},
+        xmin=0.6, xmax=6.4,
+        ymin=51.220, ymax=51.307,
+        grid=major,
+        legend style={at={(0.03,0.97)},anchor=north west,font=\small},
+        tick label style={/pgf/number format/fixed},
+    ]
+    \addplot[only marks,mark=*,blue] coordinates {
+        (1,51.22605) (2,51.24115) (3,51.25730)
+        (4,51.27250) (5,51.28675) (6,51.30170)
+    };
+    \addlegendentry{实验数据}
+    \addplot[red,thick,domain=1:6,samples=2] {51.2112167+0.01515*x};
+    \addlegendentry{线性拟合}
+    \end{axis}
+    \end{tikzpicture}
+    \caption{动镜位置随测量次序的线性拟合}
+    \label{fig:fit}
+\end{figure}
+
+\subsubsection{实验二：钠黄光双线波长差的测定}
+调节微调手轮并始终沿同一方向移动，当条纹对比度降至最低、视场近乎模糊时记录动镜位置。原始读数及相邻两次最低对比度位置间的位移如\cref{tab:doublet-data}所示。
+
+\begin{table}[H]
+    \centering
+    \caption{钠黄双线波长差测量数据}
+    \label{tab:doublet-data}
+    \begin{tabular}{ccccc}
+        \toprule
+        次数 $i$ & 1 & 2 & 3 & 4 \\
+        \midrule
+        $d_i/\si{\milli\metre}$ & 51.84097 & 52.13630 & 52.41233 & 52.71120 \\
+        \midrule
+        相邻位移 $\Delta d_i/\si{\milli\metre}$ & \multicolumn{1}{c}{0.29533} & \multicolumn{1}{c}{0.27603} & \multicolumn{1}{c}{0.29887} & -- \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+相邻最低对比度位置的平均间距为
+\[
+\overline{\Delta d}=\frac{0.29533+0.27603+0.29887}{3}=0.29008\ \si{\milli\metre}。
+\]
+由钠黄双线形成拍频的条件，波长差满足
+\[
+\Delta\lambda=\frac{\lambda^2}{2\overline{\Delta d}}。
+\]
+代入实验一所得的未舍入波长值，得
+\[
+\boxed{\Delta\lambda=0.63\ \si{\nano\metre}}。
+\]
+相邻位移存在一定离散性，主要是由于最低对比度位置较宽，人工判定其中心位置时有读数误差。
+
+\subsection{误差分析（10分）}
+\subsubsection{系统误差}
+分光镜和补偿板的厚度、折射率及安装角度不可能完全一致，使两束光在玻璃中的等效光程不能完全抵消；反射镜的微小倾斜也会使等倾条件偏离。仪器微调机构的刻度误差与回程间隙会影响动镜实际位移。因此测量时保持手轮单向转动，并采用多个条纹和线性拟合，以减小系统影响。
+
+\subsubsection{测量误差}
+条纹吞吐与最低对比度的位置均由肉眼判断，条纹较暗或移动较快时容易出现计数和定位偏差。双线实验中最低对比度不是一个严格的点，故相邻 $\Delta d_i$ 的离散较大。读数时估读末位、视差以及未完全消除空程差也会引入随机误差；通过记录多个位置、取平均并进行拟合可降低其影响。
+
+\subsubsection{环境干扰}
+振动、气流和温度变化会改变光路中的相位差，使条纹漂移或对比度下降；外界杂散光会降低明暗反差。实验中应避免触碰光学平台，关闭强光源并待仪器稳定后读数，以减小环境干扰。
+
+\section{实验探讨与思考题（10分）}
+\subsection{实验探讨}
+本实验先调节两臂光路重合，再通过连续记录动镜位置，将条纹吞吐这一较难直接判断的量转化为线性拟合问题。拟合相关性较好，但波长结果相对参考值偏大，说明还需进一步核对条纹计数与仪器位移标定。双线实验中相邻模糊位置的间距离散较小，提示以后仍应放慢微调速度、在同一方向上多次确定最低对比度位置，以提高结果稳定性。
+
+\subsection{思考题}
+\subsubsection{根据什么现象来判断MI' 平行于M2?}
+把 $M_1$ 经分光镜所成的虚像记为 $M_1'$。当 $M_1'$ 与 $M_2$ 平行时，两者构成平行空气膜，视场中出现以中心为圆心的同心圆形等倾干涉条纹；轻微移动动镜时，圆环从中心均匀地涌出或向中心缩进，而不会表现为倾斜的直条纹。因此可据圆环的同心性和对称性判断二者平行。
+\subsubsection{在单色光干涉的条件下，可否去掉补偿板?}
+原则上可以观察到干涉，但不宜去掉。补偿板的作用是使两束光通过相同厚度的玻璃，补偿分光镜引入的附加光程及其色散。对于相干长度较长的理想单色光，去掉补偿板后只要两臂光程差仍在相干长度内，仍可能出现条纹；但实际单色光谱宽有限，且两束光的色散不再补偿，条纹对比度会降低，调节和精确测量都会受到影响。
+
+\subsubsection{测量过程中条纹清晰度越来越差什么原因?}
+钠黄光由两条波长很接近的谱线组成。随动镜移动，两组条纹的相对相位逐渐改变，在某些光程差处一组的亮纹恰与另一组的暗纹接近重合，叠加后条纹对比度降低，甚至近乎模糊，这就是拍频现象。此外，光程差增大后逐渐接近光源的相干长度，有限谱宽也会使可见度进一步下降；环境振动、气流和杂散光也会使条纹变差。
+
+\end{fullreportonly}
+\insertnotes
+\end{document}

@@ -1,0 +1,369 @@
+\documentclass[]{../../templates/Report}
+\settemplatedir{../../templates/}
+
+\usepackage{amssymb, amsfonts, bm}
+\exname{直流双臂电桥} %实验名称
+\extable{7} %实验桌号（请填写）
+\instructor{宋斌} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{9} %月
+\nday{20} %日（请确认实际实验日期）
+\nweekday{日} %星期几
+\daypart{上午} %上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\setcounter{page}{0}
+\maketitle
+
+\section{预习报告（10分）}
+\subsection{实验综述（5分）}
+
+测量低电阻时，惠斯登电桥的导线电阻与接触电阻与被测值同数量级，会带来显著误差。为解决这一问题，设计了直流双臂电桥的低电阻测量仪器。
+
+直流双臂电桥的核心是四端接法，待测电阻 $R_x$ 与标准电阻 $R_s$ 各引出两个电流端和两个电压端，电流端通过工作电流，电压端直接取样电阻两端的电压。由于电压端所在回路在电桥平衡时电流极小，其附加电阻可忽略，从而将引线与接触电阻排除在测量之外。
+
+电桥结构如图所示：$R_1$、$R_2$ 与 $R_3$、$R_4$ 为两组比例臂，$r$ 为连接 $R_x$、$R_s$ 的跨线电阻，$G$ 为检流计。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figures/diagrams/v02-直流双臂电桥.png}
+    \caption{双臂电桥测低电阻电路图}
+    \label{fig:kelvin}
+\end{figure}
+
+调节比例臂使检流计中无电流（电桥平衡）；当两组比例臂满足 $R_1/R_2 = R_3/R_4$ 时，跨线电阻 $r$ 的影响被完全抵消，平衡条件为
+\begin{equation}
+R_x = \frac{R_1}{R_2}R_s .
+\end{equation}
+
+实验时，先按四端法接入导体、调节电桥平衡读出 $R_x$；再用游标卡尺和米尺测量直径 $d$、长度 $L$，由 $\rho=\dfrac{\pi d^2}{4L}R_x$ 算出电阻率；最后改变温度，记录 $R$--$T$ 数据并线性拟合，得电阻温度系数 $\alpha$。
+
+\subsection{实验重点（3分）}
+\begin{enumerate}
+    \item 深刻理解双臂电桥如何通过“四端子法”和引入第二比率臂来消除导线及接触电阻对测量结果的影响。
+    \item 熟练掌握电桥的正确操作步骤，能够通过粗调和细调，快速、准确地使电桥达到平衡状态。
+    \item 学会根据电桥的平衡条件公式 $R_x = R_s \frac{R_1}{R_2}$，准确计算出待测低电阻的阻值。
+\end{enumerate}
+
+\subsection{实验难点（2分）}
+\begin{enumerate}
+    \item 在电桥接近平衡时，需要适当提高检流计的灵敏度以精确判断。但灵敏度过高或过低都会给观察带来困难，需要准确把握切换时机。
+    \item 双臂电桥调节旋钮较多，需要在多个比率档位之间进行尝试。如何高效地进行粗调和细调，快速平衡是本实验的一个难点。
+    \item 对于低电阻测量，任何不稳定的接触都可能引入接触电阻，干扰电桥平衡的判断。确保所有接线柱拧紧、接触良好是实验成功的前提。
+\end{enumerate}
+
+\begin{fullreportonly}
+\section{原始数据（20分）}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/photos/v02-原始数据.jpg}
+    \caption{原始数据}
+    \label{fig:kelvin}
+\end{figure}
+
+\section{结果与分析（60分）}
+\subsection{数据处理与结果（30分）}
+\subsubsection{实验一：测量金属导体电阻率}
+金属导体的电阻率满足
+\begin{equation}
+    \rho=\frac{R_xS}{L}=\frac{\pi R_xd^2}{4L},
+\end{equation}
+因此需测量导体直径 $d$、有效长度 $L$ 和低电阻 $R_x$。实验数据汇总如下。
+
+\begin{table}[H]
+    \centering
+    \caption{被测导体几何尺寸与低电阻测量（比率臂\,0.01）}
+    \label{tab:geom_rx}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{ccc}
+        \toprule
+    直径 $d$/cm & 长度 $L$/cm & 电桥示值 $R'/\Omega$ \\
+        \midrule
+        0.400 & 25.00 & 0.05430 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+比率臂 $M=0.01$，故被测电阻为
+\begin{equation}
+    R_x=MR'=0.01\times0.05430=5.430\times10^{-4}\,\Omega.
+\end{equation}
+取 $d=4.000\times10^{-3}\,\mathrm{m}$、$L=0.2500\,\mathrm{m}$，代入得
+\begin{equation}
+    \rho=\frac{\pi\times5.430\times10^{-4}\times(4.000\times10^{-3})^2}
+    {4\times0.2500}
+    =2.729\times10^{-8}\,\Omega\cdot\mathrm{m}.
+\end{equation}
+
+\paragraph{不确定度计算}
+按仪器精度采用矩形分布估计 B 类标准不确定度。双臂电桥量程为
+$0.01\,\Omega$，示值误差限按量程的 $0.2\%$ 计；直径和长度的误差限分别为
+$0.02\,\mathrm{mm}$ 和 $0.5\,\mathrm{mm}$，故
+\begin{align}
+    U_R&=\frac{0.01\times0.2\%}{\sqrt{3}}
+        =1.15\times10^{-5}\,\Omega,\\
+    U_d&=\frac{0.02\,\mathrm{mm}}{\sqrt{3}}
+        =1.15\times10^{-5}\,\mathrm{m},\\
+    U_L&=\frac{0.5\,\mathrm{mm}}{\sqrt{3}}
+        =2.89\times10^{-4}\,\mathrm{m}.
+\end{align}
+因此直接测量结果可写为
+\begin{align}
+    R_x&=(5.430\times10^{-4}\pm1.15\times10^{-5})\,\Omega,\\
+    d&=(4.000\times10^{-3}\pm1.15\times10^{-5})\,\mathrm{m},\\
+    L&=(0.2500\pm2.89\times10^{-4})\,\mathrm{m}.
+\end{align}
+
+由 $\rho\propto R_xd^2/L$，电阻率的合成相对标准不确定度为
+\begin{align}
+    \frac{U_\rho}{\rho}
+    &=\sqrt{\left(\frac{U_R}{R_x}\right)^2
+      +\left(\frac{2U_d}{d}\right)^2
+      +\left(\frac{U_L}{L}\right)^2}\\
+    &=\sqrt{(2.13\times10^{-2})^2+(5.77\times10^{-3})^2
+      +(1.15\times10^{-3})^2}\\
+    &=2.21\times10^{-2}=2.21\%.
+\end{align}
+于是
+\begin{equation}
+    U_\rho=\rho\frac{U_\rho}{\rho}
+    =6.02\times10^{-10}\,\Omega\cdot\mathrm{m},
+\end{equation}
+最终结果为
+\begin{equation}
+    \boxed{\rho=(2.729\pm0.060)\times10^{-8}\,\Omega\cdot\mathrm{m}}.
+\end{equation}
+
+相应电导率为 $\sigma=1/\rho$，且
+$U_\sigma/\sigma=U_\rho/\rho$，故
+\begin{equation}
+    \boxed{\sigma=(3.664\pm0.081)\times10^{7}\,\mathrm{S/m}},
+    \qquad U_\sigma=8.08\times10^{5}\,\mathrm{S/m}.
+\end{equation}
+
+\subsubsection{实验二：测量金属导体的电阻温度系数}
+在本实验温区内，金属导体的电阻可近似表示为
+\begin{equation}
+    R_T=R_0(1+\alpha T)=R_0+(R_0\alpha)T,
+\end{equation}
+其中 $R_0$ 为 $0\,{}^\circ\mathrm{C}$ 时的电阻。测得的温度--电阻数据如下。
+% 温度—电阻数据（比率臂0.1）
+\begin{table}[H]
+    \centering
+    \caption{温度—电阻数据（比率臂\,0.1）}
+    \label{tab:t_rx}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{ccc}
+        \toprule
+    序号 & 温度 $T/{}^\circ\mathrm{C}$ & 电阻 $R_x/(10^{-3}\,\Omega)$ \\
+        \midrule
+        1 & 27.0 & 4.716 \\
+        2 & 32.0 & 4.794 \\
+        3 & 37.0 & 4.890 \\
+        4 & 42.0 & 4.973 \\
+        5 & 47.0 & 5.066 \\
+        6 & 52.0 & 5.143 \\
+        7 & 57.0 & 5.244 \\
+        8 & 62.0 & 5.330 \\
+        9 & 67.0 & 5.430 \\
+        10 & 72.0 & 5.531 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\paragraph{方法一：逐差平均法}
+为避免直接测量 $R_0$，对两温度点的方程联立并消去 $R_0$，可得
+\begin{equation}
+    \alpha=\frac{R_{T_2}-R_{T_1}}
+    {R_{T_1}T_2-R_{T_2}T_1}.
+\end{equation}
+将前五组数据分别与后五组数据配对，使每对温差均为
+$25.0\,{}^\circ\mathrm{C}$，计算结果见表~\ref{tab:alpha_diff}。
+
+\begin{table}[H]
+    \centering
+    \caption{逐差法计算电阻温度系数}
+    \label{tab:alpha_diff}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{ccccc}
+        \toprule
+        数据对 & $T_1/{}^\circ\mathrm{C}$ & $T_2/{}^\circ\mathrm{C}$
+        & $\Delta R/(10^{-3}\,\Omega)$ & $\alpha/(10^{-3}\,{}^\circ\mathrm{C}^{-1})$ \\
+        \midrule
+        1--6  & 27.0 & 52.0 & 0.427 & 4.014 \\
+        2--7  & 32.0 & 57.0 & 0.450 & 4.267 \\
+        3--8  & 37.0 & 62.0 & 0.440 & 4.152 \\
+        4--9  & 42.0 & 67.0 & 0.457 & 4.347 \\
+        5--10 & 47.0 & 72.0 & 0.465 & 4.437 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+取五次结果的算术平均值，得到
+\begin{equation}
+    \boxed{\bar{\alpha}=4.244\times10^{-3}\,{}^\circ\mathrm{C}^{-1}}.
+\end{equation}
+
+\paragraph{方法二：线性拟合法}
+令 $y=R_T/(10^{-3}\,\Omega)$，以温度 $T$ 为横坐标、$y$ 为纵坐标，
+对全部 10 个数据点作最小二乘直线拟合，得到
+\begin{equation}
+    y=(4.21908\pm0.00960)+(0.0180327\pm0.000186)T,
+    \qquad R^2=0.99915.
+\end{equation}
+拟合图如图~\ref{fig:temperature_fit} 所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\textwidth]{figures/plots/v02-temperature_fit.pdf}
+    \caption{金属导体电阻随温度变化的线性拟合}
+    \label{fig:temperature_fit}
+\end{figure}
+
+拟合截距对应 $R_0=4.21908\times10^{-3}\,\Omega$，斜率对应
+$R_0\alpha=1.80327\times10^{-5}\,\Omega/{}^\circ\mathrm{C}$，因此
+\begin{equation}
+    \boxed{\alpha=\frac{1.80327\times10^{-5}}
+    {4.21908\times10^{-3}}
+    =4.274\times10^{-3}\,{}^\circ\mathrm{C}^{-1}}.
+\end{equation}
+拟合优度接近 1，说明在
+$27.0$--$72.0\,{}^\circ\mathrm{C}$ 范围内，导体电阻与温度具有良好的线性关系。
+
+\subsection{误差分析（20分）}
+\subsubsection{测量误差}
+a.导体棒横截面积不一定处处相等，用游标卡尺测量时会有一定的误差。
+
+b.检流计在实验中会左右晃动，影响调零等过程
+
+c.升温测量电阻时，温度无法稳定保持在目标值，可能产生测量误差。
+
+d.肉眼读刻度读数时可能产生判断的误差。
+\subsubsection{相对误差}
+严格而言，相对误差应由实验值与公认值比较得到；由于原始记录未注明导体的
+具体材料牌号及相应参考值，这里用两种数据处理方法所得温度系数的相对偏差
+评价结果的一致性。以使用全部测量点的线性拟合结果为参照，计算得到
+\begin{equation}
+    \varepsilon_{\alpha}
+    =\frac{\left|\bar{\alpha}-\alpha_{\mathrm{fit}}\right|}
+    {\alpha_{\mathrm{fit}}}\times100\%
+    =\frac{\left|4.244-4.274\right|}{4.274}\times100\%
+    =0.70\%.
+\end{equation}
+该相对偏差较小，表明逐差平均法与线性拟合法所得结果基本一致。线性拟合法
+利用了全部测量数据，能够减小个别测量点随机波动的影响，故最终温度系数取
+$\alpha=4.274\times10^{-3}\,{}^\circ\mathrm{C}^{-1}$。
+
+\subsubsection{不确定度}
+实验一中的电阻、直径和长度均为单次测量，因此只按仪器误差限评定 B 类
+标准不确定度。前文计算得到
+\begin{equation}
+    \frac{U_R}{R_x}=2.13\times10^{-2},\qquad
+    \frac{2U_d}{d}=5.77\times10^{-3},\qquad
+    \frac{U_L}{L}=1.15\times10^{-3}.
+\end{equation}
+由此可见，电阻测量的不确定度远大于几何尺寸测量的不确定度，是电阻率合成
+不确定度的主要来源。合成结果为
+\begin{equation}
+    \frac{U_\rho}{\rho}=2.21\%,\qquad
+    U_\rho=6.02\times10^{-10}\,\Omega\cdot\mathrm{m},
+\end{equation}
+故实验一的测量结果写为
+\begin{equation}
+    \rho=(2.729\pm0.060)\times10^{-8}\,\Omega\cdot\mathrm{m}
+    \quad (k=1).
+\end{equation}
+
+实验二的线性拟合式记为 $y=a+bT$。由最小二乘拟合得到
+$a=4.21908$、$b=0.0180327\,{}^\circ\mathrm{C}^{-1}$，相应标准不确定度为
+$u_a=0.00960$、$u_b=0.000186\,{}^\circ\mathrm{C}^{-1}$，且拟合给出的
+$\mathrm{cov}(a,b)=-1.716\times10^{-6}\,{}^\circ\mathrm{C}^{-1}$。
+由于 $\alpha=b/a$，考虑斜率与截距的相关性，有
+\begin{equation}
+    u_\alpha=\sqrt{\frac{u_b^2}{a^2}
+    +\frac{b^2u_a^2}{a^4}
+    -\frac{2b\,\mathrm{cov}(a,b)}{a^3}}
+    =5.35\times10^{-5}\,{}^\circ\mathrm{C}^{-1}.
+\end{equation}
+因此，由拟合数据随机离散所引起的温度系数标准不确定度约为 $1.25\%$，
+实验二结果可表示为
+\begin{equation}
+    \alpha=(4.274\pm0.054)\times10^{-3}\,{}^\circ\mathrm{C}^{-1}
+    \quad (k=1).
+\end{equation}
+该不确定度仅反映拟合数据的随机离散，尚未计入温度计校准、电桥示值误差和
+温度不均匀等系统因素。若增加重复测量次数并分别评定 A 类、B 类不确定度，
+可使不确定度评定更加完整。
+
+\subsection{实验探讨（10分）}
+本实验利用双臂电桥完成了金属导体低电阻、电阻率及温度系数的测量。实验表明，四端接法和双比率臂能有效减小附加电阻影响。测量中应注意电桥平衡调节、温度稳定及接触可靠性，以进一步降低误差、提高测量精度。
+
+\section{思考题（10分）}
+\subsection{双臂电桥与惠斯登电桥有哪些异同}
+\noindent\textbf{相同点}
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{测量原理相似}：均为直流电桥的平衡法测量，通过调节比率臂使检流计电流为零（$I_G=0$），由比值关系计算未知电阻。
+    \item \textbf{均采用零示法测量}：测量结果主要由标准电阻及比例臂参数决定，检流计主要用于判断电桥是否达到平衡，因此适当选择电源、检流计灵敏度及桥臂参数均有助于提高测量精度。
+\end{enumerate}
+
+\noindent\textbf{不同点}
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{被测电阻的接线方式不同}：惠斯登电桥为\textbf{两端子}接法；双臂电桥为\textbf{四端子}接法，将\textbf{电流端}与\textbf{电压端}分离，电压端回路电流近零，因而其接触电阻几乎不产生附加压降。
+    \item \textbf{桥路结构不同}：双臂电桥在原有比率臂 $R_1,R_2$ 外，增加第二比率臂 $R_3,R_4$，并跨接在引线电阻 $r$ 两端，使检流计接入点位于 $R_3$-$R_4$ 分压节点上，从而实现对 $r$ 的补偿。而惠斯登电桥无此结构。
+    \item \textbf{低阻测量能力}：双臂电桥在满足 $R_1/R_2=R_3/R_4$ 时，其平衡式不含 $r$，能有效消除引线/接触电阻对毫欧级低阻的影响；惠斯登电桥则将 $r$ 串入测量，低阻时相对误差显著。
+    \item \textbf{适用范围不同}：双臂电桥适合低阻高精度测量，接线与调节更复杂；惠斯登电桥结构简单，适合中等及较高阻值的普适测量。
+\end{enumerate}
+
+\subsection{为什么双臂电桥在测量低电阻时能消除（或减小）附加电阻对测量结果的影响？}
+双臂电桥能够减小引线电阻、接触电阻等附加电阻对测量结果的影响，主要有以下两方面原因：
+
+\begin{enumerate}
+    \item \textbf{四端接法将通流回路与测压回路分离}
+    双臂电桥测量低电阻时通常采用四端接法，将电流端和电压端分开。电流端负责向被测电阻 $R_x$ 中通入工作电流，因此引线电阻和接触电阻主要位于通流回路中；电压端只用于检测被测电阻两端的电位差。
+
+    由于检流计所在测压支路中的电流很小，测压引线和接触电阻上产生的电压降可以近似忽略。因此，所检测到的电压主要反映被测电阻 $R_x$ 本身的电压降，从接线方式上减小了附加电阻对测量结果的影响。
+
+    \item \textbf{第二组比率臂对引线电阻进行补偿}
+    双臂电桥在惠斯登电桥的基础上增加了第二组比率臂 $R_3$、$R_4$。在电桥达到平衡时，可得到关系式：
+    \[
+    \frac{R_1}{R_2}
+    =
+    \frac{I_3 R_x + I_2 R_3}
+    {I_3 R_s + I_2 R_4}.
+    \]
+
+    当两组比率臂严格满足：
+    \[
+    \frac{R_1}{R_2}
+    =
+    \frac{R_3}{R_4}
+    \]
+
+    时，上式可化简为：
+    \[
+    R_x
+    =
+    R_s \frac{R_1}{R_2}.
+    \]
+
+    此时最终的平衡关系中不再含有连接导线电阻 $r$，说明引线电阻对测量结果的影响在桥路平衡条件中得到了补偿。若两组比率臂存在微小偏差，则仍会产生一定的残余误差，但其影响远小于普通惠斯登电桥直接测量低电阻时的误差。
+\end{enumerate}
+综上，双臂电桥一方面通过四端接法将通流回路与测压回路分离，另一方面利用第二组比率臂对引线电阻进行补偿，因此能够显著减小附加电阻对低电阻测量结果的影响，提高测量精度。
+
+\subsection{如果四端电阻的电流端和电压端接反了，对测量结果会有什么影响？}
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{四端分离失效，读数偏大}：电压采样端转而处在\textbf{高电流路径}上，采样电压包含电流端引线与接触电阻的压降，等效为
+    \begin{equation}
+        R_{\text{读}} \approx R_x + r_{\text{引线}} + r_{\text{接触}} \,\, (> R_x),
+    \end{equation}
+    对毫欧级 $R_x$，哪怕数十微欧的引线/接触电阻也会造成显著相对误差。
+    \item \textbf{双臂效果受破坏}：在双臂电桥中，电压端接反使检流计节点不再正确反映被测体两端电位分布，第二比率臂对 $r$ 的\textbf{等价补偿关系被破坏}，难以达到严格平衡或得到偏差更大的“伪平衡”。
+\end{enumerate}
+
+\end{fullreportonly}
+\insertnotes
+\end{document}
