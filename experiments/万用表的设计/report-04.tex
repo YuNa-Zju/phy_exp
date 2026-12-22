@@ -1,0 +1,386 @@
+\documentclass[]{../../templates/Report}
+\settemplatedir{../../templates/}
+
+\usepackage{amssymb, amsfonts, bm}
+\usepackage{longtable}
+
+\pgfplotsset{compat=1.18}
+
+\exname{{\fontsize{9.5pt}{11pt}\selectfont 万用表的设计}} %实验名称
+\extable{} %实验桌号（请填写）
+\instructor{} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{} %年
+\nmonth{} %月
+\nday{} %日（请确认实际实验日期）
+\nweekday{} %星期几
+\daypart{} %上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\setcounter{page}{0}
+\maketitle
+
+\section{预习报告（10分）}
+\subsection{实验综述（5分）}
+
+本实验基于磁电式电流计的工作原理，利用串联分压与并联分流的方法，将一只满偏电流为 $I_g$、内阻为 $R_g$ 的电流计分别改装为电流表、电压表和欧姆表，并对改装后的表进行校准，以保证其测量准确。实验流程为：先用替代法和中值法测定电流计的内阻 $R_g$，再依次设计、改装并校准电流表、电压表和欧姆表。
+
+\subsubsection{预备实验：测量电流计的内阻}
+改装前需先测得电流计的内阻 $R_g$。本实验分别采用替代法和中值法进行测量。
+
+\paragraph{替代法：}
+\begin{enumerate}
+    \item 将待测电流计与标准电流计串联，闭合开关 $K$，调节变阻器 $R$，使待测电流计指针偏转到满刻度（电流为 $I_g$），记录此时标准电流计的读数。
+    \item 保持变阻器 $R$ 的阻值不变，用电阻箱 $R_T$ 替换待测电流计，调节 $R_T$ 使标准电流计的读数恢复到步骤 1 的数值。
+    \item 此时电阻箱的阻值 $R_T$ 即等于待测电流计的内阻 $R_g$。
+\end{enumerate}
+
+\paragraph{中值法：}
+\begin{enumerate}
+    \item 闭合开关 $K$，调节变阻器 $R$，使电流计指针偏转到满刻度（电流为 $I_g$）。
+    \item 保持 $R$ 的阻值不变，将电阻箱 $R_Z$ 并联在电流计两端，调节 $R_Z$ 使电流计指针退回至满刻度的一半，即电流为 $I_g/2$。
+    \item 此时电阻箱的阻值 $R_Z$ 即等于待测电流计的内阻 $R_g$。
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/diagrams/替代法.png}
+        \caption{替代法测量电流计内阻示意图}
+        \label{fig:替代法}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/diagrams/中值法.png}
+        \caption{中值法测量电流计内阻示意图}
+        \label{fig:中值法}
+    \end{subfigure}
+    \caption{两种测量电流计内阻的方法示意图}
+\end{figure}
+
+\subsubsection{设计、改装并校准电流表}
+本实验要求将电流计改装为量程为 $I_{new}$ 的电流表。电流计的满偏电流为 $I_g$、内阻为 $R_g$，要使其量程扩大为 $I_{new}$，需给电流计并联一个分流电阻 $R_1$，使超过 $I_g$ 的部分电流从 $R_1$ 上分流。由并联分流关系可得
+\begin{equation}
+    R_{1} = \frac{R_{g} I_{g}}{I_{new} - I_{g}} .
+\end{equation}
+据此设计改装电路如图\ref{fig:电流表改装电路}所示，将分流电阻 $R_{1}$ 与电流计并联，构成量程为 $I_{new}$ 的电流表。
+
+改装完成后，按图\ref{fig:电流表校准电路}所示电路对改装电流表进行校准：将改装电流表与标准电流表串联，逐点比较两者的读数。若改装表读数偏小，说明分流电阻偏小，应增大电阻箱的阻值；反之则应减小电阻箱的阻值，直至改装表读数与标准电流表一致。记录各刻度点的数据并分析误差。
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/diagrams/gaizhuangA.png}
+        \caption{电流表改装电路示意图}
+        \label{fig:电流表改装电路}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/diagrams/jiaozhunA.png}
+        \caption{电流表校准电路示意图}
+        \label{fig:电流表校准电路}
+    \end{subfigure}
+    \caption{电流表改装与校准示意图}
+\end{figure}
+
+\subsubsection{设计、改装并校准电压表}
+本实验要求将电流计改装为量程为 $U_{new}$ 的电压表。先将电流计（满偏电流 $I_g$、内阻 $R_g$）与上文的分流电阻 $R_1$ 并联，得到量程为 $I_{new}$ 的电流表，其等效内阻为
+\begin{equation}
+    R_A = R_g \parallel R_1 = \frac{R_g R_1}{R_g + R_1}
+    = \frac{R_g I_g}{I_{new}},
+\end{equation}
+其中用到了 $R_1=\frac{R_g I_g}{I_{new}-I_g}$。再给该电流表串联一个倍压电阻 $R_3$，使满量程时（流过电流为 $I_{new}$）总电压为 $U_{new}$，则
+\begin{equation}
+    R_3 = \frac{U_{new}}{I_{new}} - R_A
+    = \frac{U_{new}}{I_{new}} - \frac{R_g I_g}{I_{new}}
+    = \frac{U_{new} - R_g I_g}{I_{new}} .
+\end{equation}
+据此设计改装电路如图\ref{fig:电压表改装电路}所示，将倍压电阻 $R_{3}$ 与改装后的电流表串联，构成量程为 $U_{new}$ 的电压表。
+
+改装完成后，按图\ref{fig:电压表校准电路}所示电路对改装电压表进行校准：将改装电压表与标准电压表并联，逐点比较两者的读数。若改装表读数偏小，说明倍压电阻偏大，应减小电阻箱的阻值；反之则应增大电阻箱的阻值，直至改装表读数与标准电压表一致。记录各刻度点的数据并分析误差。
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/diagrams/gaizhuangV.png}
+        \caption{电压表改装电路示意图}
+        \label{fig:电压表改装电路}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/diagrams/jiaozhunV.png}
+        \caption{电压表校准电路示意图}
+        \label{fig:电压表校准电路}
+    \end{subfigure}
+    \caption{电压表改装与校准示意图}
+\end{figure}
+
+\subsubsection{设计、改装欧姆表}
+本实验要求将电流计改装为欧姆表，用于测量未知电阻 $R_x$。欧姆表的基本原理是：在电源电动势 $\varepsilon$ 一定时，回路电流随接入的待测电阻 $R_x$ 的变化而变化，因此可由电流计的偏转指示被测电阻的大小。
+
+欧姆表电路如图\ref{fig:ohmmeter-circuit}所示，其中 $a$、$b$ 为两表笔端。测量前先短接 $a$、$b$（即 $R_x=0$），调节限流电阻 $R_6$ 使电流计满偏，实现“欧姆调零”，此时回路电流为
+\begin{equation}
+    I_0 = I_g' = \frac{\varepsilon}{R_g'+R'},
+\end{equation}
+其中 $R_g'$ 为电流计（含其分流电阻）的等效内阻，$R'$ 为回路中其余电阻之和。接入待测电阻 $R_x$ 后，回路电流变为
+\begin{equation}
+    I_x = \frac{\varepsilon}{R_g'+R'+R_x}.
+\end{equation}
+可见 $I_x$ 随 $R_x$ 增大而减小，故可据此在电流计面板上标定阻值刻度：接入不同的 $R_x$，记录对应的 $I_x$，即可得到一只能够指示被测电阻的欧姆表。特别地，当 $I_x = I_0/2$ 时，$R_x = R_g' + R'$，该阻值称为欧姆表的中值电阻。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figures/diagrams/gaizhuangOhm.png}
+    \caption{欧姆表改装示意图}
+    \label{fig:ohmmeter-circuit}
+\end{figure}
+
+\subsection{实验重点（3分）}
+本实验的学习重点在于理解万用表的基本工作原理，特别是如何通过磁电式电流计和不同阻值的电阻来构建多量程的电流表和电压表。此外，掌握如何通过调整分流电阻和分压电阻来校准万用表，确保其在不同量程下的测量准确性，也是本实验的重要学习内容。
+
+\subsection{实验难点（2分）}
+\begin{enumerate}
+    \item 设计改装电流表和电压表时，计算并调节电阻箱阻值以实现所需量程；
+    \item 理解并应用误差分析方法，确保实验结果的准确性和可靠性；
+    \item 正确应用电路连接和调试技巧，确保实验过程顺利进行；
+    \item 正确进行实验设计和数据分析。
+\end{enumerate}
+
+\begin{fullreportonly}
+\section{实验操作与原始数据（50分）}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.36\textwidth]{figures/photos/v04-实验一.jpg}
+    \caption{改装并校准电流表}
+    \label{fig:process-a}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.36\textwidth]{figures/photos/v04-实验二.jpg}
+    \caption{改装并校准电压表}
+    \label{fig:process-velt}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.36\textwidth]{figures/photos/v04-实验三.jpg}
+    \caption{改装欧姆表}
+    \label{fig:process-ohmmeter}
+\end{figure}
+
+\section{结果与分析（30分）}
+\subsection{数据处理与结果（20分）}
+ \subsubsection{电流表的改装与校准}
+    利用内阻为 $237\,\Omega$、满刻度电流为 $1\,\si{mA}$ 的电流计，设计量程为 $5\,\si{mA}$ 的电流表。由并联支路两端电压相等，分流电阻取为
+    \begin{equation}
+        R_{1} = \frac{R_{g} I_{g}}{I_{new} - I_{g}}
+        = \frac{237\times 1}{5-1}\,\Omega = 59.25\,\Omega \approx 59\,\Omega.
+    \end{equation}
+    由计算可知理论设计值约为 $59\,\Omega$。实际接线时电阻箱取 $R_1=61\,\Omega$，将其与电流计并联，构成量程为 $5\,\si{mA}$ 的电流表。使用可调电流源进行校准，数据如下：
+\begin{table}[H]
+  \centering
+  \caption{改装$\SI{5}{\milli A}$电流表的实验数据}
+  \begin{tabular}{C{.3\textwidth} *{5}{C{.11\textwidth}}}
+    \toprule
+    实验序号 & 1 & 2 & 3 & 4 & 5 \\
+    \midrule
+    $I_{\text{G}} / \si{mA}$ & 1.00 & 2.00 & 3.00 & 4.00 & 5.00 \\
+    \midrule
+    $I_{\text{B}} / \si{mA}$ & 0.95 & 1.95 & 2.97 & 3.95 & 5.00 \\
+    \midrule
+    $\Delta I / \si{mA}$ & -0.05 & -0.05 & -0.03 & -0.05 & 0.00 \\
+    \midrule
+    $\varepsilon_r$ & 5.00\% & 2.50\% & 1.00\% & 1.25\% & 0.00\% \\
+    \bottomrule
+    \label{tableA}
+  \end{tabular}
+\end{table}
+    改装后电流表的 $I_G\sim I_B$ 关系及示值误差随校准示值的变化分别如\cref{releA,deltaA}所示。两条曲线均表明，改装表读数总体略小于标准表读数，且误差没有随示值增大而明显累积。
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}
+        \begin{axis}[
+            width=0.72\textwidth, height=0.45\textwidth,
+            xlabel={标准电流表读数 $I_G$ (mA)}, ylabel={改装表读数 $I_B$ (mA)},
+            xmin=0, xmax=5.3, ymin=0, ymax=5.3, grid=both, legend pos=north west]
+            \addplot[black,dashed,domain=0:5]{x};
+            \addlegendentry{$I_B=I_G$}
+            \addplot[blue,mark=*,thick] coordinates {(1,0.95) (2,1.95) (3,2.97) (4,3.95) (5,5.00)};
+            \addlegendentry{实验数据}
+        \end{axis}
+        \end{tikzpicture}
+        \caption{改装电流表的校准曲线}
+        \label{releA}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}
+        \begin{axis}[
+            width=0.72\textwidth, height=0.42\textwidth,
+            xlabel={标准电流表读数 $I_G$ (mA)}, ylabel={示值误差 $\Delta I$ (mA)},
+            xmin=0.7, xmax=5.3, ymin=-0.06, ymax=0.01, grid=both]
+            \addplot[red,mark=*,thick] coordinates {(1,-0.05) (2,-0.05) (3,-0.03) (4,-0.05) (5,0.00)};
+        \end{axis}
+        \end{tikzpicture}
+        \caption{改装电流表的示值误差}
+        \label{deltaA}
+    \end{figure}
+    最大示值误差为 $\Delta_{max}=\SI{0.05}{mA}$，故仪表等级数为
+    \begin{equation}
+        k=\frac{\Delta_{\max}}{I_{\text{量程}}}\times100\%
+        =\frac{0.05}{5.00}\times100\%=1.0\%.
+    \end{equation}
+    因此该改装电流表可定为 \textbf{1.0 级}。
+
+    \subsubsection{电压表的改装与校准}
+    利用前一实验得到的 $5\,\si{mA}$ 改装电流表，将其设计为量程 $5\,\si{V}$ 的电压表。其等效内阻为 $R_A=R_gI_g/I_{new}=47.4\,\Omega$，据此计算串联倍压电阻：
+    \begin{equation}
+        R_3=\frac{U_{new}}{I_{new}}-R_A
+        =\frac{5}{0.005}-47.4\,\Omega=952.6\,\Omega\approx953\,\Omega.
+    \end{equation}
+    理论计算所得倍压电阻约为 $953\,\Omega$。实际实验中电阻箱取 $R_3=930\,\Omega$，并将其与改装电流表串联，构成量程为 $5\,\si{V}$ 的电压表。使用可调电压源进行校准，数据如下：
+   \begin{table}[H]
+  \centering
+  \caption{改装$\SI{5}{V}$电压表的实验数据}
+  \begin{tabular}{C{.3\textwidth} *{5}{C{.11\textwidth}}}
+    \toprule
+    实验序号 & 1 & 2 & 3 & 4 & 5 \\
+    \midrule
+    $V_{\text{G}} / \si{V}$ & 1.00 & 2.00 & 3.00 & 4.00 & 4.50 \\
+    \midrule
+    $V_{\text{B}} / \si{V}$ & 1.00 & 1.95 & 3.00 & 3.97 & 4.50 \\
+    \midrule
+    $\Delta V / \si{V}$        & 0.00 & -0.05 & 0.00 & -0.03 & 0.00 \\
+    \midrule
+    $\varepsilon_r$ & 0.00\% & 2.50\% & 0.00\% & 0.75\% & 0.00\% \\
+    \bottomrule
+    \label{tableV}
+  \end{tabular}
+\end{table}
+    改装后电压表的 $V_G\sim V_B$ 关系及其示值误差分别如\cref{relaV,deltaV}所示。除 $2.00\,\si{V}$ 和 $4.00\,\si{V}$ 两点外，改装表与标准表读数一致；各点偏差均较小。
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}
+        \begin{axis}[
+            width=0.72\textwidth, height=0.45\textwidth,
+            xlabel={标准电压表读数 $V_G$ (V)}, ylabel={改装表读数 $V_B$ (V)},
+            xmin=0, xmax=5.1, ymin=0, ymax=5.1, grid=both, legend pos=north west]
+            \addplot[black,dashed,domain=0:5]{x};
+            \addlegendentry{$V_B=V_G$}
+            \addplot[blue,mark=*,thick] coordinates {(1,1.00) (2,1.95) (3,3.00) (4,3.97) (4.5,4.50)};
+            \addlegendentry{实验数据}
+        \end{axis}
+        \end{tikzpicture}
+        \caption{改装电压表的校准曲线}
+        \label{relaV}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}
+        \begin{axis}[
+            width=0.72\textwidth, height=0.42\textwidth,
+            xlabel={标准电压表读数 $V_G$ (V)}, ylabel={示值误差 $\Delta V$ (V)},
+            xmin=0.7, xmax=4.8, ymin=-0.06, ymax=0.01, grid=both]
+            \addplot[red,mark=*,thick] coordinates {(1,0.00) (2,-0.05) (3,0.00) (4,-0.03) (4.5,0.00)};
+        \end{axis}
+        \end{tikzpicture}
+        \caption{改装电压表的示值误差}
+        \label{deltaV}
+    \end{figure}
+    最大示值误差为 $\Delta_{\max}=\SI{0.05}{V}$，因此
+    \begin{equation}
+        k=\frac{\Delta_{\max}}{U_{\text{量程}}}\times100\%
+        =\frac{0.05}{5.00}\times100\%=1.0\%.
+    \end{equation}
+    故改装电压表的等级为 \textbf{1.0 级}。
+
+    \subsubsection{改装欧姆表}
+    首先，欧姆调零，调零后$R_6 = 31.0 \si{\ohm}$。
+记录实验数据如\cref{tableOhm}。
+\begin{table}[H]
+  \centering
+  \caption{改装欧姆表的实验数据}
+  \begin{tabular}{*{11}{c}}
+    \toprule
+    实验序号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+    \midrule
+    $I_x(\si{mA})$ & 0.50 & 1.00 & 1.50 & 2.00 & 2.50 & 3.00 & 3.50 & 4.00 & 4.50 & 5.00 \\
+    \midrule
+    $R_x(\si{\ohm})$ & 2800.0 & 1300.0 & 710.0 & 465.0 & 303.0 & 200.0 & 130.0 & 85.0 & 38.0 & 1.0 \\
+    \bottomrule
+    \label{tableOhm}
+  \end{tabular}
+\end{table}
+
+作出 $I_x\sim R_x$ 曲线如\cref{graphOhm}所示。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=0.78\textwidth, height=0.48\textwidth,
+        xlabel={被测电阻 $R_x$ ($\Omega$)}, ylabel={电流 $I_x$ (mA)},
+        xmin=0, xmax=3000, ymin=0, ymax=5.3, xtick={0,500,1000,1500,2000,2500,3000},
+        xticklabel style={/pgf/number format/1000 sep={}}, grid=both]
+        \addplot[blue,mark=*,thick] coordinates {
+            (2800,0.50) (1300,1.00) (710,1.50) (465,2.00) (303,2.50)
+            (200,3.00) (130,3.50) (85,4.00) (38,4.50) (1,5.00)};
+    \end{axis}
+    \end{tikzpicture}
+    \caption{欧姆表的 $I_x\sim R_x$ 特性曲线}
+    \label{graphOhm}
+\end{figure}
+
+可见，欧姆表的示数随通过的电流增大非线性地减小，而且，通过的电流越大，减小的速率就越缓。即，在欧姆表表盘上，最大电流刻度为$\SI{0}{\ohm}$，最小电流刻度为$\infty\si{\ohm}$，从右往左电阻示数依次增大；电阻间隔一致时，刻度间隔左密右疏。
+
+\subsection{误差分析（10分）}
+\subsubsection{误差情况}
+电流表校准中，改装表相对标准表的最大绝对示值误差为 $\SI{0.05}{mA}$，对应满量程的 $1.0\%$；在低示值处相对误差较大，$1\,\si{mA}$ 点为 $5.0\%$，这是因为相同的绝对偏差在小示值下所占比例更大。电压表的最大绝对示值误差为 $\SI{0.05}{V}$，同样对应满量程的 $1.0\%$，在 $2\,\si{V}$ 点的相对误差最大，为 $2.5\%$。两只改装表的误差均主要表现为个别读数略偏小，校准曲线整体仍接近理想直线。
+
+欧姆表的 $I_x\sim R_x$ 曲线呈明显非线性：小电阻区电流变化较快、刻度较疏，大电阻区电流变化缓慢、刻度较密。这是由欧姆表回路电流与 $R_x$ 成反比关系决定的，并非作图或读数上的偶然误差。
+
+\subsubsection{误差产生的原因}
+\begin{enumerate}
+    \item 理论计算与实际接入电阻存在差别。电流表分流电阻的理论值为 $59.25\,\Omega$，实际取 $61\,\Omega$；电压表倍压电阻的理论值为 $952.6\,\Omega$，实际取 $930\,\Omega$。这会使实际分流、分压比例偏离设计值，是两只改装表产生系统性示值偏差的一个原因。
+    \item 电阻箱只能按有限步进取值，且接线柱、导线和触点的附加电阻也会改变实际分流、分压比例。
+    \item 标准表自身有等级误差，读数时还会受到视差和指针估读的影响。在低量程读数处，估读引起的固定绝对误差会放大为较大的相对误差。
+    \item 电源输出会有轻微波动，且电流计机械零点、摩擦和灵敏度并非完全理想，因而校准点不可能全部落在理想直线上。
+    \item 欧姆表使用的干电池电动势和内阻会随使用时间变化；若调零后电池状态继续改变，欧姆刻度与实际阻值之间会产生系统性偏差。
+\end{enumerate}
+
+\section{实验探讨与思考题（10分）}
+
+\subsection{实验探讨}
+ 通过本实验，我们深入理解了电流表、电压表和欧姆表的工作原理及其改装方法。在理论层面上，我们学习了如何计算分流电阻和串联电阻以实现所需的测量功能。
+
+ 在实践层面上，我们通过实际操作改装和校准仪表，掌握了电流表、电压表、欧姆表的搭建步骤，并学会了如何使用可调电源进行校准。通过数据处理和误差分析，我们还学会了如何拟合实验数据，验证理论模型的准确性。
+
+\subsection{思考题}
+\subsubsection{为什么不能用万用表欧姆档测量电源电阻?}
+万用表欧姆档内部自带电源，测量时会与外部电源 （被测电源）的电动势相互作用，导致电路中电流无法按照欧姆档的设计逻辑 （仅由内部电源、表头和被测电阻决定）稳定，既无法准确测量，还可能因电流过大损坏表头或外部电源。
+
+\subsubsection{调研数字万用表与指针式万用表的差异。}
+数字万用表通过模数转换后直接显示数值，分辨率和输入阻抗通常较高，读数没有视差，适合精确读取稳定的直流量；多数数字表还具有自动量程、自动极性和多种附加测量功能。指针式万用表由表头偏转显示，刻度需要人工读取，输入阻抗随量程变化，但能直观反映读数的连续变化，观察调节过程或电压、电流的波动时较方便。使用时，数字表应注意量程、极性和采样刷新带来的跳动；指针表则应注意选择合适量程并正对刻度线读数。
+
+\subsubsection{欧姆表中干电池内阻变了对其有什么影响?}
+干电池内阻增大后，在相同外接电阻下回路电流会减小。若不重新进行欧姆调零，短接表笔时指针达不到满偏，原有欧姆刻度整体失准，测得电阻会偏大。即使重新调零，也只能在一定程度上补偿零点；电池内阻变化还会使欧姆表的中值电阻和刻度分布发生变化。因此欧姆档使用前应先短接表笔调零，电池电量明显不足时应及时更换。
+
+\end{fullreportonly}
+\insertnotes
+\end{document}

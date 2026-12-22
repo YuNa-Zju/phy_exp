@@ -6,6 +6,7 @@
 | --- | --- |
 | [report.tex](report.tex) | `用霍尔法测直流圆线圈与亥姆霍兹线圈磁场/用霍尔法测直流圆线圈与亥姆霍兹线圈磁场.tex` |
 | [report-02.tex](report-02.tex) | `用霍尔法测直流圆线圈与亥姆霍兹线圈磁场/用霍尔法测直流圆线圈与亥姆霍兹线圈磁场2.tex` |
+| [report-03.tex](report-03.tex) | 新增报告（新版模板格式） |
 
 图片分为 [原理图](figures/diagrams/)、[结果图](figures/plots/) 和 [照片与扫描件](figures/photos/)，内容保持原样。数据放在 `data/`，处理程序放在 `analysis/`。
 

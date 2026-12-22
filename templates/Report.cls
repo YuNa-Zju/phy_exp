@@ -165,18 +165,15 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%注意事项插入
 \newcommand{\insertnotes}{%
-  % 在插入文件前，先用 \IfFileExists 检查文件是否存在
-  \IfFileExists{\templatedir note.tex}
-  {% 如果文件存在 (TRUE block)
-    \par\vfill\noindent
-    \input{\templatedir note} % 执行插入操作
-  }
-  {% 如果文件不存在 (FALSE block)
-    % 在编译日志(.log)和终端中打印一条明确的警告信息
-    \PackageWarning{myphydreport}{
-      Notes file not found! I was looking for it at the exact path: '\templatedir/note'
-    }
-  }%
+  \par\vfill\medskip\noindent
+  \begin{minipage}{\linewidth}
+    \small
+    \ifpreviewreport
+      \input{\templatedir preview_note}%
+    \else
+      \input{\templatedir note}%
+    \fi
+  \end{minipage}\par
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 \pagestyle{plain}
@@ -191,7 +188,7 @@
 
 % 封面
 \newcommand{\@makecover@preview}{%
-  \phantom{\fontsize{42pt}{50.4pt}\selectfont wcnm的LaTeX}
+  \vspace*{14mm}
 
   \begin{center}
     {\fontsize{36pt}{6pt}\selectfont \fbsong{物理实验预习报告}}\\
@@ -273,7 +270,7 @@
 
   \begin{flushleft}
     \textcolor[gray]{0.4}{\normalsize{\fbsong{如有实验补做，补做日期：}}}\@redate \\
-    \textcolor[gray]{0.4}{\normalsize{\fbsong{情况说明：}}}\@resitu
+    \textcolor[gray]{0.4}{\normalsize{\fbsong{补做情况说明：}}}\@resitu
   \end{flushleft}
   \thispagestyle{plain}
   \newpage
@@ -296,4 +293,4 @@
 \newcommand{\dv}[3][]{%
   \frac{\d^{#1} #2}{\d #3^{#1}}} %求n阶导数的Leibniz符号, 当n=1时第一个变量不填.
 \newcommand{\pdv}[3][]{%
-  \frac{\pa^{#1} #2}{\pa {#3}^{#1}}}
+  \frac{\partial^{#1} #2}{\partial {#3}^{#1}}}

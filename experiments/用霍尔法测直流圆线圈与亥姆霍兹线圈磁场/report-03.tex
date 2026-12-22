@@ -1,0 +1,419 @@
+\documentclass[]{../../templates/Report}
+\settemplatedir{../../templates/}
+
+\usepackage{amssymb, amsfonts, bm}
+\usepackage{longtable}
+\pgfplotsset{compat=1.18}
+
+\exname{{\fontsize{9.5pt}{11pt}\selectfont 用霍尔法测直流圆线圈与亥姆霍兹线圈磁场}} %实验名称
+\extable{} %实验桌号（请填写）
+\instructor{} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{} %年
+\nmonth{} %月
+\nday{} %日（请确认实际实验日期）
+\nweekday{} %星期几
+\daypart{} %上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\setcounter{page}{0}
+\maketitle
+
+\section{预习报告（10分）}
+
+\subsection{实验综述（5分）}
+\paragraph{载流圆线圈与亥姆霍兹线圈的磁场分布}
+本实验旨在研究不同线圈组合下的磁场分布特性。
+对于半径为 $R$、匝数为 $N_0$ 的载流圆线圈，当通以直流电流 $I$ 时，根据毕奥-萨伐尔定律，其轴线上距离圆心 $X$ 处的磁感应强度 $B$ 可表示为：
+\begin{equation}
+    B = \frac{\mu_0 N_0 I R^2}{2 (R^2 + X^2)^{3/2}}
+\end{equation}
+式中 $\mu_0$ 为真空磁导率。理论上，单一线圈的磁场分布呈单峰状，以线圈中心为对称轴向两侧衰减。
+
+为了获得均匀磁场，通常采用亥姆霍兹线圈结构。如\cref{fig:xianquan}右图所示，该装置由两个完全相同的圆线圈组成，它们彼此平行、共轴，且通以同向电流。当两线圈间距 $d$ 严格等于线圈半径 $R$ 时，两线圈产生的磁场在中心区域相互叠加，使得中心轴线附近较大范围内形成均匀度极高的匀强磁场区。
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[thick, >=stealth, scale=1.15]
+      % ---------- 左：载流圆线圈 ----------
+      \begin{scope}
+        \draw[dashed, gray] (-2.7,0) -- (2.7,0);
+        \fill[gray!40] (-0.16,-1.0) rectangle (0.16,1.0);
+        \draw[gray!55] (-0.16,-1.0) rectangle (0.16,1.0);
+        \draw (0,0) ellipse (1.3 and 1.15);
+        \draw (0,0) ellipse (2.0 and 1.65);
+        \draw (0,0) ellipse (2.7 and 2.15);
+        \draw[->] (0.3,0) -- (1.4,0);
+        \node at (0,-2.6) {载流圆线圈};
+      \end{scope}
+      % ---------- 右：亥姆霍兹线圈 ----------
+      \begin{scope}[xshift=6.1cm]
+        \draw[dashed, gray] (-2.7,0) -- (2.7,0);
+        \fill[gray!40] (-1.16,-1.0) rectangle (-0.84,1.0);
+        \fill[gray!40] (0.84,-1.0) rectangle (1.16,1.0);
+        \draw[gray!55] (-1.16,-1.0) rectangle (-0.84,1.0);
+        \draw[gray!55] (0.84,-1.0) rectangle (1.16,1.0);
+        \draw[->] (-0.7, 0.7) -- (0.7, 0.7);
+        \draw[->] (-0.7, 0.35) -- (0.7, 0.35);
+        \draw[->] (-0.7, 0.0) -- (0.7, 0.0);
+        \draw[->] (-0.7,-0.35) -- (0.7,-0.35);
+        \draw[->] (-0.7,-0.7) -- (0.7,-0.7);
+        \draw (0,0) ellipse (1.75 and 1.45);
+        \draw (0,0) ellipse (2.45 and 2.0);
+        \draw[<->] (-1.0,1.25) -- (1.0,1.25);
+        \node[fill=white, inner sep=1pt] at (0,1.25) {$d=R$};
+        \node at (0,-2.6) {亥姆霍兹线圈};
+      \end{scope}
+    \end{tikzpicture}
+    \caption{载流圆线圈（左）与亥姆霍兹线圈（右）的磁场分布示意图}
+    \label{fig:xianquan}
+\end{figure}
+
+\paragraph{霍尔效应测量原理}
+本实验利用霍尔效应来探测上述磁场分布。霍尔效应是指置于磁场中的载流导体，在垂直于电流和磁场的方向上产生电势差的现象。
+如\cref{fig:huoerxiaoying}所示，设霍尔元件为 $P$ 型半导体，厚度为 $d$。当工作电流 $I_H$ 流过元件，且磁场 $B$ 垂直作用于薄片表面时，载流子（空穴）在洛伦兹力 $F_B = q(\boldsymbol{v} \times \boldsymbol{B})$ 的作用下发生横向偏转，并在元件两侧（$a, b$ 面）积累电荷。
+这种电荷积累建立了横向电场 $E$，当电场力 $F_E = qE$ 与洛伦兹力达到动态平衡时，两侧电势差趋于稳定，该电势差称为霍尔电压 $U_H$。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/diagrams/huoerxiaoying.png}
+    \caption{利用霍尔效应测磁场的原理图}
+    \label{fig:huoerxiaoying}
+\end{figure}
+
+霍尔电压与磁感应强度遵循如下线性关系：
+\begin{equation}
+    U_H = K_H \cdot I_H \cdot B
+\end{equation}
+式中 $K_H$ 为霍尔元件的灵敏度，其单位通常表示为 \unit{\milli\volt\per\milli\ampere\per\tesla}。在已知灵敏度 $K_H$ 和工作电流 $I_H$ 的前提下，通过测量霍尔电压 $U_H$，即可反解出待测磁场 $B$ 的大小。
+
+\subsubsection{实验内容与预期现象}
+实验将围绕磁场分布的测量与分析展开。首先测量单个载流圆线圈轴线上的磁场，预期观测到磁感应强度 $B$ 随距离 $X$ 呈钟形分布，且关于圆心严格对称。
+
+随后构建亥姆霍兹线圈，测量其轴线磁场。当线圈间距 $d=R$ 时，预期在两线圈中心连线区域观测到一段 $B$ 值基本恒定的“平台期”，即匀强磁场区。在此基础上，进一步改变线圈间距（设置为 $d=R/2$ 或 $d=2R$），对比不同间距下磁场分布的均匀性变化，验证亥姆霍兹条件的唯一性。
+
+此外，实验还将探索载流圆线圈沿径向的磁场分布规律，以建立对空间磁场分布的立体认知。
+
+\subsection{实验重点（3分）}
+\begin{enumerate}
+    \item \textbf{原理掌握与仪器使用}：深入理解霍尔效应的物理机制，熟练掌握 FB511 型霍尔法亥姆霍兹线圈磁场实验仪的操作，包括励磁电流的调节与读数。
+    \item \textbf{轴向磁场分布测量}：通过移动霍尔传感器，精确描绘载流圆线圈及亥姆霍兹线圈轴线上的磁场分布曲线，验证理论公式。
+    \item \textbf{间距对磁场均匀性的影响}：通过对比 $d=R$、$d=R/2$ 及 $d=2R$ 三种情形下的磁场分布，量化分析线圈间距对磁场均匀区范围的影响。
+\end{enumerate}
+
+\subsection{实验难点（2分）}
+\begin{enumerate}
+    \item \textbf{系统误差的消除}：霍尔元件测量中存在“不等位电势”等副效应干扰。难点在于如何通过改变工作电流方向和磁场方向（对称测量法）来有效消除地磁场、热电势及不等位电势引入的系统误差。
+    \item \textbf{实验操作的精准度}：传感器探头位置的微小偏差都会显著影响测量结果，特别是在测量径向分布或寻找亥姆霍兹线圈中心点时，需精细控制探头位移。
+    \item \textbf{数据处理与参数计算}：需要结合霍尔元件的具体参数进行计算，并正确处理单位换算，将电压读数准确映射为磁感应强度。
+\end{enumerate}
+
+\begin{fullreportonly}
+\section{实验操作与原始数据（50分）}
+分别在单线圈和亥姆霍兹线圈的公共轴线上移动霍尔探头。在各测量位置反转励磁电流，记录正反向读数，见表~\ref{tab:single-coil} 和表~\ref{tab:helmholtz}。
+
+\section{结果与分析（30分）}
+\subsection{数据处理与结果（20分）}
+
+\subsubsection{预备实验}
+
+地磁场的 7 次测量结果列于表~\ref{tab:earth-field}。
+\begin{table}[H]
+    \centering
+    \caption{地磁场实验数据}
+    \label{tab:earth-field}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{|c|*{7}{c|}}
+        \hline
+        实验序号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        \hline
+        $B/(\mu\mathrm{T})$ & 37 & 38 & 33 & 37 & 34 & 35 & 36 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+其平均值、样本标准差和平均值的 A 类标准不确定度为
+\begin{align}
+    \overline B_{\mathrm e}
+    &=\frac{1}{7}\sum_{i=1}^{7}B_i=35.714\,\mu\mathrm{T},\\
+    s(B_{\mathrm e})
+    &=\sqrt{\frac{\sum_{i=1}^{7}(B_i-\overline B_{\mathrm e})^2}{7-1}}
+      =1.799\,\mu\mathrm{T},\\
+    u_A(\overline B_{\mathrm e})
+    &=\frac{s(B_{\mathrm e})}{\sqrt 7}=0.680\,\mu\mathrm{T}.
+\end{align}
+因此，地磁场测量结果最终表示为
+\begin{equation}
+    B_{\mathrm e}=(35.7\pm0.7)\,\mu\mathrm{T}.
+\end{equation}
+
+为消除地磁场轴向分量、霍尔探头零点及固定背景磁场的影响，在同一位置分别记录正向电流读数 $B_+$ 和反向电流读数 $B_-$，计算关系为
+\begin{equation}
+    B=\frac{B_+-B_-}{2}.
+    \label{eq:reverse-current}
+\end{equation}
+线圈产生的磁场按式~\eqref{eq:reverse-current} 计算。理论计算取 $N=400$、$I=0.400\,\mathrm A$、$R=0.100\,\mathrm m$ 和 $\mu_0=4\pi\times10^{-7}\,\mathrm{H\,m^{-1}}$。
+
+\subsubsection{测量单个载流圆线圈轴向磁场分布}
+
+单线圈中心位于标尺 $S_0=10\,\mathrm{cm}$ 处，故 $x=S-S_0$。理论磁场为
+\begin{equation}
+    B_{\mathrm{th}}(x)=\frac{\mu_0NIR^2}{2(R^2+x^2)^{3/2}}.
+    \label{eq:single-theory}
+\end{equation}
+测量结果及理论值见表~\ref{tab:single-coil}。
+
+\begin{table}[H]
+    \centering
+    \caption{单个载流圆线圈轴向磁场的测量与理论结果}
+    \label{tab:single-coil}
+    \renewcommand{\arraystretch}{1.08}
+    \footnotesize
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{rrrrrrr}
+        \toprule
+        $x/\mathrm{cm}$ & $S/\mathrm{cm}$ & $B_+/(\mu\mathrm{T})$ & $B_-/(\mu\mathrm{T})$ &
+        $B/(\mu\mathrm{T})$ & $B_{\mathrm{th}}/(\mu\mathrm{T})$ & 相对偏差/\% \\
+        \midrule
+        $-5$ & 5  & 719  & $-740$  & 729.5  & 719.341  & 1.412 \\
+        $-4$ & 6  & 804  & $-823$  & 813.5  & 804.661  & 1.098 \\
+        $-3$ & 7  & 887  & $-908$  & 897.5  & 883.406  & 1.595 \\
+        $-2$ & 8  & 952  & $-972$  & 962.0  & 947.872  & 1.490 \\
+        $-1$ & 9  & 998  & $-1017$ & 1007.5 & 990.416  & 1.725 \\
+        0    & 10 & 1015 & $-1036$ & 1025.5 & 1005.310 & 2.008 \\
+        1    & 11 & 999  & $-1019$ & 1009.0 & 990.416  & 1.876 \\
+        2    & 12 & 961  & $-977$  & 969.0  & 947.872  & 2.229 \\
+        3    & 13 & 895  & $-910$  & 902.5  & 883.406  & 2.161 \\
+        4    & 14 & 815  & $-830$  & 822.5  & 804.661  & 2.217 \\
+        5    & 15 & 734  & $-749$  & 741.5  & 719.341  & 3.080 \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+中心理论值为 $1005.310\,\mu\mathrm{T}$，实测值为 $1025.5\,\mu\mathrm{T}$，故
+\begin{equation}
+    \varepsilon_0
+    =\frac{|1025.5-1005.310|}{1005.310}\times100\%
+    =2.008\%.
+\end{equation}
+全部 11 个位置绝对相对偏差的平均值为 $1.899\%$。
+
+\begin{figure}[H]
+    \vspace{-0.8em}
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.68\textwidth,
+            height=0.32\textwidth,
+            xlabel={$x/\mathrm{cm}$},
+            ylabel={$B/(\mu\mathrm{T})$},
+            xmin=-5.4, xmax=5.4,
+            ymin=680, ymax=1080,
+            grid=major,
+            legend style={draw=none,fill=white,fill opacity=0.82,text opacity=1,
+                at={(0.98,0.97)},anchor=north east,legend columns=2},
+            tick label style={font=\small},
+        ]
+        \addplot[blue,thick,domain=-5:5,samples=201]
+            {1005.310*(1+(x/10)^2)^(-1.5)};
+        \addlegendentry{理论值}
+        \addplot[red,only marks,mark=*,mark size=2pt]
+            coordinates {(-5,729.5)(-4,813.5)(-3,897.5)(-2,962.0)
+            (-1,1007.5)(0,1025.5)(1,1009.0)(2,969.0)(3,902.5)
+            (4,822.5)(5,741.5)};
+        \addlegendentry{实验值}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{单个载流圆线圈轴向磁场分布}
+    \label{fig:single-coil-fit}
+\end{figure}
+
+\paragraph{曲线特性分析}
+曲线以 $x=0$ 为中心呈单峰近似对称分布，中心磁场最大，随 $|x|$ 增大单调衰减；当 $|x|\gg R$ 时，式~\eqref{eq:single-theory} 给出 $B\propto |x|^{-3}$ 的远场衰减规律。实验点整体略高于理论曲线，中心偏差为 $2.008\%$，逐点平均绝对相对偏差为 $1.899\%$。正、负位置配对值的平均绝对差占中心场的 $0.673\%$，说明分布具有较好对称性。
+
+\subsubsection{测量亥姆霍兹线圈轴向磁场分布}
+
+两个线圈同向串联且间距为一个线圈半径。
+两线圈中心位于 $S_1=10\,\mathrm{cm}$ 和 $S_2=20\,\mathrm{cm}$，线圈组中心为 $S_0=15\,\mathrm{cm}$，故 $x=S-S_0$。轴向理论磁场为
+\begin{equation}
+    B_{\mathrm{H,th}}(x)
+    =\frac{\mu_0NIR^2}{2}
+    \left\{
+    \frac{1}{[R^2+(x-R/2)^2]^{3/2}}
+    +\frac{1}{[R^2+(x+R/2)^2]^{3/2}}
+    \right\}.
+    \label{eq:helm-theory}
+\end{equation}
+
+\begingroup
+    \footnotesize
+    \setlength{\tabcolsep}{10.5pt}
+    \renewcommand{\arraystretch}{0.92}
+    \setlength{\LTleft}{\fill}
+    \setlength{\LTright}{\fill}
+    \begin{longtable}{rrrrrrr}
+        \caption{亥姆霍兹线圈轴向磁场的测量与理论结果}
+        \label{tab:helmholtz}\\
+        \toprule
+        $x/\mathrm{cm}$ & $S/\mathrm{cm}$ & $B_+/(\mu\mathrm{T})$ & $B_-/(\mu\mathrm{T})$ &
+        $B/(\mu\mathrm{T})$ & $B_{\mathrm{H,th}}/(\mu\mathrm{T})$ & 相对偏差/\% \\
+        \midrule
+        \endfirsthead
+        \multicolumn{7}{c}{表~\thetable\quad 亥姆霍兹线圈轴向磁场的测量与理论结果（续）}\\
+        \toprule
+        $x/\mathrm{cm}$ & $S/\mathrm{cm}$ & $B_+/(\mu\mathrm{T})$ & $B_-/(\mu\mathrm{T})$ &
+        $B/(\mu\mathrm{T})$ & $B_{\mathrm{H,th}}/(\mu\mathrm{T})$ & 相对偏差/\% \\
+        \midrule
+        \endhead
+        \midrule
+        \multicolumn{7}{r}{续下页}\\
+        \endfoot
+        \bottomrule
+        \endlastfoot
+        $-10$ & 5  & 896  & $-907$  & 901.5  & 890.924  & 1.187 \\
+        $-9$  & 6  & 1008 & $-1023$ & 1015.5 & 1002.068 & 1.340 \\
+        $-8$  & 7  & 1116 & $-1132$ & 1124.0 & 1111.267 & 1.146 \\
+        $-7$  & 8  & 1219 & $-1233$ & 1226.0 & 1211.636 & 1.185 \\
+        $-6$  & 9  & 1307 & $-1321$ & 1314.0 & 1296.409 & 1.357 \\
+        $-5$  & 10 & 1372 & $-1386$ & 1379.0 & 1360.740 & 1.342 \\
+        $-4$  & 11 & 1416 & $-1431$ & 1423.5 & 1403.257 & 1.443 \\
+        $-3$  & 12 & 1435 & $-1455$ & 1445.0 & 1426.540 & 1.294 \\
+        $-2$  & 13 & 1446 & $-1463$ & 1454.5 & 1436.145 & 1.278 \\
+        $-1$  & 14 & 1448 & $-1464$ & 1456.0 & 1438.518 & 1.215 \\
+        0     & 15 & 1449 & $-1465$ & 1457.0 & 1438.682 & 1.273 \\
+        1     & 16 & 1449 & $-1465$ & 1457.0 & 1438.518 & 1.285 \\
+        2     & 17 & 1447 & $-1464$ & 1455.5 & 1436.145 & 1.348 \\
+        3     & 18 & 1439 & $-1458$ & 1448.5 & 1426.540 & 1.539 \\
+        4     & 19 & 1420 & $-1438$ & 1429.0 & 1403.257 & 1.835 \\
+        5     & 20 & 1381 & $-1401$ & 1391.0 & 1360.740 & 2.224 \\
+        6     & 21 & 1333 & $-1341$ & 1337.0 & 1296.409 & 3.131 \\
+        7     & 22 & 1240 & $-1259$ & 1249.5 & 1211.636 & 3.125 \\
+        8     & 23 & 1143 & $-1167$ & 1155.0 & 1111.267 & 3.935 \\
+        9     & 24 & 1029 & $-1053$ & 1041.0 & 1002.068 & 3.885 \\
+        10    & 25 & 925  & $-946$  & 935.5  & 890.924  & 5.003 \\
+    \end{longtable}
+\endgroup
+
+中心理论场为 $1438.682\,\mu\mathrm{T}$，实测值为 $1457.000\,\mu\mathrm{T}$，相对偏差为
+\begin{equation}
+    \varepsilon_{\mathrm H,0}
+    =\frac{|1457.000-1438.682|}{1438.682}\times100\%
+    =1.273\%.
+\end{equation}
+全部 21 个位置绝对相对偏差的平均值为 $1.970\%$。
+
+\begin{figure}[H]
+    \vspace{-0.6em}
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.68\textwidth,
+            height=0.32\textwidth,
+            xlabel={$x/\mathrm{cm}$},
+            ylabel={$B/(\mu\mathrm{T})$},
+            xmin=-10.7, xmax=10.7,
+            ymin=820, ymax=1520,
+            grid=major,
+            legend style={draw=none,fill=white,fill opacity=0.82,text opacity=1,
+                at={(0.98,0.97)},anchor=north east,legend columns=2},
+            tick label style={font=\small},
+        ]
+        \addplot[blue,thick,domain=-10:10,samples=241]
+            {1005.310*((1+(x/10-0.5)^2)^(-1.5)+(1+(x/10+0.5)^2)^(-1.5))};
+        \addlegendentry{理论值}
+        \addplot[red,only marks,mark=*,mark size=1.8pt]
+            coordinates {(-10,901.5)(-9,1015.5)(-8,1124.0)(-7,1226.0)
+            (-6,1314.0)(-5,1379.0)(-4,1423.5)(-3,1445.0)(-2,1454.5)
+            (-1,1456.0)(0,1457.0)(1,1457.0)(2,1455.5)(3,1448.5)
+            (4,1429.0)(5,1391.0)(6,1337.0)(7,1249.5)(8,1155.0)
+            (9,1041.0)(10,935.5)};
+        \addlegendentry{实验值}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{亥姆霍兹线圈轴向磁场分布}
+    \label{fig:helmholtz-fit}
+\end{figure}
+
+\paragraph{曲线特性分析}
+曲线关于线圈组中心近似对称，中心附近呈宽而平的峰顶，这是两线圈叠加后中心处低阶变化被抑制的结果。在 $|x|\le2\,\mathrm{cm}$ 内，实测值为 $1454.5\sim1457.0\,\mu\mathrm{T}$，相对极差为
+\begin{equation}
+    \eta=\frac{1457.0-1454.5}{1457.0}\times100\%=0.172\%.
+\end{equation}
+离开中心均匀区后曲线下降加快，并最终呈远场衰减。实验点整体略高于理论曲线，中心偏差为 $1.273\%$，逐点平均绝对相对偏差为 $1.970\%$；左右配对值的平均绝对差占中心场的 $1.098\%$。
+
+\subsection{误差分析（10分）}
+
+\subsubsection{预备实验：地磁场测量}
+
+地磁场读数会受探头敏感轴方向、周围铁磁物体和电器产生的杂散场影响；探头转动或位置变化会改变被测方向上的磁场分量。仪器零点漂移和读数分辨率也会造成随机波动。本次 7 次读数的样本标准差为 $1.799\,\mu\mathrm{T}$，平均值的 A 类标准不确定度为 $0.680\,\mu\mathrm{T}$。测量时应固定探头姿态、远离磁性物体并在相同位置重复读数。
+
+\subsubsection{实验一：测量单个载流圆线圈轴向磁场分布}
+
+霍尔探头零点漂移、示值校准误差以及正反向测量期间的环境场变化会留下残余误差；探头敏感轴未与线圈轴线重合时，读数为磁场在敏感轴上的投影。理论模型把绕组视为理想薄线圈，但实际绕组有有限截面，且标称半径、匝数及 $0.400\,\mathrm A$ 电流均有允差。圆心定位和标尺读数误差还会使曲线发生横向偏移。本实验中心相对偏差为 $2.008\%$，平均绝对相对偏差为 $1.899\%$，左右不对称度为 $0.673\%$，与上述系统误差相符。
+
+\subsubsection{实验二：测量亥姆霍兹线圈轴向磁场分布}
+
+除探头和励磁电流误差外，两线圈不完全同轴、中心间距不严格等于半径、绕组半径不一致都会破坏理想亥姆霍兹条件，使平台区倾斜或两侧不对称；远离中心后磁场梯度较大，位置误差的影响也更明显。本实验中心相对偏差为 $1.273\%$，平均绝对相对偏差为 $1.970\%$，中心区相对极差仅 $0.172\%$，说明均匀区特征可靠；右侧远端偏差较大，可能与几何对准及有效位置误差有关。
+
+\section{实验探讨与思考题（10分）}
+
+\subsection{实验探讨}
+实验验证了单线圈轴向磁场的单峰衰减规律及亥姆霍兹线圈中心区的高均匀性。改进时应固定探头姿态、稳定励磁电流，并用实测线圈参数计算理论值。
+
+\subsection{思考题}
+\subsubsection{用霍尔测得的磁场是哪一分量？为什么传感器的法向（敏感轴）对准很关键？}
+
+霍尔元件测得的不是磁场矢量的全部信息，而是磁感应强度在霍尔片法向（敏感轴）上的分量。若以单位矢量 $\boldsymbol n$ 表示敏感轴，则仪器响应的磁场为
+\begin{equation}
+    B_n=\boldsymbol B\cdot\boldsymbol n=B\cos\theta,
+\end{equation}
+其中 $\theta$ 为磁场方向与敏感轴之间的夹角。对给定的霍尔元件和工作电流，霍尔电压与 $B_n$ 成正比，而与垂直于敏感轴的磁场分量近似无关。
+
+本实验研究的是圆线圈公共轴线方向的磁场，因此应使霍尔探头的敏感轴与线圈轴线平行。若二者存在夹角，仪器只读出 $B\cos\theta$，产生余弦误差；小角度时其相对误差近似为
+\begin{equation}
+    1-\cos\theta\approx\frac{\theta^2}{2}.
+\end{equation}
+若探头在移动过程中发生转动，不同位置的投影比例还会随之改变，从而扭曲测得的 $B-x$ 曲线。敏感轴反向时读数符号也会反转。因此测量前应辨明探头敏感轴的正方向，并在整个测量过程中保持探头位于线圈公共轴线上、姿态不变。
+
+\subsubsection{N 型与 P 型材料的霍尔电压符号如何判定？实际测量中如何用“反转电流／反转磁场”来验证符号？}
+
+霍尔系数的符号由多数载流子的电荷符号决定。单一载流子近似下
+\begin{equation}
+    R_H=\frac{1}{nq},
+\end{equation}
+因此 N 型半导体以电子为多数载流子，$q=-e$，有 $R_H<0$；P 型半导体以空穴为多数载流子，$q=+e$，有 $R_H>0$。在电流方向、磁场正方向和霍尔电压端子次序均固定后，可写成
+\begin{equation}
+    U_H=C R_H I B_n,
+\end{equation}
+其中 $C>0$ 为与元件尺寸有关的常数。于是 N 型和 P 型材料的霍尔电压符号相反。不过，若交换霍尔电压表的两根引线，或把敏感轴正方向定义反向，仪表示值也会改变符号，所以判定材料类型前必须先固定并记录接线与坐标约定。
+
+霍尔电压对电流和磁场分别都是奇函数，即
+\begin{equation}
+    U_H(-I,B)=-U_H(I,B),\qquad
+    U_H(I,-B)=-U_H(I,B),
+\end{equation}
+而同时反转电流和磁场时，霍尔电压应恢复原符号：
+\begin{equation}
+    U_H(-I,-B)=U_H(I,B).
+\end{equation}
+因此，实验中可保持磁场方向不变而反转工作电流，或保持工作电流不变而反转磁场，检查横向电压是否随之反号。若不反号，该信号很可能主要来自零点偏置、热电势或电极不等位电势，而不是真正的霍尔电压。
+
+为了同时削弱固定零偏以及只随电流或只随磁场变化的寄生电压，可测量四种组合
+\[
+    U_{++}=U(+I,+B),\quad U_{-+}=U(-I,+B),\quad
+    U_{+-}=U(+I,-B),\quad U_{--}=U(-I,-B),
+\]
+并取
+\begin{equation}
+    U_H=\frac{U_{++}-U_{-+}-U_{+-}+U_{--}}{4}.
+\end{equation}
+所得 $U_H$ 的符号再与预先规定的电流方向、磁场方向及电压端子顺序比较，即可判断 $R_H$ 的符号，并据此区分 N 型与 P 型材料。
+
+\end{fullreportonly}
+\insertnotes
+\end{document}

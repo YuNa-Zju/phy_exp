@@ -40,7 +40,8 @@ def check(root=ROOT):
             if not any(p.is_file() and p.resolve().is_relative_to(root.resolve()) for p in candidates):
                 line = text.count("\n", 0, match.start()) + 1
                 errors.append(f"{label}:{line}: 找不到引用文件 {name}")
-    for asset in ("Report.cls", "note.tex", "figures/浙江大学.pdf", "fonts/simsun.ttc", "fonts/simhei.ttf", "fonts/simkai.ttf", "fonts/simfang.ttf"):
+    for asset in ("Report.cls", "report.tex", "note.tex", "preview_note.tex", "figures/浙江大学.pdf",
+                  "fonts/simsun.ttc", "fonts/simhei.ttf", "fonts/simkai.ttf", "fonts/simfang.ttf"):
         if not (root / "templates" / asset).is_file():
             errors.append(f"缺少 templates/{asset}")
     for error in errors:

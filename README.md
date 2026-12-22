@@ -8,13 +8,15 @@
 
 ### 新建报告
 
+新建报告默认使用[新版浙大物理实验报告模板](templates/report.tex)。正式报告分为预习报告（10 分）、实验操作与原始数据（50 分）、结果与分析（30 分）、实验探讨与思考题（10 分）。
+
 ```bash
 python3 scripts/new_experiment.py "单摆法测量重力加速度"
 ```
 
-打开生成的 `experiments/单摆法测量重力加速度/report.tex`，按提示填写。对同一实验再次运行命令，会依次生成 `report-02.tex`、`report-03.tex`；已有多份报告时，接着最大序号创建。
+打开生成的 `experiments/单摆法测量重力加速度/report.tex`，按提示填写。旧报告重新编译时保留原来的章节和分值。要用新版格式写同一实验，再运行一次命令即可。脚本会从已有最大序号接着创建 `report-02.tex`、`report-03.tex` 等文件。
 
-预习报告在命令末尾加 `--preview`：
+在命令末尾加 `--preview`，生成的 PDF 只包含预习封面、预习部分和预习注意事项。
 
 ```bash
 python3 scripts/new_experiment.py "单摆法测量重力加速度" --preview
@@ -32,7 +34,7 @@ python3 scripts/build_reports.py "experiments/单摆法测量重力加速度/rep
 
 ## 常用 LaTeX 写法
 
-完整的[报告模板](templates/report.tex)会由新建脚本自动复制。下面的代码可以直接放进报告正文。
+下面的代码可以直接放进报告正文。
 
 ### 单位与公式
 
@@ -122,11 +124,15 @@ python3 scripts/build_reports.py "experiments/单摆法测量重力加速度/rep
 
 PR（Pull Request）就是把自己的修改提交给仓库维护者，审核后加入这个仓库。下面两种方式任选一种。
 
-上传前，在本地项目根目录运行以下命令，清空 TeX 中的姓名和学号，再生成 PDF 检查报告内容：
+上传前，在本地项目根目录运行以下命令，清空 TeX 中的姓名和学号。
 
 ```bash
 python3 scripts/privacy.py --fix
 ```
+
+**脚本只处理 TeX 文件。** 公开分享前，请逐张检查原始记录、照片和 PDF 配图，遮掉姓名、学号、签名和可辨认的人脸，清除定位等元数据。检查上传的源文件和重新生成的 PDF。课程提交版请单独保存在本地。
+
+公开版 PDF 省略了部分原始记录图。旧实验目录和历史版本中仍有未脱敏的材料，请勿直接转发。
 
 ### 使用 GitHub 网页
 
