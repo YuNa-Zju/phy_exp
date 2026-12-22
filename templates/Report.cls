@@ -165,31 +165,15 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%注意事项插入
 \newcommand{\insertnotes}{%
-  \ifpreviewreport
-    \IfFileExists{\templatedir preview_note.tex}
-    {% 如果预习注意事项存在
-      \par\vfill\noindent
-      \input{\templatedir preview_note}
-    }
-    {% 回退到通用注意事项
-      \IfFileExists{\templatedir note.tex}
-      {\par\vfill\noindent\input{\templatedir note}}
-      {\PackageWarning{myphydreport}{Notes file not found!}}
-    }%
-  \else
-    % 在插入文件前，先用 \IfFileExists 检查文件是否存在
-    \IfFileExists{\templatedir note.tex}
-    {% 如果文件存在 (TRUE block)
-      \par\vfill\noindent
-      \input{\templatedir note} % 执行插入操作
-    }
-    {% 如果文件不存在 (FALSE block)
-      % 在编译日志(.log)和终端中打印一条明确的警告信息
-      \PackageWarning{myphydreport}{
-        Notes file not found! I was looking for it at the exact path: '\templatedir/note'
-      }
-    }%
-  \fi
+  \par\vfill\medskip\noindent
+  \begin{minipage}{\linewidth}
+    \small
+    \ifpreviewreport
+      \input{\templatedir preview_note}%
+    \else
+      \input{\templatedir note}%
+    \fi
+  \end{minipage}\par
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 \pagestyle{plain}
@@ -204,7 +188,7 @@
 
 % 封面
 \newcommand{\@makecover@preview}{%
-  \phantom{\fontsize{42pt}{50.4pt}\selectfont wcnm的LaTeX}
+  \vspace*{14mm}
 
   \begin{center}
     {\fontsize{36pt}{6pt}\selectfont \fbsong{物理实验预习报告}}\\

@@ -7,17 +7,17 @@
 \pgfplotsset{compat=1.18}
 
 \exname{{\fontsize{9.5pt}{11pt}\selectfont 迈克尔逊干涉仪的应用}} %实验名称
-\extable{3} %实验桌号（请填写）
-\instructor{姚星星} %指导教师
+\extable{} %实验桌号（请填写）
+\instructor{} %指导教师
 \class{} %班级
 \name{} %姓名
 \stuid{} %学号
 
-\nyear{2026} %年
-\nmonth{11} %月
-\nday{24} %日（请确认实际实验日期）
-\nweekday{二} %星期几
-\daypart{上午} %上午/下午
+\nyear{} %年
+\nmonth{} %月
+\nday{} %日（请确认实际实验日期）
+\nweekday{} %星期几
+\daypart{} %上午/下午
 
 \redate{} %如有实验补做，补做日期
 \resitu{} %情况说明：
@@ -113,19 +113,12 @@ $\Delta\lambda = \dfrac{\lambda^2}{2\Delta d}$
 
 \begin{fullreportonly}
 \section{实验操作与原始数据（50分）}
-实验原始数据以及操作过程如图所示：
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{figures/photos/原始数据.jpg}
-    \caption{原始数据}
-    \label{fig:1}
-\end{figure}
 
-实验过程中cod和直接观察的干涉图像分别如下面两张图所示：
+以下两图分别展示了屏幕上和直接观察到的干涉条纹。
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/photos/干涉谱线.jpg}
-    \caption{cod观测干涉图像}
+    \caption{屏幕上的干涉条纹}
     \label{fig:2}
 \end{figure}
 
@@ -156,19 +149,19 @@ $\Delta\lambda = \dfrac{\lambda^2}{2\Delta d}$
 
 对 $d_i$ 与测量次序 $i$ 作最小二乘直线拟合，结果为
 \[
-d_i=(51.21122+0.01515i)\ \si{\milli\metre},\qquad R^2=0.99967。
+d_i=(51.21122+0.01515i)\ \si{\milli\metre},\qquad R^2=0.99967\text{。}
 \]
 拟合图见\cref{fig:fit}。斜率 $b=0.01515\ \si{\milli\metre}$ 表示吞吐 50 个条纹时动镜的位移，因此
 \[
-\lambda=\frac{2b}{N}=0.00061\ \si{\milli\metre}=606.00\ \si{\nano\metre}。
+\lambda=\frac{2b}{N}=0.000606\ \si{\milli\metre}=606.00\ \si{\nano\metre}\text{。}
 \]
-由线性拟合得到斜率的 A 类不确定度 $u_A(b)=0.00014\ \si{\milli\metre}$。取仪器读数的 B 类不确定度 $u_B(b)=0.00005/\sqrt{3}\ \si{\milli\metre}$，传播后有
+拟合给出斜率的 A 类不确定度 $u_A(b)=0.00014\ \si{\milli\metre}$。取仪器读数的 B 类不确定度 $u_B(b)=0.00005/\sqrt{3}\ \si{\milli\metre}$，传播后有
 \[
-u(\lambda)=\frac{2}{N}\sqrt{u_A^2(b)+u_B^2(b)}=5.62\ \si{\nano\metre}。
+u(\lambda)=\frac{2}{N}\sqrt{u_A^2(b)+u_B^2(b)}=5.62\ \si{\nano\metre}\text{。}
 \]
 故本实验测得钠光平均波长为
 \[
-\boxed{\lambda=(606.00\pm5.62)\ \si{\nano\metre}}。
+\boxed{\lambda=(606.00\pm5.62)\ \si{\nano\metre}}\text{。}
 \]
 数据的线性关系较好，但相较于钠光波长理论值整体偏大，说明除随机读数误差外还可能存在条纹计数或位移标定的系统偏差。
 
@@ -219,15 +212,15 @@ u(\lambda)=\frac{2}{N}\sqrt{u_A^2(b)+u_B^2(b)}=5.62\ \si{\nano\metre}。
 
 相邻最低对比度位置的平均间距为
 \[
-\overline{\Delta d}=\frac{0.29533+0.27603+0.29887}{3}=0.29008\ \si{\milli\metre}。
+\overline{\Delta d}=\frac{0.29533+0.27603+0.29887}{3}=0.29008\ \si{\milli\metre}\text{。}
 \]
 由钠黄双线形成拍频的条件，波长差满足
 \[
-\Delta\lambda=\frac{\lambda^2}{2\overline{\Delta d}}。
+\Delta\lambda=\frac{\lambda^2}{2\overline{\Delta d}}\text{。}
 \]
 代入实验一所得的未舍入波长值，得
 \[
-\boxed{\Delta\lambda=0.63\ \si{\nano\metre}}。
+\boxed{\Delta\lambda=0.63\ \si{\nano\metre}}\text{。}
 \]
 相邻位移存在一定离散性，主要是由于最低对比度位置较宽，人工判定其中心位置时有读数误差。
 

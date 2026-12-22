@@ -7,17 +7,17 @@
 \pgfplotsset{compat=1.18}
 
 \exname{{\fontsize{9.5pt}{11pt}\selectfont 万用表的设计}} %实验名称
-\extable{13} %实验桌号（请填写）
-\instructor{杨佳楠} %指导教师
+\extable{} %实验桌号（请填写）
+\instructor{} %指导教师
 \class{} %班级
 \name{} %姓名
 \stuid{} %学号
 
-\nyear{2026} %年
-\nmonth{10} %月
-\nday{13} %日（请确认实际实验日期）
-\nweekday{二} %星期几
-\daypart{上午} %上午/下午
+\nyear{} %年
+\nmonth{} %月
+\nday{} %日（请确认实际实验日期）
+\nweekday{} %星期几
+\daypart{} %上午/下午
 
 \redate{} %如有实验补做，补做日期
 \resitu{} %情况说明：
@@ -52,14 +52,14 @@
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/diagrams/v04-替代法.png}
+        \includegraphics[width=\textwidth]{figures/diagrams/替代法.png}
         \caption{替代法测量电流计内阻示意图}
         \label{fig:替代法}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/diagrams/v04-中值法.png}
+        \includegraphics[width=\textwidth]{figures/diagrams/中值法.png}
         \caption{中值法测量电流计内阻示意图}
         \label{fig:中值法}
     \end{subfigure}
@@ -79,14 +79,14 @@
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/diagrams/v04-gaizhuangA.png}
+        \includegraphics[width=\textwidth]{figures/diagrams/gaizhuangA.png}
         \caption{电流表改装电路示意图}
         \label{fig:电流表改装电路}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/diagrams/v04-jiaozhunA.png}
+        \includegraphics[width=\textwidth]{figures/diagrams/jiaozhunA.png}
         \caption{电流表校准电路示意图}
         \label{fig:电流表校准电路}
     \end{subfigure}
@@ -113,14 +113,14 @@
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/diagrams/v04-gaizhuangV.png}
+        \includegraphics[width=\textwidth]{figures/diagrams/gaizhuangV.png}
         \caption{电压表改装电路示意图}
         \label{fig:电压表改装电路}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/diagrams/v04-jiaozhunV.png}
+        \includegraphics[width=\textwidth]{figures/diagrams/jiaozhunV.png}
         \caption{电压表校准电路示意图}
         \label{fig:电压表校准电路}
     \end{subfigure}
@@ -142,7 +142,7 @@
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\textwidth]{figures/diagrams/v04-gaizhuangOhm.png}
+    \includegraphics[width=0.6\textwidth]{figures/diagrams/gaizhuangOhm.png}
     \caption{欧姆表改装示意图}
     \label{fig:ohmmeter-circuit}
 \end{figure}
@@ -160,13 +160,6 @@
 
 \begin{fullreportonly}
 \section{实验操作与原始数据（50分）}
-实验原始数据以及操作过程如图所示：
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.76\textwidth]{figures/photos/v04-原始数据.jpg}
-    \caption{原始数据}
-    \label{fig:kelvin}
-\end{figure}
 
 \begin{figure}[H]
     \centering
@@ -249,7 +242,7 @@
     \end{figure}
     最大示值误差为 $\Delta_{max}=\SI{0.05}{mA}$，故仪表等级数为
     \begin{equation}
-        k=\frac{\Delta_{\max}}{I_{\mathrm{量程}}}\times100\%
+        k=\frac{\Delta_{\max}}{I_{\text{量程}}}\times100\%
         =\frac{0.05}{5.00}\times100\%=1.0\%.
     \end{equation}
     因此该改装电流表可定为 \textbf{1.0 级}。
@@ -312,7 +305,7 @@
     \end{figure}
     最大示值误差为 $\Delta_{\max}=\SI{0.05}{V}$，因此
     \begin{equation}
-        k=\frac{\Delta_{\max}}{U_{\mathrm{量程}}}\times100\%
+        k=\frac{\Delta_{\max}}{U_{\text{量程}}}\times100\%
         =\frac{0.05}{5.00}\times100\%=1.0\%.
     \end{equation}
     故改装电压表的等级为 \textbf{1.0 级}。
@@ -323,7 +316,7 @@
 \begin{table}[H]
   \centering
   \caption{改装欧姆表的实验数据}
-  \begin{tabular}{C{.1\textwidth} *{13}{C{.04\textwidth}}}
+  \begin{tabular}{*{11}{c}}
     \toprule
     实验序号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
     \midrule

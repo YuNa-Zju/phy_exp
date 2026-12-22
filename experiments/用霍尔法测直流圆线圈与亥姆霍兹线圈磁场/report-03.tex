@@ -6,17 +6,17 @@
 \pgfplotsset{compat=1.18}
 
 \exname{{\fontsize{9.5pt}{11pt}\selectfont 用霍尔法测直流圆线圈与亥姆霍兹线圈磁场}} %实验名称
-\extable{2} %实验桌号（请填写）
-\instructor{周小舟} %指导教师
+\extable{} %实验桌号（请填写）
+\instructor{} %指导教师
 \class{} %班级
 \name{} %姓名
 \stuid{} %学号
 
-\nyear{2026} %年
-\nmonth{9} %月
-\nday{29} %日（请确认实际实验日期）
-\nweekday{二} %星期几
-\daypart{上午} %上午/下午
+\nyear{} %年
+\nmonth{} %月
+\nday{} %日（请确认实际实验日期）
+\nweekday{} %星期几
+\daypart{} %上午/下午
 
 \redate{} %如有实验补做，补做日期
 \resitu{} %情况说明：
@@ -81,7 +81,7 @@
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\textwidth]{figures/diagrams/v03-huoerxiaoying.png}
+    \includegraphics[width=0.5\textwidth]{figures/diagrams/huoerxiaoying.png}
     \caption{利用霍尔效应测磁场的原理图}
     \label{fig:huoerxiaoying}
 \end{figure}
@@ -115,28 +115,7 @@
 
 \begin{fullreportonly}
 \section{实验操作与原始数据（50分）}
-原始数据记录如图~\ref{fig:kelvin} 所示，实验操作过程如图~\ref{fig:process-single}、图~\ref{fig:process-helmholtz} 所示。
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.76\textwidth]{figures/photos/v03-原始数据.jpg}
-    \caption{原始数据}
-    \label{fig:kelvin}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.36\textwidth]{figures/photos/v03-实验二.jpg}
-    \caption{直流圆线圈轴向磁场分布的实验过程}
-    \label{fig:process-single}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.36\textwidth]{figures/photos/v03-实验一.jpg}
-    \caption{亥姆霍兹线圈轴向磁场分布的实验过程}
-    \label{fig:process-helmholtz}
-\end{figure}
+分别在单线圈和亥姆霍兹线圈的公共轴线上移动霍尔探头。在各测量位置反转励磁电流，记录正反向读数，见表~\ref{tab:single-coil} 和表~\ref{tab:helmholtz}。
 
 \section{结果与分析（30分）}
 \subsection{数据处理与结果（20分）}
@@ -182,7 +161,6 @@
 
 \subsubsection{测量单个载流圆线圈轴向磁场分布}
 
-实验装置、单线圈接线及霍尔探头位置见图~\ref{fig:process-single}。
 单线圈中心位于标尺 $S_0=10\,\mathrm{cm}$ 处，故 $x=S-S_0$。理论磁场为
 \begin{equation}
     B_{\mathrm{th}}(x)=\frac{\mu_0NIR^2}{2(R^2+x^2)^{3/2}}.
@@ -260,7 +238,7 @@
 
 \subsubsection{测量亥姆霍兹线圈轴向磁场分布}
 
-两个线圈同向串联且间距为一个线圈半径，实验装置见图~\ref{fig:process-helmholtz}。
+两个线圈同向串联且间距为一个线圈半径。
 两线圈中心位于 $S_1=10\,\mathrm{cm}$ 和 $S_2=20\,\mathrm{cm}$，线圈组中心为 $S_0=15\,\mathrm{cm}$，故 $x=S-S_0$。轴向理论磁场为
 \begin{equation}
     B_{\mathrm{H,th}}(x)

@@ -3,17 +3,17 @@
 
 \usepackage{amssymb, amsfonts, bm}
 \exname{直流双臂电桥} %实验名称
-\extable{7} %实验桌号（请填写）
-\instructor{宋斌} %指导教师
+\extable{} %实验桌号（请填写）
+\instructor{} %指导教师
 \class{} %班级
 \name{} %姓名
 \stuid{} %学号
 
-\nyear{2026} %年
-\nmonth{9} %月
-\nday{20} %日（请确认实际实验日期）
-\nweekday{日} %星期几
-\daypart{上午} %上午/下午
+\nyear{} %年
+\nmonth{} %月
+\nday{} %日（请确认实际实验日期）
+\nweekday{} %星期几
+\daypart{} %上午/下午
 
 \redate{} %如有实验补做，补做日期
 \resitu{} %情况说明：
@@ -33,9 +33,9 @@
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\textwidth]{figures/diagrams/v02-直流双臂电桥.png}
+    \includegraphics[width=0.55\textwidth]{figures/diagrams/直流双臂电桥.png}
     \caption{双臂电桥测低电阻电路图}
-    \label{fig:kelvin}
+    \label{fig:bridge}
 \end{figure}
 
 调节比例臂使检流计中无电流（电桥平衡）；当两组比例臂满足 $R_1/R_2 = R_3/R_4$ 时，跨线电阻 $r$ 的影响被完全抵消，平衡条件为
@@ -60,16 +60,11 @@ R_x = \frac{R_1}{R_2}R_s .
 \end{enumerate}
 
 \begin{fullreportonly}
-\section{原始数据（20分）}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\textwidth]{figures/photos/v02-原始数据.jpg}
-    \caption{原始数据}
-    \label{fig:kelvin}
-\end{figure}
+\section{实验操作与原始数据（50分）}
+测量金属导体的直径和有效长度，将双臂电桥的比率臂设为 $0.01$，调至平衡后读取示值，见表~\ref{tab:geom_rx}。测量电阻温度系数时，比率臂设为 $0.1$，依次记录各温度下的电阻，见表~\ref{tab:t_rx}。
 
-\section{结果与分析（60分）}
-\subsection{数据处理与结果（30分）}
+\section{结果与分析（30分）}
+\subsection{数据处理与结果（20分）}
 \subsubsection{实验一：测量金属导体电阻率}
 金属导体的电阻率满足
 \begin{equation}
@@ -234,7 +229,7 @@ $R_0\alpha=1.80327\times10^{-5}\,\Omega/{}^\circ\mathrm{C}$，因此
 拟合优度接近 1，说明在
 $27.0$--$72.0\,{}^\circ\mathrm{C}$ 范围内，导体电阻与温度具有良好的线性关系。
 
-\subsection{误差分析（20分）}
+\subsection{误差分析（10分）}
 \subsubsection{测量误差}
 a.导体棒横截面积不一定处处相等，用游标卡尺测量时会有一定的误差。
 
@@ -299,11 +294,12 @@ $\mathrm{cov}(a,b)=-1.716\times10^{-6}\,{}^\circ\mathrm{C}^{-1}$。
 温度不均匀等系统因素。若增加重复测量次数并分别评定 A 类、B 类不确定度，
 可使不确定度评定更加完整。
 
-\subsection{实验探讨（10分）}
+\section{实验探讨与思考题（10分）}
+\subsection{实验探讨}
 本实验利用双臂电桥完成了金属导体低电阻、电阻率及温度系数的测量。实验表明，四端接法和双比率臂能有效减小附加电阻影响。测量中应注意电桥平衡调节、温度稳定及接触可靠性，以进一步降低误差、提高测量精度。
 
-\section{思考题（10分）}
-\subsection{双臂电桥与惠斯登电桥有哪些异同}
+\subsection{思考题}
+\subsubsection{双臂电桥与惠斯登电桥有哪些异同}
 \noindent\textbf{相同点}
 \begin{enumerate}[label=(\arabic*)]
     \item \textbf{测量原理相似}：均为直流电桥的平衡法测量，通过调节比率臂使检流计电流为零（$I_G=0$），由比值关系计算未知电阻。
@@ -318,7 +314,7 @@ $\mathrm{cov}(a,b)=-1.716\times10^{-6}\,{}^\circ\mathrm{C}^{-1}$。
     \item \textbf{适用范围不同}：双臂电桥适合低阻高精度测量，接线与调节更复杂；惠斯登电桥结构简单，适合中等及较高阻值的普适测量。
 \end{enumerate}
 
-\subsection{为什么双臂电桥在测量低电阻时能消除（或减小）附加电阻对测量结果的影响？}
+\subsubsection{为什么双臂电桥在测量低电阻时能消除（或减小）附加电阻对测量结果的影响？}
 双臂电桥能够减小引线电阻、接触电阻等附加电阻对测量结果的影响，主要有以下两方面原因：
 
 \begin{enumerate}
@@ -354,7 +350,7 @@ $\mathrm{cov}(a,b)=-1.716\times10^{-6}\,{}^\circ\mathrm{C}^{-1}$。
 \end{enumerate}
 综上，双臂电桥一方面通过四端接法将通流回路与测压回路分离，另一方面利用第二组比率臂对引线电阻进行补偿，因此能够显著减小附加电阻对低电阻测量结果的影响，提高测量精度。
 
-\subsection{如果四端电阻的电流端和电压端接反了，对测量结果会有什么影响？}
+\subsubsection{如果四端电阻的电流端和电压端接反了，对测量结果会有什么影响？}
 \begin{enumerate}[label=(\arabic*)]
     \item \textbf{四端分离失效，读数偏大}：电压采样端转而处在\textbf{高电流路径}上，采样电压包含电流端引线与接触电阻的压降，等效为
     \begin{equation}

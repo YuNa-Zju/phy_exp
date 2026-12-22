@@ -155,6 +155,23 @@ class ExperimentTests(unittest.TestCase):
         self.assertIn(tex("stuid", ""), text)
         self.assertTrue((report.parent / "figures/plots/.gitkeep").exists())
 
+    def test_new_reports_use_current_sections_and_scores(self):
+        for preview in (False, True):
+            report = new_experiment.create_experiment(self.root, "单摆", preview=preview)
+            text = report.read_text()
+            option = "yuxi" if preview else ""
+            self.assertTrue(text.startswith(r"\documentclass[" + option + "]{../../templates/Report}"))
+            self.assertIn(tex("exname", "单摆"), text)
+            pre, rest = text.split(r"\begin{fullreportonly}")
+            full, end = rest.split(r"\end{fullreportonly}")
+            self.assertIn(tex("section", "预习报告（10分）"), pre)
+            self.assertEqual([line for line in full.splitlines() if line.startswith(r"\section{")], [
+                tex("section", "实验操作与原始数据（50分）"),
+                tex("section", "结果与分析（30分）"),
+                tex("section", "实验探讨与思考题（10分）"),
+            ])
+            self.assertIn(r"\insertnotes", end)
+
     def test_existing_experiment_is_not_overwritten(self):
         first = new_experiment.create_experiment(self.root, "单摆")
         first.write_text("已填写")

@@ -10,17 +10,17 @@
 \pgfplotsset{compat=1.18}
 
 \exname{{\fontsize{9.5pt}{11pt}\selectfont 示波器的使用+声速测定}} %实验名称
-\extable{14} %实验桌号（请填写）
-\instructor{宁凡龙} %指导教师
+\extable{} %实验桌号（请填写）
+\instructor{} %指导教师
 \class{} %班级
 \name{} %姓名
 \stuid{} %学号
 
-\nyear{2026} %年
-\nmonth{12} %月
-\nday{15/22} %日（请确认实际实验日期）
-\nweekday{二} %星期几
-\daypart{上午} %上午/下午
+\nyear{} %年
+\nmonth{} %月
+\nday{} %日（请确认实际实验日期）
+\nweekday{} %星期几
+\daypart{} %上午/下午
 
 \redate{} %如有实验补做，补做日期
 \resitu{} %情况说明：
@@ -117,7 +117,7 @@
 本次实验包含“示波器的使用”与“声速测定”两部分。
 \subsection{信号的稳定显示与自动、光标法测量}
 \begin{enumerate}
-    \item \textbf{连接与初始设定：}使用同轴电缆将信号发生器CH1输出端接入示波器CH1输入端。按亮示波器CH1通道，在通道菜单中完成“四步设定”：选定输入通道为CH1、输入耦合方式为直流耦合、探头衰减倍率为$1\times$、输入阻抗为$1\,\mathrm{M\Omega}$；触发源设为CH1，触发方式设为自动上升沿触发。
+    \item \textbf{连接与初始设定：}使用同轴电缆将信号发生器CH1输出端接入示波器CH1输入端。按亮示波器CH1通道，在通道菜单中完成“四步设定”：选定输入通道为CH1、输入耦合方式为直流耦合、探头衰减倍率为$1\times$、输入阻抗为$1\,\mathrm{M}\Omega$；触发源设为CH1，触发方式设为自动上升沿触发。
     \item \textbf{波形稳定调节：}在信号发生器上设置输出峰峰值为$5\,\mathrm{V}$、频率为$1\,\mathrm{kHz}$的正弦信号并开启输出。按照“三步调节”原则，依次调节示波器的垂直灵敏度与水平时基，使波形在垂直方向占据屏幕大部分区域、水平方向清晰显示$2\sim 4$个完整周期；微调垂直与水平位移使波形居中，调节触发电平使其位于信号幅值变化范围内，直至获得稳定、不左右漂移的正弦波形。
     \item \textbf{自动测量与光标法测量：}按下示波器\texttt{Measure}键添加自动测量项，依次读取$1\,\mathrm{kHz}$正弦信号的峰峰值、频率与周期。随后按下\texttt{Cursor}键启用手动光标，将水平光标线（AY、BY）分别对准波形的波峰与波谷以读取峰峰值，再将垂直光标线（AX、BX）分别对准相邻两个同相特征点（如相邻波峰或同向过零点）以读取信号周期。
     \item \textbf{高频信号测量：}将信号发生器输出正弦信号的频率调整为$10\,\mathrm{MHz}$，相应减小示波器水平时基以稳定显示完整波形，重复上述自动测量与光标法测量步骤，分别记录峰峰值与周期。
@@ -218,22 +218,6 @@
     \label{fig:sound_waves}
 \end{figure}
 
-上述两项实验的原始数据记录分别如图\ref{fig:raw_data1}与图\ref{fig:raw_data2}所示。
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.72\textwidth]{figures/photos/原始数据1.jpg}
-    \caption{示波器的使用原始数据记录}
-    \label{fig:raw_data1}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.72\textwidth]{figures/photos/原始数据2.jpg}
-    \caption{声速测量原始数据记录}
-    \label{fig:raw_data2}
-\end{figure}
-
 \section{结果与分析（30分）}
 \subsection{数据处理与结果（20分）}
 
@@ -263,7 +247,7 @@
 
 由表\ref{tab:basic_meas}可知：
 \begin{itemize}[itemsep=2pt, topsep=2pt]
-    \item 在峰峰值测量上，两种方法高度一致（$5.05\,\mathrm{V}\sim 5.06\,\mathrm{V}$），相对标称值$5.00\,\mathrm{V}$偏差约为$+1.0\%\sim +1.2\%$，主要源于信号发生器与示波器高阻负载（$1\,\mathrm{M\Omega}$）之间的微小幅值定标偏差；
+    \item 在峰峰值测量上，两种方法高度一致（$5.05\,\mathrm{V}\sim 5.06\,\mathrm{V}$），相对标称值$5.00\,\mathrm{V}$偏差约为$+1.0\%\sim +1.2\%$，主要源于信号发生器与示波器高阻负载（$1\,\mathrm{M}\Omega$）之间的微小幅值定标偏差；
     \item 在时间与频率测量上，自动测量对$1\,\mathrm{kHz}$与$10\,\mathrm{MHz}$信号均准确给出$T=1\,\mathrm{ms}$、$f=1\,\mathrm{kHz}$与$T=100\,\mathrm{ns}$；光标法测得$1\,\mathrm{kHz}$信号周期$T=1.04\,\mathrm{ms}$，换算频率$f=1/(1.04\times 10^{-3}\,\mathrm{s})\approx 0.9615\,\mathrm{kHz}$（周期相对误差$+4.00\%$，频率相对误差$-3.85\%$）；测得$10\,\mathrm{MHz}$信号周期$T=100.6\,\mathrm{ns}$，换算频率$f=1/(100.6\times 10^{-9}\,\mathrm{s})\approx 9.940\,\mathrm{MHz}$（周期相对误差$+0.60\%$，频率相对误差$-0.60\%$）。可见手动光标定位受水平时基分辨率与人眼对准精度影响，误差略大于自动测量。
 \end{itemize}
 
@@ -461,7 +445,7 @@ v_t = 331.45\sqrt{\left(1 + \frac{13.9}{273.15}\right)\left(1 + \frac{0.3192\tim
 \subsection{误差分析（10分）}
 \subsubsection{系统与仪器误差}
 \begin{enumerate}
-    \item \textbf{元器件标称值容差与探头负载效应：}RC电路理论相位差$\varphi_{\text{理}}=65.70^\circ$基于标称值$R=750\,\Omega$与$C=0.47\,\mu\mathrm{F}$计算，实际电阻、电容存在制造容差与介质损耗；示波器输入端等效为$1\,\mathrm{M\Omega}$电阻与分布电容并联，在测量RC电路及$10\,\mathrm{MHz}$高频信号时会引入轻微负载效应与增益定标偏差。
+    \item \textbf{元器件标称值容差与探头负载效应：}RC电路理论相位差$\varphi_{\text{理}}=65.70^\circ$基于标称值$R=750\,\Omega$与$C=0.47\,\mu\mathrm{F}$计算，实际电阻、电容存在制造容差与介质损耗；示波器输入端等效为$1\,\mathrm{M}\Omega$电阻与分布电容并联，在测量RC电路及$10\,\mathrm{MHz}$高频信号时会引入轻微负载效应与增益定标偏差。
     \item \textbf{二极管非线性伏安特性影响：}1N4007二极管的导通压降随正向电流呈指数关系变化，且$U_{\text{导通}}=\frac{1}{2}U_{1\mathrm{p-p}}-U_{2\mathrm{p}}$假设输入正弦波严格无直流偏置，微小零漂会直接进入结果。
     \item \textbf{声速仪机械与声场系统偏差：}声速测量仪的发射与接收换能器端面若未严格平行或存在微小偏轴，超声波并非理想平面驻波，实际声程与导轨读数间会引入余弦偏差；同时，丝杆螺母间存在一定回程空程差，且初始端面距离较近时（如驻波法第1点$L_1=4.840\,\mathrm{mm}$、相位法第1点$L_1=2.060\,\mathrm{mm}$）易受近场效应与多次反射干扰。
     \item \textbf{声速理论基准偏差：}理论声速计算采用标准大气压$p=101325\,\mathrm{Pa}$以及指针式温湿度计读数（$13.9^\circ\mathrm{C}$、$50.5\%$），实验室实际气压及换能器间局部微环境温湿度可能与表盘读数存在微小差异。
